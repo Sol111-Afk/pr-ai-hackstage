@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "server"))
 from classify import classify
 from common import SONNET, text_of
 import demo_data
+import monitor
 
 SECRET = os.environ.get("PRAI_SECRET", secrets.token_hex(32)).encode()
 JOIN_PER_IP_PER_MIN = int(os.environ.get("JOIN_PER_IP_PER_MIN", "30"))
@@ -28,6 +29,9 @@ app.mount("/static", StaticFiles(directory=ROOT / "server" / "static"), name="st
 
 ROSTER = {c["id"]: c for c in demo_data.ROSTER}
 POSTS, COMMENTS = demo_data.build()
+CAMPANIE = monitor.incarca()
+POSTS += CAMPANIE["posts"]
+COMMENTS += CAMPANIE["comments"]
 POSTS = {p["post_id"]: p for p in POSTS}
 CACHE = ROOT / "data" / "label_cache.json"
 _cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
@@ -219,7 +223,8 @@ def post_comments(pid):
 def creator_stats(cid):
     cs = []
     for pid, p in POSTS.items():
-        if p["creator_id"] == cid:
+        # Campania monitorizată nu schimbă potrivirea pe brief, făcută înainte de ea.
+        if p["creator_id"] == cid and not p.get("campaign"):
             cs += post_comments(pid)
     return stats(cs)
 
@@ -397,3 +402,26 @@ def qr(pid: str, request: Request, host: str | None = None):
 @app.get("/screen")
 def screen_page():
     return FileResponse(ROOT / "server" / "static" / "screen.html")
+
+
+@app.get("/api/monitor")
+def monitorizare():
+    return monitor.raspuns(CAMPANIE, ROSTER, post_comments)
+
+
+class Moment(BaseModel):
+    t: float
+    decizii: dict[str, bool] = {}
+
+
+@app.post("/api/monitor/rezumat")
+def monitor_rezumat(m: Moment):
+    """Rezumatul campaniei până la momentul t, scris doar din cifre calculate în cod."""
+    import anthropic
+    cifre = monitor.cifre(monitorizare(), m.t * 1000, m.decizii)
+    msg = anthropic.Anthropic().messages.create(model=SONNET, max_tokens=500,
+        system=monitor.INSTRUCTIUNI, messages=[{"role": "user", "content": json.dumps(cifre, ensure_ascii=False)}])
+    return {"text": text_of(msg), "label": "text generat cu AI", "cifre": cifre}
+
+
+app.mount("/web", StaticFiles(directory=ROOT / "web", html=True), name="web")

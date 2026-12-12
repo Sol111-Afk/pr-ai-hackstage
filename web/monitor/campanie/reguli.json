@@ -1,0 +1,6 @@
+{
+  "nume_complet": "\\bfestival(ul|ului)? (nod )?valul\\b",
+  "nume_ambiguu": "\\b(valul|valului|nod)\\b",
+  "alt_sens": "\\b(valul(ui)? de (caldura|frig|scumpiri|concedieri|turisti)|nod(ul|ului)? (rutier|feroviar|in gat|de cravata))\\b",
+  "context": "\\b(festival\\w*|bilet\\w*|abonament\\w*|lineup|concert\\w*|artist\\w*|la valul|aplicati\\w*|mara vox|trapzilla|stylebyana)\\b"
+}

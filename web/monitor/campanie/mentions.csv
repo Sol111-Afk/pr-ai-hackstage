@@ -1,0 +1,30 @@
+mention_id,source,outlet,timestamp,text,asteptat
+m01,presa,Gazeta de Litoral,2026-06-01T08:00:00,NOD devine partenerul de transport al Festivalului Valul,da
+m02,x,@serile_de_vara,2026-06-01T12:00:00,"mara vox la valul, iunie e salvat",da
+m03,presa,Orașul Azi,2026-06-01T15:00:00,"Nod rutier nou la intrarea în oraș, trafic blocat o lună",nu
+m04,presa,Orașul Azi,2026-06-01T20:00:00,Festivalul Valul anunță primii artiști și partenerii ediției,da
+m05,presa,Gazeta de Litoral,2026-06-02T04:00:00,Valul de căldură ajunge pe litoral în weekend,nu
+m06,x,@bilet_in_plus,2026-06-02T09:00:00,stie cineva cat costa 3 zile la valul?,da
+m07,reddit,r/festivaluri_ro,2026-06-02T13:00:00,"Merită Valul anul ăsta? Anul trecut a fost fain, mai puțin plecarea",da
+m08,podcast,Bani și Birou,2026-06-02T16:00:00,"Valul de concedieri, explicat pe înțelesul tuturor",nu
+m09,podcast,Ora de Sunet,2026-06-02T21:00:00,Despre lineup-ul de la Valul și de ce revin trupele locale,da
+m10,radio,Radio Mal,2026-06-03T08:00:00,Concurs cu invitații la Festivalul Valul,da
+m11,tv,Litoral TV,2026-06-03T14:00:00,Cod galben: valul de căldură ține până duminică,nu
+m12,x,@cort_si_bocanci,2026-06-03T23:00:00,clipul cu trapzilla la valul e peste tot azi,da
+m13,x,@filme_si_ceai,2026-06-04T06:00:00,am un nod in gat dupa filmul asta,nu
+m14,presa,Orașul Azi,2026-06-04T14:00:00,Valul de scumpiri ajunge la biletele de tren,nu
+m15,x,@andreea_pe_drum,2026-06-04T20:00:00,"cum ajung acasa de la valul la 2 noaptea, intreb serios",da
+m16,reddit,r/festivaluri_ro,2026-06-05T00:00:00,Cum plecați de la Valul după ultimul artist? Nu găsești taxi,da
+m17,x,@noaptea_tarziu,2026-06-05T03:00:00,inca un an fara autobuz dupa concert,verifica
+m18,reddit,r/litoral,2026-06-05T08:00:00,"Autobuz de noapte la festival, cine trebuie să îl pună?",verifica
+m19,x,@bilet_in_plus,2026-06-05T11:00:00,partenerul e o aplicatie de transport si nu avem autobuz 💀,verifica
+m20,presa,Gazeta de Litoral,2026-06-05T16:00:00,Fanii Festivalului Valul cer autobuz de noapte,da
+m21,reddit,r/intrebari_ro,2026-06-05T19:00:00,Cum fac un nod de cravată care să nu se desfacă?,nu
+m22,podcast,Coada la Bere,2026-06-05T22:00:00,"Povestea plecării pe jos de la festival, cu ascultători la telefon",verifica
+m23,radio,Radio Mal,2026-06-06T01:00:00,Ascultătorii întreabă cum ajung acasă după concerte,verifica
+m24,radio,Radio Mal,2026-06-06T07:00:00,Valul de turiști aduce cozi la case de bilete,nu
+m25,tv,Litoral TV,2026-06-06T12:00:00,"Reportaj: autobuz de noapte la Festivalul Valul, cerut de public",da
+m26,presa,Orașul Azi,2026-06-06T19:00:00,Transport după festival: ce spun organizatorii,verifica
+m27,x,@serile_de_vara,2026-06-07T02:00:00,"abia astept valul, ne vedem in fata",verifica
+m28,presa,Gazeta de Litoral,2026-06-07T06:00:00,Valul care a schimbat surful pe litoral,verifica
+m29,reddit,r/festivaluri_ro,2026-06-07T11:00:00,"Vreau bilet de sâmbătă la Valul, vinde cineva?",da

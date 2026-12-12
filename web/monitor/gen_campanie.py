@@ -16,12 +16,47 @@ HOURS = 168
 
 # post_id, creator, platformă, ora publicării, vizualizări finale, viteza de creștere, marcaj de publicitate
 POSTS = [
-    ("yt1", "mara", "youtube", 9, 64000, 40, True),
-    ("ig1", "ilinca", "instagram", 18, 38000, 22, True),
-    ("tt1", "bas", "tiktok", 30, 92000, 18, True),
-    ("ig2", "mara", "instagram", 66, 29000, 20, False),
-    ("tt2", "ilinca", "tiktok", 88, 148000, 14, True),
-    ("yt2", "bas", "youtube", 110, 41000, 24, True),
+    ("yt1", "c1", "youtube", 9, 64000, 40, True),
+    ("ig1", "c4", "instagram", 18, 38000, 22, True),
+    ("tt1", "c2", "tiktok", 30, 92000, 18, True),
+    ("ig2", "c1", "instagram", 66, 29000, 20, False),
+    ("tt2", "c4", "tiktok", 88, 148000, 14, True),
+    ("yt2", "c2", "youtube", 110, 41000, 24, True),
+    ("fb1", "c8", "facebook", 50, 33000, 30, True),
+]
+
+# sursă, publicație fictivă, ora, text, dacă are legătură cu campania (pus de mână, pentru teste)
+MENTIUNI = [
+    ("presa", "Gazeta de Litoral", 8, "NOD devine partenerul de transport al Festivalului Valul", "da"),
+    ("presa", "Orașul Azi", 20, "Festivalul Valul anunță primii artiști și partenerii ediției", "da"),
+    ("x", "@serile_de_vara", 12, "mara vox la valul, iunie e salvat", "da"),
+    ("x", "@bilet_in_plus", 33, "stie cineva cat costa 3 zile la valul?", "da"),
+    ("reddit", "r/festivaluri_ro", 37, "Merită Valul anul ăsta? Anul trecut a fost fain, mai puțin plecarea", "da"),
+    ("podcast", "Ora de Sunet", 45, "Despre lineup-ul de la Valul și de ce revin trupele locale", "da"),
+    ("radio", "Radio Mal", 56, "Concurs cu invitații la Festivalul Valul", "da"),
+    ("x", "@cort_si_bocanci", 71, "clipul cu trapzilla la valul e peste tot azi", "da"),
+    ("x", "@andreea_pe_drum", 92, "cum ajung acasa de la valul la 2 noaptea, intreb serios", "da"),
+    ("reddit", "r/festivaluri_ro", 96, "Cum plecați de la Valul după ultimul artist? Nu găsești taxi", "da"),
+    ("x", "@noaptea_tarziu", 99, "inca un an fara autobuz dupa concert", "verifica"),
+    ("reddit", "r/litoral", 104, "Autobuz de noapte la festival, cine trebuie să îl pună?", "verifica"),
+    ("x", "@bilet_in_plus", 107, "partenerul e o aplicatie de transport si nu avem autobuz 💀", "verifica"),
+    ("presa", "Gazeta de Litoral", 112, "Fanii Festivalului Valul cer autobuz de noapte", "da"),
+    ("podcast", "Coada la Bere", 118, "Povestea plecării pe jos de la festival, cu ascultători la telefon", "verifica"),
+    ("radio", "Radio Mal", 121, "Ascultătorii întreabă cum ajung acasă după concerte", "verifica"),
+    ("tv", "Litoral TV", 132, "Reportaj: autobuz de noapte la Festivalul Valul, cerut de public", "da"),
+    ("presa", "Orașul Azi", 139, "Transport după festival: ce spun organizatorii", "verifica"),
+    ("x", "@serile_de_vara", 146, "abia astept valul, ne vedem in fata", "verifica"),
+    ("reddit", "r/festivaluri_ro", 155, "Vreau bilet de sâmbătă la Valul, vinde cineva?", "da"),
+    # Zgomot: linkuri prinse doar fiindcă au „valul” sau „nod” în titlu.
+    ("presa", "Orașul Azi", 15, "Nod rutier nou la intrarea în oraș, trafic blocat o lună", "nu"),
+    ("presa", "Gazeta de Litoral", 28, "Valul de căldură ajunge pe litoral în weekend", "nu"),
+    ("podcast", "Bani și Birou", 40, "Valul de concedieri, explicat pe înțelesul tuturor", "nu"),
+    ("tv", "Litoral TV", 62, "Cod galben: valul de căldură ține până duminică", "nu"),
+    ("x", "@filme_si_ceai", 78, "am un nod in gat dupa filmul asta", "nu"),
+    ("presa", "Orașul Azi", 86, "Valul de scumpiri ajunge la biletele de tren", "nu"),
+    ("reddit", "r/intrebari_ro", 115, "Cum fac un nod de cravată care să nu se desfacă?", "nu"),
+    ("radio", "Radio Mal", 127, "Valul de turiști aduce cozi la case de bilete", "nu"),
+    ("presa", "Gazeta de Litoral", 150, "Valul care a schimbat surful pe litoral", "verifica"),
 ]
 
 TEXTE = {
@@ -39,7 +74,7 @@ TEXTE = {
          "transportul de noapte e jale"],
         ["", " serios", " ca nu vin altfel", " 😭", " va rog frumos", " si anul asta?", " pt cei din oras"]),
     ("pozitiv", "general"): (
-        ["cea mai tare", "abia astept", "ce bine suna live", "te iubim mara", "unchiu bas legenda", "am plans de ras",
+        ["cea mai tare", "abia astept", "ce bine suna live", "te iubim", "trupa asta e legenda", "am plans de ras",
          "asa reclama mai zic si eu", "super clipul"],
         ["", " 🔥", " 🔥🔥", " frate", " ca de obicei", " ❤️", " anul asta"]),
     ("intrebare", "general"): (
@@ -55,6 +90,7 @@ TEXTE = {
 GREUTATI = {
     "yt1": [5, 8, 4, 22, 9, 4, 8], "ig1": [7, 9, 4, 20, 7, 3, 7], "tt1": [26, 14, 8, 16, 6, 5, 7],
     "ig2": [5, 7, 6, 18, 5, 4, 6], "tt2": [10, 13, 48, 16, 7, 5, 8], "yt2": [5, 8, 12, 16, 7, 3, 6],
+    "fb1": [8, 6, 9, 12, 8, 7, 6],
 }
 
 
@@ -117,9 +153,12 @@ for post in POSTS:
         metrici.append([pid, ora(h), v, reach, int(v * 0.052), nr, int(v * 0.006)])
 scrie("metrics.csv", ["post_id", "timestamp", "views", "reach", "likes", "comments", "shares"], metrici)
 
+scrie("mentions.csv", ["mention_id", "source", "outlet", "timestamp", "text", "asteptat"],
+      [[f"m{i:02d}", s, o, ora(h), t, r] for i, (s, o, h, t, r) in enumerate(sorted(MENTIUNI, key=lambda m: m[2]), 1)])
+
 final = {m[0]: m for m in metrici}
 scrie("posts.csv",
       ["post_id", "creator_id", "platform", "posted_at", "views", "likes", "comments", "shares", "sponsored", "has_ad_label"],
       [[p[0], p[1], p[2], ora(p[3]), final[p[0]][2], final[p[0]][4], final[p[0]][5], final[p[0]][6], "true",
         str(p[6]).lower()] for p in POSTS])
-print(f"{len(POSTS)} postări, {len(comentarii)} comentarii, {len(metrici)} măsurători")
+print(f"{len(POSTS)} postări, {len(comentarii)} comentarii, {len(metrici)} măsurători, {len(MENTIUNI)} mențiuni")

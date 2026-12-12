@@ -23,7 +23,7 @@ main { padding: 0 2rem 2rem; }
 .banda h3 { margin: 0; font-size: 1rem; font-weight: 700; }
 .banda b { display: block; font-size: 1.75rem; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
 .banda small, .nota { color: var(--stins); font-size: .85rem; }
-.banda svg { display: block; width: 100%; height: 108px; overflow: visible; }
+.banda svg { display: block; width: 100%; height: 92px; overflow: visible; }
 .arie { fill: var(--linie); opacity: .13; }
 .linia { fill: none; stroke: var(--linie); stroke-width: 2; stroke-linejoin: round; }
 .zi { stroke: #dbe3ec; } .cap { stroke: var(--cerneala); stroke-width: 1.5; }
@@ -31,11 +31,17 @@ svg text { font: 500 12px Schibsted, sans-serif; fill: var(--stins); }
 .postare { fill: var(--hartie); stroke: var(--linie); stroke-width: 2; }
 .steag { cursor: pointer; } .steag path { fill: var(--marker); stroke: var(--cerneala); stroke-width: 1.5; }
 .steag.ales path { fill: var(--cerneala); }
+#mentiuni .banda { align-items: start; padding-top: .5rem; } #mentiuni svg { height: 178px; }
+.mentiune { fill: var(--hartie); stroke: var(--cerneala); stroke-width: 1.5; } .mentiune.tema { fill: var(--marker); }
+.sursa { stroke: #e7edf3; }
 .nota { padding-top: .6rem; }
 .cifre { display: flex; flex-wrap: wrap; gap: .4rem 3rem; padding: 1.1rem 0; }
 .cifre div { display: flex; align-items: center; gap: .7rem; }
 .cifre b { font-size: 2.2rem; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
 .cifre span { max-width: 13rem; line-height: 1.25; }
+.rezumat { display: flex; align-items: center; gap: 1.2rem; padding-bottom: 1.2rem; }
+.rezumat button { flex: none; padding: .7rem 1.1rem; background: var(--cerneala); color: #fff; } .rezumat button:disabled { background: var(--stins); cursor: default; }
+.rezumat p { max-width: 48rem; white-space: pre-line; }
 .jos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem; align-items: start; }
 h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .6rem; }
 .alerta { display: block; width: 100%; text-align: left; padding: .75rem 1rem; background: transparent; color: inherit; font-weight: 400; border-top: 1px solid #a9bacb; }
@@ -59,7 +65,17 @@ mark { background: var(--marker); color: inherit; padding: 0 .12em; }
 #tooltip { position: fixed; z-index: 2; pointer-events: none; background: var(--cerneala); color: #fff; padding: .4rem .65rem; font-size: .9rem; }
 @media (max-width: 900px) {
   .sus, .jos { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .rezumat { flex-direction: column; align-items: start; }
   .sus, main { padding-inline: 1rem; } h1 { font-size: 2rem; }
   .banda { grid-template-columns: minmax(0, 1fr); padding-top: .6rem; } .redare { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .taieturi { columns: 1; } .benzi { padding-inline: .7rem; } }
+
+#filtru { padding: .7rem 0 .2rem; }
+#filtru summary { cursor: pointer; font-weight: 700; }
+#filtru h3 { margin: 1rem 0 .2rem; font-size: 1rem; }
+#filtru ul { margin: 0; padding: 0; list-style: none; }
+#filtru li { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; border-bottom: 1px solid #dbe3ec; }
+#filtru li p { flex: 1; min-width: 0; overflow-wrap: anywhere; } #filtru small { display: block; color: var(--stins); }
+#filtru button { flex: none; padding: .45rem .8rem; background: none; color: var(--cerneala); border: 2px solid var(--cerneala); }
+@media (max-width: 560px) { #filtru li { flex-wrap: wrap; } #filtru li p { flex-basis: 100%; } }

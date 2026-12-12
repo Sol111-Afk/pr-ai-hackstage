@@ -10,8 +10,9 @@
 <header class="sus">
   <div>
     <p class="marca">PR.AI</p>
-    <h1>Drumul spre Nopți de Sare</h1>
-    <p class="brief">NOD, aplicație de transport, vrea să vândă bilete la festival. <strong>Campanie fictivă, cu date simulate.</strong></p>
+    <h1>Drumul spre Valul</h1>
+    <p class="brief">NOD, aplicație de transport, vrea să vândă bilete la Festivalul Valul. <strong>Campanie fictivă, cu date simulate.</strong></p>
+    <p id="sursa" class="brief" role="status"></p>
   </div>
   <div class="redare">
     <p id="moment" aria-live="off"></p>
@@ -23,13 +24,24 @@
 <main>
   <section class="benzi" aria-label="Evoluția pe platforme">
     <div id="benzi"></div>
-    <p class="nota">Fiecare platformă are scara ei. Nu adunăm reach cu vizualizări și nu calculăm un total.</p>
+    <div id="mentiuni"></div>
+    <details id="filtru">
+      <summary id="filtru-titlu"></summary>
+      <div id="filtru-lista"></div>
+    </details>
+    <p class="nota">Fiecare platformă are scara ei. Nu adunăm reach cu vizualizări și nu calculăm un total. La mențiuni, galben înseamnă că se vorbește despre drumul spre casă.</p>
   </section>
 
   <section class="cifre" aria-label="Comentarii cu intenție de cumpărare">
     <div><b id="conservator">0</b><span>comentarii cu intenție, fără cele suspecte</span></div>
     <div><b id="brut">0</b><span>cu tot cu cele suspecte</span></div>
     <div><b id="total">0</b><span>comentarii citite</span></div>
+    <div><b id="nrmentiuni">0</b><span>mențiuni în alte surse</span></div>
+  </section>
+
+  <section class="rezumat" aria-label="Rezumatul campaniei">
+    <button id="rezuma" type="button">Scrie rezumatul până acum</button>
+    <p id="rezumat" aria-live="polite"></p>
   </section>
 
   <div class="jos">
