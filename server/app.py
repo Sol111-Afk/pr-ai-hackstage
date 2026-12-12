@@ -584,6 +584,33 @@ def festival_page():
     return FileResponse(ROOT / "server" / "static" / "festival.html")
 
 
+class Incercare(BaseModel):
+    text: str
+
+
+incercari: dict[str, deque] = {}
+
+
+@app.post("/api/incearca")
+def incearca(i: Incercare, request: Request):
+    """Câmpul de pe pagina de start: citește un singur comentariu, fără să-l salveze sau să-l adune la vreun scor."""
+    text = i.text.strip()[:280]
+    if not text:
+        raise HTTPException(422, "Scrie un comentariu.")
+    q = incercari.setdefault(request.client.host if request.client else "?", deque())
+    now = time.time()
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= 30:
+        raise HTTPException(429, "Prea multe încercări într-un minut.")
+    q.append(now)
+    if e_vulgar(text):
+        return {"rezultat": "limbaj"}
+    if MANIPULARE.search(fara_diacritice(text)):
+        return {"rezultat": "instructiuni"}
+    return {"rezultat": classify([text])[0]["label"]}
+
+
 @app.get("/")
 def acasa():
     return FileResponse(ROOT / "server" / "static" / "acasa.html")
