@@ -326,8 +326,9 @@ function asculta() {
 
 try {
   await incarca();
-  const ora = Number(new URLSearchParams(location.search).get("ora"));
-  if (ora > 0) t = Math.min(ora, H);
+  // Pagina se deschide cu săptămâna întreagă, ca alertele să se vadă din prima; ?ora=0 pornește de la zero, pentru animație.
+  const q = new URLSearchParams(location.search);
+  t = q.has("ora") ? Math.min(Math.max(Number(q.get("ora")) || 0, 0), H) : H;
   deseneaza();
   arata();
   opreste();
