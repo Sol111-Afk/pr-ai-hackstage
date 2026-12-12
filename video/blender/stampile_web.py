@@ -1,7 +1,7 @@
 """Randează ștampilele pentru aplicație (PNG transparent): ANULAT roșu și VALID albastru, cu tuș imperfect.
 
 Rulare: blender --background --python video/blender/stampile_web.py
-Ieșire: server/static/img/stampila-anulat.png, server/static/img/stampila-valid.png
+Ieșire: server/static/img/stampila-anulat.png, stampila-valid.png și tus-<obiectiv>.png (urma ștampilelor de obiectiv)
 """
 import math
 from pathlib import Path
@@ -75,5 +75,8 @@ def stampila(cuvant, culoare, fisier, samanta):
     bpy.ops.render.render(write_still=True)
 
 
-stampila("ANULAT", "#C8102E", "stampila-anulat.png", 3.1)
-stampila("VALID", "#1F4FA3", "stampila-valid.png", 7.7)
+if __name__ == "__main__":
+    stampila("ANULAT", "#C8102E", "stampila-anulat.png", 3.1)
+    stampila("VALID", "#1F4FA3", "stampila-valid.png", 7.7)
+    for i, (cuvant, fisier) in enumerate([("VÂNZĂRI", "vanzari"), ("BILETE", "bilete"), ("NOTORIETATE", "notorietate"), ("LANSARE", "lansare")]):
+        stampila(cuvant, "#1F4FA3", f"tus-{fisier}.png", 11.3 + i * 4.1)

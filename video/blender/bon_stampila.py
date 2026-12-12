@@ -172,11 +172,11 @@ def construieste():
         ("BON DE DOVADĂ", stampila_font, 0.0088),
         ("Postare sponsorizată", mono, 0.0050),
         ("------------------------", mono, 0.0050),
-        ("Comentarii brute    412", mono, 0.0058),
-        ("Suspecte, scoase    284", mono, 0.0058),
-        ("Conservator         128", mono_b, 0.0064),
+        ("Urmăritori      412.000", mono, 0.0058),
+        ("Comentarii boți     284", mono, 0.0058),
+        ("Oameni reali        128", mono_b, 0.0064),
         ("------------------------", mono, 0.0050),
-        ("Intenție declarată   35", mono, 0.0058),
+        ("Vor să cumpere       35", mono, 0.0058),
     ]
     for i, (t, f, m) in enumerate(linii):
         text(t, f, m, stanga, sus - rand * (i + 1), m_cerneala, bon)

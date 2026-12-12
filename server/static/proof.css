@@ -1,5 +1,11 @@
 @font-face { font-family: "Archivo Black"; src: url(fonts/archivo-black-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
 @font-face { font-family: "Archivo Black"; src: url(fonts/archivo-black-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Schibsted"; font-weight: 400; src: url(fonts/schibsted-grotesk-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Schibsted"; font-weight: 400; src: url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Schibsted"; font-weight: 600; src: url(fonts/schibsted-grotesk-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Schibsted"; font-weight: 600; src: url(fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Schibsted"; font-weight: 800; src: url(fonts/schibsted-grotesk-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Schibsted"; font-weight: 800; src: url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Plex Mono"; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
 @font-face { font-family: "Plex Mono"; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "Plex Mono"; font-weight: 600; src: url(fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
@@ -12,7 +18,8 @@
   --albastru: #1F4FA3;
   --tejghea: #3A3F3A;
   --stampila: "Archivo Black", "Arial Black", sans-serif;
-  --bon: "Plex Mono", "Courier New", monospace;
+  --bon: "Plex Mono", "Courier New", monospace, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji";
+  --ui: "Schibsted", "Helvetica Neue", sans-serif, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji";
 }
 
 * { box-sizing: border-box; }

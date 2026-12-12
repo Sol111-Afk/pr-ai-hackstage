@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biroul agenției</title>
+<link rel="stylesheet" href="/static/proof.css">
+<style>
+  body { font-family: var(--ui); background: var(--tejghea) url(/static/img/tejghea.jpg) center / cover fixed; color: var(--hartie); }
+  .flux, .rand, #text, .eticheta span, .fisa input, .fisa select { font-family: var(--bon); }
+  .ecrane { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 5px 26px; padding: 22px clamp(18px, 3vw, 44px); color: var(--hartie); font-size: 15px; }
+  .ecrane a { color: inherit; text-underline-offset: 5px; } .ecrane a[aria-current] { font-weight: 600; text-decoration: none; }
+  .sunet { margin-left: auto; background: none; border: 0; color: inherit; font: 600 15px var(--ui); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; padding: 0; }
+  /* Lumina lămpii stă pe loc; masa trece pe sub ea. */
+  .lampa { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 70% 75% at 42% 45%, #fff1d626, #fff1d60c 52%, #0000 76%), radial-gradient(ellipse 60% 60% at 100% 100%, #0007, #0000 70%); }
+  main { position: relative; z-index: 1; }
+
+  /* Deschiderea: clipul din Blender, titlul cade după ștampilă */
+  .scena { position: relative; z-index: 2; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: #2b2e2a url(/static/video/intro-final.jpg) center / cover; }
+  .scena video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scena .titlu { position: absolute; left: clamp(22px, 3.6vw, 70px); bottom: clamp(60px, 11vh, 140px); width: min(25vw, 520px); }
+  .scena h1 { font: 800 clamp(40px, 4.4vw, 92px)/0.93 var(--ui); letter-spacing: -0.035em; margin: 0 0 24px; color: var(--hartie); }
+  .scena h1 span { display: block; }
+  .scena p { font-size: clamp(15px, 1.15vw, 19px); line-height: 1.5; margin: 0 0 22px; color: #dfe2de; }
+  .scena .jos { color: var(--hartie); font-weight: 600; font-size: 17px; text-underline-offset: 6px; }
+  .reia { position: absolute; right: clamp(18px, 3vw, 44px); bottom: 26px; background: none; border: 0; color: #cfd3cf; font: 600 14px var(--ui); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+  .scena .pas { opacity: 0; }
+  .scena h1 .pas { transform: translateY(-22px) scale(1.07); }
+  .scena.cazut .pas { opacity: 1; transform: none; transition: opacity .5s ease-out; }
+  .scena.cazut h1 .pas { transition: opacity .08s linear, transform .15s cubic-bezier(.55,0,.9,.45); }
+  .scena.cazut h1 .pas:nth-child(2) { transition-delay: .55s; }
+  .scena.cazut p.pas { transition-delay: 1.2s; } .scena.cazut a.pas { transition-delay: 1.5s; }
+
+  /* Pașii: numărul arată ordinea reală în care lucrează agenția */
+  .pasul { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: baseline; margin: 0 0 14px; }
+  .pasul b { font: 800 44px/0.8 var(--ui); color: var(--hartie); opacity: .5; font-variant-numeric: tabular-nums; }
+  .pasul h2 { font: 800 clamp(24px, 2vw, 32px)/1.05 var(--ui); letter-spacing: -0.02em; margin: 0; }
+  .pasul p { grid-column: 2; margin: 6px 0 0; color: #d4d8d3; font-size: 16px; line-height: 1.5; max-width: 52ch; }
+
+  /* Masa: brief și ștampile în stânga, rosterul în dreapta */
+  .masa { display: grid; grid-template-columns: minmax(330px, 400px) 1fr; gap: 30px clamp(24px, 4vw, 70px); max-width: 1560px; margin: 0 auto; padding: 90px clamp(18px, 3vw, 44px) 40px; }
+  .unelte { position: sticky; top: 24px; align-self: start; }
+  .fisa { background: var(--hartie); color: var(--cerneala); padding: 22px 24px 18px; transform: rotate(-0.7deg); box-shadow: 0 1px 0 #0002, 0 22px 40px -26px #000d; margin-bottom: 34px; position: relative; }
+  .fisa h3 { font: 800 22px/1 var(--ui); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .rand { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px dashed #9aa09a; font-size: 15px; }
+  .rand label { flex: none; }
+  .fisa input, .fisa select { font-size: 15px; color: var(--cerneala); background: transparent; border: 0; border-bottom: 2px solid var(--cerneala); padding: 2px 0; min-width: 0; width: 58%; text-align: right; }
+  .loc-stampila { position: relative; height: 96px; margin-top: 10px; border: 2px dashed #9aa09a; display: grid; place-items: center; color: #6f746f; font-size: 14px; }
+  .loc-stampila img { position: absolute; width: 84%; left: 8%; top: 50%; margin-top: -14%; transform: rotate(var(--r, -4deg)); mix-blend-mode: multiply; pointer-events: none; }
+  .stampile { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .stampila-birou { position: relative; background: none; border: 0; padding: 0; cursor: grab; display: block; transition: transform .18s cubic-bezier(.3,.7,.3,1.2); }
+  .stampila-birou img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .stampila-birou:hover { transform: translateY(-3px); }
+  .stampila-birou[aria-pressed=true] { opacity: .45; }
+  .stampila-birou span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stampila-zbor { position: fixed; z-index: 30; pointer-events: none; margin: 0; }
+
+  .plansa-zona { position: relative; min-width: 0; }
+  .plansa-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 8px; min-height: 92px; }
+  .plansa-cap h2 { font: 800 clamp(30px, 3.2vw, 50px)/1 var(--ui); letter-spacing: -0.025em; margin: 0 0 8px; }
+  .plansa-cap p { margin: 0; color: #d4d8d3; font-size: 16px; line-height: 1.5; max-width: 60ch; }
+  #plansa { position: relative; height: max(600px, calc(100vh - 190px)); }
+  .ob, .eticheta, .nr { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; transition: transform var(--t, .85s) cubic-bezier(.25,.75,.25,1.03), opacity .35s, filter .6s; transition-delay: var(--d, 0s); }
+  .ob { background: none; border: 0; padding: 0; cursor: default; }
+  .ob.alegibil { cursor: pointer; }
+  .ob img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+  .ob.deoparte { filter: brightness(.48) saturate(.6); }
+  .nr { font: 800 34px/1 var(--ui); font-variant-numeric: tabular-nums; color: var(--hartie); width: 46px; text-align: right; }
+  .nr.urca { color: #a5c1f2; } .nr.coboara { color: #f0939f; }
+  .eticheta { background: var(--hartie); color: var(--cerneala); padding: 7px 13px 9px; box-shadow: 0 10px 18px -12px #000c, 0 1px 0 #0002; font-size: 12.5px; white-space: nowrap; }
+  .eticheta b { display: block; font: 800 21px/1.1 var(--ui); font-variant-numeric: tabular-nums; }
+  .eticheta.slab { background: #b4b8b1; white-space: normal; width: 210px; padding: 5px 10px 6px; } .eticheta.slab b { font-weight: 600; font-size: 13px; line-height: 1.3; color: #3e423e; }
+  .eticheta.alegibil { cursor: pointer; }
+  .eticheta .tipareste { display: block; margin-top: 3px; font: 600 12.5px var(--ui); color: var(--albastru); text-decoration: underline; text-underline-offset: 3px; }
+  .ascuns { opacity: 0; pointer-events: none; }
+  .ob.alegibil:hover, .ob.alegibil:focus-visible { filter: drop-shadow(0 10px 10px #0006) brightness(1.06); }
+  .deoparte-nota { position: absolute; left: 60%; right: 0; top: 0; color: #b7bcb6; font-size: 14px; line-height: 1.45; text-align: center; margin: 0; transition: opacity .4s; }
+  .hartie-terminata { color: var(--hartie); font: 600 18px var(--ui); padding: 16px 0; }
+
+  /* Imprimanta: bonul Proof iese din fantă (fanta: 850/1500 lățime, la 790/1000 înălțime) */
+  .tiparire { max-width: 1560px; margin: 0 auto; padding: 40px clamp(18px, 3vw, 44px) 90px; }
+  .tiparire .pasul { max-width: 1080px; margin: 0 auto 0; }
+  .tipar-zona { position: relative; max-width: 1080px; margin: -20px auto 0; scroll-margin-top: 10px; }
+  .tipar-zona > img { display: block; width: 100%; height: auto; position: relative; z-index: 1; pointer-events: none; }
+  .tipar-zona.goala .gura { display: none; }
+  .gol { position: absolute; z-index: 2; left: 0; right: 0; top: 81%; text-align: center; color: #b7bcb6; font-size: 16px; }
+  .gura { position: relative; z-index: 2; width: calc(56.4% + 24px); margin: -14% auto 0; overflow: hidden; padding: 0 12px 40px; }
+  .hartie { background: var(--hartie); color: var(--cerneala); padding: 26px 28px 30px; box-shadow: 0 24px 50px -28px #000b; }
+  .dinti { --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; -webkit-mask: var(--zz); mask: var(--zz); padding-bottom: 38px; }
+  .hartie h1, .hartie h2 { font-family: var(--ui); font-weight: 800; margin: 0 0 12px; line-height: 1.02; letter-spacing: -0.01em; }
+  .hartie h1 { font-size: 34px; } .hartie h2 { font-size: 22px; }
+  .sub { font-size: 14px; margin: 0 0 12px; }
+  .dovada { position: relative; }
+  .dovada .rand { font-size: 17px; padding: 9px 0; }
+  .dovada.iese { animation: iese var(--feed, 3s) steps(var(--pasi, 60), end) both; }
+  @keyframes iese { from { transform: translateY(-100%); } to { transform: none; } }
+  .citat { font-size: 17px; line-height: 1.5; margin: 6px 0; padding-left: 14px; border-left: 3px solid var(--albastru); }
+  .intrebare { border-left-color: #9aa09a; }
+  #text { white-space: pre-wrap; font-size: 16px; line-height: 1.55; }
+  .eticheta-ai { font-size: 13px; color: #5d625d; }
+  .actiuni { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 24px; }
+  button.tipar { width: 100%; padding: 14px; border: 0; background: var(--cerneala); color: var(--hartie); font: 600 17px var(--ui); cursor: pointer; }
+  button.tipar:disabled { opacity: .55; cursor: wait; }
+  .ad { margin: 14px 0; font-size: 17px; }
+  .ad .stampila { font-size: 22px; margin-left: 8px; }
+  .flux { margin: 8px 0 20px; height: 360px; overflow: auto; border-top: 2px dashed #9aa09a; border-bottom: 2px dashed #9aa09a; }
+  .flux div { position: relative; display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; font-size: 15px; border-bottom: 1px dotted #c3c7c2; }
+  .flux .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .flux .e { white-space: nowrap; font-weight: 600; }
+  .flux .intentie .e { color: var(--albastru); }
+  .flux .suspect .t, .flux .suspect .e { text-decoration: line-through; color: #7d827d; }
+  .flux .stampila { position: absolute; right: 22%; top: -2px; font-size: 16px; }
+  .stampila-mare { position: absolute; left: var(--x, 50%); top: var(--y, 30%); width: 230px; height: 92px; margin: -46px 0 0 -115px; background: url(/static/img/stampila-valid.png) center / contain no-repeat; mix-blend-mode: multiply; transform: rotate(var(--r, -7deg)); pointer-events: none; z-index: 3; }
+  .stampila-mare.cade { animation: cade .13s cubic-bezier(.6,0,.9,.5) both; }
+  @keyframes cade { from { transform: rotate(var(--r)) scale(1.3); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(var(--r)) scale(1); } }
+  .dovada.lovit { animation: lovit .16s ease-out; }
+  @keyframes lovit { 35% { transform: translateY(2px); } }
+  .apasa { position: relative; overflow: hidden; }
+  .apasa i { position: absolute; inset: auto 0 0 0; height: 4px; background: var(--albastru); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .rupt { animation: rupe .45s cubic-bezier(.3,.6,.2,1) forwards; }
+  @keyframes rupe { to { transform: translateY(18px) rotate(1.4deg); opacity: 0; } }
+
+  @media (max-width: 980px) {
+    .masa { grid-template-columns: 1fr; padding-top: 60px; }
+    .unelte { position: static; }
+    .stampile { grid-template-columns: repeat(4, 1fr); }
+    .scena { height: auto; min-height: 0; background: none; overflow: visible; }
+    .scena video { position: relative; height: 58svh; object-position: 52% center; background: #2b2e2a url(/static/video/intro-final.jpg) 52% center / cover; }
+    .scena .titlu { position: static; width: auto; padding: 26px 20px 10px; }
+    .scena h1 { font-size: 44px; }
+    .reia { top: calc(58svh - 40px); bottom: auto; right: 16px; color: var(--hartie); }
+    #plansa { height: auto; display: flex; flex-direction: column; gap: 4px; }
+    .rand-mobil { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 0 10px; }
+    .ob, .eticheta, .nr { position: static; transform: none !important; }
+    .rand-mobil .ob { width: 100% !important; grid-column: 2; }
+    .rand-mobil .nr { grid-row: 1; font-size: 22px; width: auto; }
+    .rand-mobil .eticheta { grid-column: 2; justify-self: start; margin: -10px 0 8px; }
+    .deoparte-nota { position: static; text-align: left; margin: 14px 0 6px; max-width: none; }
+    .tipar-zona { overflow: hidden; margin-top: 0; }
+    .tipar-zona > img { width: 170%; margin-left: -35%; }
+    .gura { width: 96.4%; margin-top: -23.8%; padding: 0 4px 40px; }
+  }
+  @media (max-width: 560px) { .stampile { grid-template-columns: 1fr 1fr; } .actiuni { grid-template-columns: 1fr; } .fisa input, .fisa select { width: 52%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .scena .pas, .scena h1 .pas { opacity: 1; transform: none; }
+    .ob, .eticheta, .nr, .stampila-birou { transition: none; }
+    .dovada.iese, .stampila-mare.cade, .dovada.lovit { animation: none; }
+  }
+  @media print { body { background: #fff; } .lampa, .scena, .masa, .ecrane, .subsol, .tiparire > .pasul, .tipar-zona > img, .gol { display: none !important; } .gura { width: 100%; margin: 0; overflow: visible; } #dovada { box-shadow: none; } .actiuni, .apasa { display: none !important; } }
+  .subsol { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 20px 40px; color: #9fa49e; font-size: 13px; line-height: 1.5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="lampa" aria-hidden="true"></div>
+<nav class="ecrane" aria-label="Ecrane">
+  <a href="/birou" aria-current="page">Biroul agenției</a>
+  <a href="/web/monitor/">Monitorizare</a>
+  <a href="/screen?post=tt2">Ecranul cu QR</a>
+  <button class="sunet" id="sunet" aria-pressed="true">Sunet pornit</button>
+</nav>
+<main>
+<header class="scena" id="scena">
+  <video id="clip" src="/static/video/intro.mp4" poster="/static/video/intro-final.jpg" playsinline preload="auto" aria-hidden="true"></video>
+  <div class="titlu">
+    <h1><span class="pas">Urmăritorii nu cumpără.</span><span class="pas">Fanii cumpără.</span></h1>
+    <p class="pas">PR.AI citește comentariile de sub postările sponsorizate, anulează boții și îi arată brandului ce a primit pe bani.</p>
+    <a class="jos pas" href="#masa">Încearcă pe un brand</a>
+  </div>
+  <button class="reia" id="reia">Reia clipul cu sunet</button>
+</header>
+
+<section class="masa" id="masa" aria-label="Alegerea creatorilor">
+  <div class="unelte">
+    <div class="pasul"><b>1</b><h2>Vine un brand</h2><p>Agenția notează ce vrea brandul și câți bani are.</p></div>
+    <form class="fisa" id="fisa" onsubmit="return false">
+      <h3>Brief</h3>
+      <div class="rand"><label for="brand">Brand</label><input id="brand" value="Geci Nordice"></div>
+      <div class="rand"><label for="buget">Buget (euro)</label><input id="buget" type="number" min="0" step="500" value="5000"></div>
+      <div class="rand"><label for="categorie">Categoria</label>
+        <select id="categorie"><option value="">alta</option><option>modă</option><option>transport</option><option>telefonie</option><option>băuturi</option><option>alcool</option><option>fast-food</option><option>pariuri</option></select></div>
+      <div class="rand"><label for="tip">Pe cine căutăm</label>
+        <select id="tip"><option value="">pe toți</option><option value="creator">creatori</option><option value="artist">artiști</option><option value="eveniment">evenimente</option></select></div>
+      <div class="loc-stampila" id="loc-stampila"><span id="loc-gol">Obiectivul: pune ștampila aici</span></div>
+    </form>
+    <div class="pasul"><b>2</b><h2>Ce vrea brandul?</h2><p>Pune ștampila pe brief. Rosterul se reașază după ce contează pentru obiectivul ales.</p></div>
+    <div class="stampile" role="group" aria-label="Obiectivul brandului">
+      <button class="stampila-birou" data-obiectiv="vanzari" aria-pressed="false"><img src="/static/img/unealta-vanzari.png" alt=""><span>Obiectiv: vânzări</span></button>
+      <button class="stampila-birou" data-obiectiv="notorietate" aria-pressed="false"><img src="/static/img/unealta-notorietate.png" alt=""><span>Obiectiv: notorietate</span></button>
+      <button class="stampila-birou" data-obiectiv="bilete" aria-pressed="false"><img src="/static/img/unealta-bilete.png" alt=""><span>Obiectiv: bilete</span></button>
+      <button class="stampila-birou" data-obiectiv="lansare" aria-pressed="false"><img src="/static/img/unealta-lansare.png" alt=""><span>Obiectiv: lansare</span></button>
+    </div>
+  </div>
+  <div class="plansa-zona">
+    <div class="plansa-cap">
+      <div>
+        <h2 id="cl-titlu">Rosterul agenției</h2>
+        <p id="cl-explica">Opt nume pe masă. Azi, agenția le vinde după numărul de urmăritori.</p>
+      </div>
+    </div>
+    <div id="plansa" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="tiparire" aria-label="Dovada">
+  <div class="pasul"><b>3</b><h2>Dovada pentru brand</h2><p>Apasă pe un nume din șir. Imprimanta scoate ce a citit AI-ul sub postarea sponsorizată: comentariile reale, cele anulate și de ce. Ții apăsat pe ștampilă ca să trimiți linkul brandului.</p></div>
+  <div class="tipar-zona goala" id="tipar-zona">
+    <img src="/static/img/imprimanta.png" alt="">
+    <p class="gol" id="gol">Imprimanta așteaptă: alege întâi un obiectiv și un nume.</p>
+    <div class="gura">
+    <section class="dovada hartie dinti" id="dovada" tabindex="-1" aria-label="Bonul de dovadă">
+      <h1 id="d-cine"></h1>
+      <p class="sub" id="d-ce"></p>
+      <div class="rand"><span>Comentarii primite</span><span id="d-brut"></span></div>
+      <div class="rand"><span>Anulate (suspecte)</span><span id="d-anulate"></span></div>
+      <div class="rand"><span>Fani mobilizați</span><span id="d-mob"></span></div>
+      <div class="rand"><span>Intenție declarată</span><span id="d-int"></span></div>
+      <p class="ad" id="d-ad"></p>
+      <h2>Ce a citit AI-ul</h2>
+      <p class="sub">Primele comentarii de sub postare, așa cum le-a etichetat modelul nostru. Cele tăiate sunt suspecte și nu intră în cifre.</p>
+      <div class="flux" id="d-flux"></div>
+      <h2>Ce au scris oamenii care vor să cumpere</h2>
+      <div id="d-citate"></div>
+      <h2 style="margin-top:22px">Întrebări rămase fără răspuns</h2>
+      <div id="d-intrebari"></div>
+      <div class="actiuni">
+        <button class="tipar" id="scrie">Scrie textul pentru brand</button>
+        <button class="tipar apasa" id="link">Ține apăsat ca să ștampilezi și să trimiți<i></i></button>
+        <button class="tipar" id="rupe">Rupe bonul și salvează PDF</button>
+      </div>
+      <p class="eticheta-ai" id="d-link"></p>
+      <div id="text"></div>
+    </section>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="subsol">Date fictive, generate pentru demo. Obiectele și imprimanta sunt randate în Blender. Sunete: „Rubber seal dabbed on ink pad”, Subhashish Panigrahi, CC BY 3.0, Wikimedia Commons; „Atm printer prints statement of account”, stephan, domeniu public; „Book, Paper, Pages, assorted”, stephan, domeniu public.</footer>
+
+<script>
+const NUME_TIP = { artist: "artist", creator: "creator", eveniment: "eveniment" };
+const pct = x => Math.round(x * 100) + "%";
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const linistit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const asteapta = ms => new Promise(r => setTimeout(r, ms));
+const euro = x => x == null ? "fără date" : x.toLocaleString("ro-RO") + " €";
+let postCurent = null;
+
+// Sunete reale, vezi video/blender/sunet/CREDITE.md
+const SUNETE = { rand: "/static/sunet/imprimanta.m4a", stampila: "/static/sunet/stampila.m4a", rupere: "/static/sunet/rupere.m4a" };
+let cuSunet = localStorage.getItem("prai_sunet") !== "0";
+const audio = {};
+function joaca(tip, vol) {
+  if (!cuSunet) return;
+  try {
+    const a = (audio[tip] ||= new Audio(SUNETE[tip]));
+    a.currentTime = 0; a.volume = vol ?? (tip === "rand" ? 0.35 : 0.9); a.play().catch(() => {});
+  } catch {}
+}
+const butonSunet = document.getElementById("sunet"), clip = document.getElementById("clip");
+let clipMut = false;
+function arataSunet() { butonSunet.textContent = cuSunet ? "Sunet pornit" : "Sunet oprit"; butonSunet.setAttribute("aria-pressed", String(cuSunet)); clip.muted = !cuSunet || clipMut; }
+butonSunet.onclick = () => { cuSunet = !cuSunet; localStorage.setItem("prai_sunet", cuSunet ? "1" : "0"); arataSunet(); };
+arataSunet();
+
+// Deschiderea. Ștampila lovește bonul la 1,6 s; titlul cade abia după bufnitură.
+const scena = document.getElementById("scena"), BUFNITURA = 1.62;
+function cadeTitlul() { scena.classList.add("cazut"); }
+function pornesteClipul(cuSunetAcum) {
+  scena.classList.remove("cazut");
+  clip.currentTime = 0; clipMut = !cuSunetAcum; arataSunet();
+  return clip.play();
+}
+clip.addEventListener("timeupdate", () => { if (clip.currentTime >= BUFNITURA) cadeTitlul(); });
+clip.addEventListener("ended", cadeTitlul);
+if (linistit()) { clip.removeAttribute("src"); clip.load(); cadeTitlul(); }
+else pornesteClipul(true).catch(() => pornesteClipul(false).catch(cadeTitlul));
+document.getElementById("reia").onclick = () => {
+  if (!cuSunet) { cuSunet = true; localStorage.setItem("prai_sunet", "1"); }
+  if (!clip.getAttribute("src")) clip.src = "/static/video/intro.mp4";
+  pornesteClipul(true).catch(cadeTitlul);
+};
+
+// Masa. La început obiectele stau împrăștiate; când ajungi la ele se așază după urmăritori,
+// iar ștampila de obiectiv le reașază după ce contează. Cine nu are date sau nu trece de brief stă deoparte, în umbră.
+const NUME_ET = { intentie: "vrea să cumpere", intrebare: "întrebare", pozitiv: "laudă", plangere: "plângere", neutru: "neutru", mobilizare: "fan mobilizat" };
+const CU_COST = { col: "pe comentariu cu intenție", val: c => c.cost == null ? null : euro(c.cost) };
+const MODURI = {
+  urm: { titlu: "Rosterul, după urmăritori", col: "urmăritori", explica: "Așa se vinde azi: cine are mai mulți urmăritori stă în față. Ce scriu oamenii în comentarii nu contează.",
+    val: c => c.followers.toLocaleString("ro-RO") },
+  vanzari: { titlu: "Pentru vânzări", ...CU_COST, explica: "Cât costă un comentariu de tipul „de unde iau?” pe postarea sponsorizată. Aici micro-creatorii bat vedetele." },
+  bilete: { titlu: "Pentru bilete", ...CU_COST, explica: "Cât costă un fan care întreabă de bilete sub postarea sponsorizată." },
+  notorietate: { titlu: "Pentru notorietate", col: "pe 1.000 de oameni reali", explica: "Cât plătește brandul ca să ajungă la 1.000 de oameni reali, după ce scoatem boții. Aici vedetele câștigă.",
+    val: c => c.cpm == null ? null : c.cpm.toLocaleString("ro-RO") + " €" },
+  lansare: { titlu: "Pentru o lansare", col: "comentarii entuziaste", explica: "Cât din public e entuziast, plus fanii care răspund când artistul le cere ceva.",
+    val: c => Math.round(c.poz * 100) + "%" + (c.mob ? ` + ${c.mob} mobilizați` : "") },
+};
+// Lățimi la aceeași scară fizică: brățara are 31 cm, eticheta cu sfoară 21 cm, biletul 18 cm.
+const LATIME = { artist: 0.44, creator: 0.291, eveniment: 0.251 };
+const RAPORT = { artist: 220 / 1293, creator: 241 / 692, eveniment: 327 / 852 };
+// Cum au fost lăsate pe masă: x, y ca fracții din planșă, unghi în grade.
+const GRAMADA = { c1: [0.02, 0.06, -8], c2: [0.44, 0.02, 5], c3: [0.10, 0.44, 13], c4: [0.60, 0.26, -11], c5: [0.00, 0.72, 7], c6: [0.38, 0.62, -4], c7: [0.66, 0.70, 17], c8: [0.30, 0.27, -15] };
+let rosterDate = [], mod = null, sir = [], deop = [], motivDeoparte = {};
+const piese = {}, costDupaId = {};
+const mobil = () => matchMedia("(max-width: 980px)").matches;
+
+function construiestePiese() {
+  const pl = document.getElementById("plansa");
+  pl.replaceChildren();
+  const nota = el("p", "deoparte-nota ascuns"); nota.id = "nota-deoparte"; pl.append(nota);
+  rosterDate.forEach(c => {
+    const ob = el("button", "ob"), img = el("img");
+    ob.type = "button"; ob.disabled = true;
+    img.src = `/static/img/obiect-${c.id}.png`; img.alt = ""; img.decoding = "async";
+    ob.append(img); ob.setAttribute("aria-label", `${c.name}, ${NUME_TIP[c.type]}`);
+    const nr = el("span", "nr ascuns"), et = el("div", "eticheta ascuns");
+    et.append(el("span"), el("b"), el("span", "tipareste", "Tipărește dovada"));
+    const tipareste = () => { if (ob.classList.contains("alegibil")) dovada(c.id + "-p1"); };
+    ob.onclick = tipareste; et.onclick = tipareste;
+    const rand = el("div", "rand-mobil"); rand.append(nr, ob, et);
+    pl.append(rand);
+    piese[c.id] = { ob, nr, et, rand };
+  });
+}
+
+function aseaza(fara) {
+  const pl = document.getElementById("plansa"), W = pl.clientWidth, H = pl.clientHeight;
+  const M = mod && MODURI[mod], alegibil = mod && mod !== "urm";
+  const nota = document.getElementById("nota-deoparte");
+  nota.textContent = deop.length ? "Deoparte, în umbră: nu se potrivesc cu brief-ul sau nu au destule date." : "";
+  nota.classList.toggle("ascuns", !deop.length);
+  if (mobil()) { [...sir, ...deop, ...(M ? [] : rosterDate)].forEach((c, i) => { if (i === sir.length && deop.length) pl.append(nota); pl.append(piese[c.id].rand); }); }
+  const rh = sir.length ? Math.min(112, H / sir.length) : 0;
+  const k = sir.length ? Math.min(deop.length ? 0.62 : 0.8, (rh * 1.2) / (W * LATIME.creator * RAPORT.creator)) : 1;
+  const xOb = 60, xEt = xOb + W * LATIME.artist * k + 16;
+  rosterDate.forEach(c => {
+    const p = piese[c.id], w = W * LATIME[c.type], h = w * RAPORT[c.type];
+    p.ob.style.width = w + "px";
+    let x, y, r, s = 1, vizibil = true, slab = false;
+    const iS = sir.indexOf(c), iD = deop.indexOf(c);
+    if (iS >= 0) {
+      s = k; r = ((iS * 37) % 5 - 2) * 0.5;
+      x = xOb - w * (1 - s) / 2; y = iS * rh + rh / 2 - h / 2;
+    } else if (iD >= 0) {
+      // Coloana din umbră: obiect mic, cu motivul scris dedesubt.
+      const pas = Math.min(150, (H - 110) / Math.max(deop.length, 1));
+      s = Math.min(0.55, (W * 0.3) / w); r = [4, -5, 3, -3, 5][iD % 5]; slab = true;
+      x = W * 0.735 - w / 2; y = 110 + iD * pas - h / 2;
+    } else {
+      vizibil = false; [x, y, r] = GRAMADA[c.id]; x *= W; y *= H;
+    }
+    const ordine = iS >= 0 ? iS : iD >= 0 ? sir.length + iD : 0;
+    for (const e of [p.ob, p.nr, p.et]) { e.style.setProperty("--d", fara ? "0s" : ordine * 0.055 + "s"); e.style.setProperty("--t", fara ? "0s" : ".85s"); }
+    p.ob.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
+    p.ob.classList.toggle("deoparte", slab);
+    const poateAlege = alegibil && iS >= 0;
+    p.ob.classList.toggle("alegibil", poateAlege); p.et.classList.toggle("alegibil", poateAlege);
+    p.ob.disabled = !poateAlege;
+    p.et.lastChild.hidden = !poateAlege;
+    p.nr.classList.toggle("ascuns", !vizibil || slab);
+    p.et.classList.toggle("ascuns", !vizibil);
+    p.et.classList.toggle("slab", slab);
+    if (!vizibil) return;
+    p.et.firstChild.textContent = slab ? "" : M.col;
+    p.et.children[1].textContent = slab ? (motivDeoparte[c.id] || "date insuficiente") : M.val(c);
+    if (iS >= 0) {
+      p.nr.textContent = iS + 1;
+      p.nr.classList.toggle("urca", mod !== "urm" && iS < c.locUrm);
+      p.nr.classList.toggle("coboara", mod !== "urm" && iS > c.locUrm);
+      p.nr.style.transform = `translate(0px, ${iS * rh + rh / 2 - 17}px)`;
+      p.et.style.transform = `translate(${xEt}px, ${iS * rh + rh / 2 - 30}px) rotate(${((iS * 53) % 5 - 2) * 0.4}deg)`;
+    } else {
+      p.et.style.transform = `translate(${W * 0.735 - 105}px, ${y + h / 2 + h * s / 2 + 2}px) rotate(${r / 3}deg)`;
+    }
+  });
+  document.getElementById("cl-titlu").textContent = M ? M.titlu : "Rosterul agenției";
+  if (M) document.getElementById("cl-explica").textContent = M.explica;
+}
+
+function dupaUrmaritori() {
+  mod = "urm"; motivDeoparte = {};
+  sir = [...rosterDate].sort((a, b) => b.followers - a.followers); deop = [];
+  aseaza(linistit());
+}
+
+// Brief-ul trimis la /api/match: ordinea și excluderile vin din server, cifrele de pe etichete din /api/roster.
+let cerere = 0;
+async function potriveste() {
+  if (!mod || mod === "urm") return;
+  const eu = ++cerere;
+  const corp = { brand: brand.value, objective: mod, type: tip.value || null, categorie: categorie.value || null, buget: buget.value ? Number(buget.value) : null };
+  try {
+    const r = await fetch("/api/match", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corp) }).then(r => { if (!r.ok) throw new Error(); return r.json(); });
+    if (eu !== cerere) return;
+    const M = MODURI[mod], dupaId = id => costDupaId[id];
+    const ordonati = r.ranking.map(x => dupaId(x.id)).filter(Boolean);
+    sir = ordonati.filter(c => M.val(c) != null);
+    const faraDate = ordonati.filter(c => M.val(c) == null), exclusi = r.excluded.map(x => dupaId(x.id)).filter(Boolean);
+    motivDeoparte = {};
+    faraDate.forEach(c => motivDeoparte[c.id] = "date insuficiente: sub 15 comentarii cu intenție");
+    r.excluded.forEach(x => motivDeoparte[x.id] = (x.reasons[0] || "nu se potrivește cu brief-ul").replace(/\.$/, ""));
+    deop = [...faraDate, ...exclusi];
+    const vazut = new Set([...sir, ...deop].map(c => c.id));
+    deop.push(...rosterDate.filter(c => !vazut.has(c.id)));
+    aseaza(linistit());
+  } catch {
+    document.getElementById("cl-explica").textContent = "Căutarea nu a mers: serverul nu răspunde. Verifică conexiunea și pune din nou ștampila.";
+  }
+}
+let tBrief;
+document.getElementById("fisa").addEventListener("input", () => { clearTimeout(tBrief); tBrief = setTimeout(potriveste, 250); });
+
+fetch("/api/roster").then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(rs => {
+  rosterDate = rs.map(c => ({ id: c.id, name: c.name, type: c.type, followers: c.followers, cost: c.cost_pe_intentie, tarif: c.tarif, intent: c.intent_sponsorizat,
+    cpm: c.cost_pe_1000_reali, poz: c.pozitiv, mob: c.mobilizare }));
+  rosterDate.forEach(c => costDupaId[c.id] = c);
+  [...rosterDate].sort((a, b) => b.followers - a.followers).forEach((c, i) => c.locUrm = i);
+  construiestePiese(); aseaza(true);
+  // Singura mișcare care pornește singură: când masa intră în ecran, agenția așază rosterul după urmăritori.
+  const obs = new IntersectionObserver(e => { if (e[0].isIntersecting && !mod) { obs.disconnect(); setTimeout(dupaUrmaritori, linistit() ? 0 : 500); } }, { threshold: 0.45 });
+  obs.observe(document.getElementById("plansa"));
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => aseaza(true), 120); });
+}).catch(() => {
+  document.getElementById("plansa").replaceChildren(el("p", "hartie-terminata", "Hârtie terminată: serverul nu răspunde. Verifică conexiunea și reîncarcă pagina."));
+});
+
+// Ștampila de obiectiv: se ridică de pe masă, lovește brief-ul și lasă tuș; abia atunci se reașază rosterul.
+const loc = document.getElementById("loc-stampila");
+document.querySelectorAll(".stampila-birou").forEach(b => b.onclick = async () => {
+  const ob = b.dataset.obiectiv;
+  if (!rosterDate.length) return;
+  document.querySelectorAll(".stampila-birou").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const pune = () => {
+    loc.querySelector("img")?.remove();
+    document.getElementById("loc-gol").hidden = true;
+    const urma = el("img"); urma.src = `/static/img/tus-${ob}.png`; urma.alt = "Obiectiv: " + b.textContent.trim().replace("Obiectiv: ", "");
+    urma.style.setProperty("--r", (-6 + Math.random() * 5) + "deg");
+    loc.append(urma); joaca("stampila");
+    mod = ob; potriveste();
+  };
+  if (linistit()) { pune(); return; }
+  const a = b.getBoundingClientRect(), t = loc.getBoundingClientRect();
+  const zbor = b.querySelector("img").cloneNode(); zbor.className = "stampila-zbor";
+  Object.assign(zbor.style, { left: a.left + "px", top: a.top + "px", width: a.width + "px" });
+  document.body.append(zbor); b.style.visibility = "hidden";
+  const dx = t.left + t.width / 2 - (a.left + a.width / 2), dy = t.top + t.height / 2 - (a.top + a.height / 2);
+  const anim = zbor.animate([
+    { transform: "none", filter: "drop-shadow(0 0 0 #0000)" },
+    { transform: "translate(0, -14px) scale(1.1) rotate(-3deg)", filter: "drop-shadow(0 22px 16px #0008)", offset: 0.18 },
+    { transform: `translate(${dx}px, ${dy - 22}px) scale(1.12) rotate(-6deg)`, filter: "drop-shadow(0 26px 18px #0008)", offset: 0.62 },
+    { transform: `translate(${dx}px, ${dy}px) scale(0.97) rotate(-6deg)`, filter: "drop-shadow(0 2px 2px #0009)", offset: 0.7 },
+    { transform: `translate(${dx}px, ${dy - 4}px) scale(1) rotate(-6deg)`, filter: "drop-shadow(0 6px 6px #0008)", offset: 0.76 },
+    { transform: `translate(${dx}px, ${dy - 4}px) scale(1) rotate(-6deg)`, filter: "drop-shadow(0 6px 6px #0008)", offset: 0.84 },
+    { transform: "none", filter: "drop-shadow(0 0 0 #0000)" },
+  ], { duration: 1250, easing: "cubic-bezier(.4,0,.3,1)" });
+  setTimeout(pune, 1250 * 0.7);
+  await anim.finished.catch(() => {});
+  zbor.remove(); b.style.visibility = "";
+});
+
+// Bonul Proof iese din imprimantă în pași mici, ca hârtia trasă de motor.
+let tiparire = 0;
+async function dovada(pid) {
+  postCurent = pid;
+  const eu = ++tiparire;
+  const zona = document.getElementById("tipar-zona"), gol = document.getElementById("gol");
+  let d;
+  try { d = await fetch("/api/proof/" + pid).then(r => { if (!r.ok) throw new Error(); return r.json(); }); }
+  catch { gol.textContent = "Dovada nu s-a putut tipări: serverul nu răspunde. Încearcă din nou."; zona.scrollIntoView({ behavior: "smooth" }); return; }
+  if (eu !== tiparire) return;
+  const s = d.stats;
+  document.getElementById("d-cine").textContent = d.creator.name;
+  document.getElementById("d-ce").textContent = `Postarea sponsorizată ${pid}, ${d.post.views.toLocaleString("ro-RO")} vizualizări`;
+  document.getElementById("d-brut").textContent = s.raw;
+  document.getElementById("d-anulate").textContent = s.suspect;
+  document.getElementById("d-mob").textContent = s.mobilization;
+  document.getElementById("d-int").textContent = `${s.intent} (${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])})`;
+  const ad = document.getElementById("d-ad"); ad.replaceChildren("Marcaj de publicitate pe postare");
+  ad.append(el("span", "stampila " + (d.ad_label_ok ? "valid" : "anulat"), d.ad_label_ok ? "există" : "lipsește"));
+  const cit = document.getElementById("d-citate"); cit.replaceChildren(...(d.intent_quotes.length ? d.intent_quotes.map(q => el("p", "citat", q)) : [el("p", "sub", "Niciun comentariu cu intenție.")]));
+  const intr = document.getElementById("d-intrebari"); intr.replaceChildren(...(d.open_questions.length ? d.open_questions.map(q => el("p", "citat intrebare", q)) : [el("p", "sub", "Nicio întrebare deschisă.")]));
+  document.getElementById("text").textContent = ""; document.getElementById("d-link").textContent = "";
+  document.getElementById("d-flux").replaceChildren();
+  const dov = document.getElementById("dovada");
+  dov.querySelector(".stampila-mare")?.remove();
+  dov.classList.remove("iese", "rupt", "lovit");
+  zona.classList.remove("goala"); gol.hidden = true;
+  zona.scrollIntoView({ behavior: linistit() ? "auto" : "smooth", block: "start" });
+  if (!linistit()) {
+    dov.style.transform = "translateY(-100%)";
+    await asteapta(700);
+    if (eu !== tiparire) return;
+    const sec = Math.min(4.2, Math.max(2.4, dov.offsetHeight / 420));
+    dov.style.setProperty("--feed", sec + "s"); dov.style.setProperty("--pasi", Math.round(sec * 22));
+    dov.style.transform = ""; void dov.offsetWidth; dov.classList.add("iese");
+    for (let i = 0; i < Math.ceil(sec / 1.1); i++) setTimeout(() => eu === tiparire && joaca("rand", 0.45), i * 1100);
+    await asteapta(sec * 550);
+  }
+  dov.focus({ preventScroll: true });
+  flux(pid, eu);
+}
+
+async function flux(pid, eu) {
+  let cs;
+  try { cs = await fetch(`/api/proof/${pid}/comentarii?n=40`).then(r => r.json()); } catch { return; }
+  const f = document.getElementById("d-flux"); f.replaceChildren();
+  const rapid = linistit();
+  for (const c of cs) {
+    if (postCurent !== pid || eu !== tiparire) return;
+    const tip = c.flag || c.label, d = el("div", tip);
+    d.append(el("span", "t", c.text), el("span", "e", NUME_ET[tip] || tip));
+    f.append(d); f.scrollTop = f.scrollHeight;
+    if (c.flag === "suspect") {
+      const s = el("span", "stampila anulat", "anulat"); s.title = c.reason || ""; d.append(s);
+      if (!rapid) { s.animate([{ transform: "scale(1.7) rotate(-14deg)", opacity: 0 }, { transform: "rotate(-6deg)", opacity: 1 }], { duration: 200, easing: "ease-out" }); joaca("stampila", 0.55); await asteapta(260); }
+    } else if (!rapid) { if (cs.indexOf(c) % 8 === 0) joaca("rand"); await asteapta(90); }
+  }
+  const r = costDupaId[pid.split("-")[0]];
+  if (r && r.cost != null && postCurent === pid && eu === tiparire) {
+    const tot = el("div", "intentie");
+    tot.append(el("span", "t", `Tarif ${euro(r.tarif)} ÷ ${r.intent} comentarii cu intenție`), el("span", "e", `${euro(r.cost)} pe comentariu`));
+    f.append(tot); f.scrollTop = f.scrollHeight;
+  }
+}
+
+document.getElementById("scrie").onclick = async () => {
+  const b = document.getElementById("scrie"), t = document.getElementById("text");
+  b.disabled = true; t.textContent = "Se scrie textul…";
+  try {
+    const r = await fetch(`/api/proof/${postCurent}/text`, { method: "POST" });
+    if (!r.ok) throw new Error();
+    const j = await r.json();
+    t.textContent = j.text;
+    document.getElementById("d-link").textContent = (j.label === "text generat cu AI" ? "Text generat cu AI" : "Text din șablon, fiindcă AI-ul nu a răspuns") + ", din cifrele de mai sus. Citește-l înainte să-l trimiți.";
+  } catch { t.textContent = "Textul nu s-a putut genera. Verifică conexiunea și încearcă din nou."; }
+  b.disabled = false;
+};
+
+// Ștampila VALID: cu cât ții mai mult, cu atât tușul e mai apăsat. Cade peste cifrele bonului.
+const linkBtn = document.getElementById("link");
+let apasatDe = 0, cadruApasare = 0;
+function porneste(ev) {
+  if (ev.type === "keydown" && ev.key !== " " && ev.key !== "Enter") return;
+  if (ev.repeat || apasatDe) return;
+  ev.preventDefault();
+  apasatDe = performance.now();
+  const creste = () => { linkBtn.style.setProperty("--p", Math.min(1, (performance.now() - apasatDe) / 1500)); cadruApasare = requestAnimationFrame(creste); };
+  creste();
+}
+async function elibereaza(ev) {
+  if (!apasatDe) return;
+  if (ev.type === "keyup" && ev.key !== " " && ev.key !== "Enter") return;
+  cancelAnimationFrame(cadruApasare);
+  const tinut = performance.now() - apasatDe; apasatDe = 0;
+  linkBtn.style.setProperty("--p", 0);
+  const nota = document.getElementById("d-link");
+  if (tinut < 450) { nota.textContent = "Ține apăsat puțin mai mult, ca la o ștampilă adevărată."; return; }
+  const dov = document.getElementById("dovada"), tinta = document.getElementById("d-int").closest(".rand");
+  dov.querySelector(".stampila-mare")?.remove();
+  const st = el("div", "stampila-mare cade");
+  st.style.opacity = Math.min(1, 0.45 + tinut / 1800);
+  st.style.setProperty("--x", (55 + Math.random() * 12) + "%");
+  st.style.setProperty("--y", (tinta.offsetTop - 10) + "px");
+  st.style.setProperty("--r", (-11 + Math.random() * 7) + "deg");
+  st.setAttribute("role", "img"); st.setAttribute("aria-label", "Ștampila VALID");
+  dov.append(st); joaca("stampila");
+  dov.classList.remove("iese", "lovit"); void dov.offsetWidth; dov.classList.add("lovit");
+  try {
+    const r = await fetch(`/api/proof/${postCurent}/share`, { method: "POST" });
+    if (!r.ok) throw new Error();
+    const url = location.origin + (await r.json()).link;
+    try { await navigator.clipboard.writeText(url); nota.textContent = "Ștampilat. Linkul pentru brand e copiat: " + url; }
+    catch { nota.textContent = "Ștampilat. Linkul pentru brand: " + url; }
+  } catch { nota.textContent = "Ștampila n-a ajuns la server. Verifică conexiunea și încearcă din nou."; st.remove(); }
+}
+["pointerdown", "keydown"].forEach(t => linkBtn.addEventListener(t, porneste));
+["pointerup", "pointerleave", "keyup"].forEach(t => linkBtn.addEventListener(t, elibereaza));
+document.getElementById("rupe").onclick = () => {
+  const dov = document.getElementById("dovada");
+  joaca("rupere");
+  if (linistit()) { window.print(); return; }
+  dov.classList.remove("iese", "lovit");
+  dov.classList.add("rupt");
+  setTimeout(() => { dov.classList.remove("rupt"); window.print(); }, 480);
+};
+</script>
+</body>
+</html>
