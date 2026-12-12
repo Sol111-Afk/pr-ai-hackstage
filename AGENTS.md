@@ -25,3 +25,32 @@
 - Simplu și lizibil, fără abstracții inutile.
 - Cifrele se calculează în cod. LLM-ul doar etichetează sau scrie text pornind de la cifre deja calculate.
 - Nu folosim formularea „imun la prompt injection”, ci „rezistent”, cu teste care o demonstrează.
+
+## Frontend: să NU arate generat de AI
+Interfața trebuie să pară făcută de un designer pentru acest proiect, nu un șablon. Orice pagină trece prin regulile de mai jos înainte de PR.
+
+**Înainte de cod:** un plan scurt (4–6 culori hex cu nume, fonturile și rolul lor, schița layout-ului în ASCII), aprobat de @Sol111-Afk. Identitatea vine din lumea proiectului (muzică, scenă, backstage, afișe de concert, brățări de festival, contracte cu branduri), nu din SaaS generic.
+
+**Interzis (semne clasice de pagină generată):**
+- gradient violet/indigo, glassmorphism, „glow” neon, gradient pe text
+- fundal crem #F4F1EA cu serif mare și accent teracotă (#D97757); negru-nuanțat (#0B0B0B, #0F0F12, #111) cu un singur accent verde-acid sau violet
+- totul în carduri identice, același border-radius peste tot, aceeași umbră gri sub fiecare card
+- grila de 3 „features” cu iconițe, hero cu „cifră mare + etichetă mică + accent gradient”
+- etichete ALL CAPS cu litere rășfirate deasupra fiecărui titlu; un singur cuvânt din titlu colorat/italic
+- „A · B · C” cu puncte la mijloc, „CUVÂNT — fragment”, săgeata „→” lipită de butoane, font monospace pentru etichete mici
+- numerotare 01 / 02 / 03 dacă nu e chiar o succesiune
+- emoji ca iconițe, ✨, iconițe lucide puse peste tot din reflex
+- animații fade-and-slide pe fiecare secțiune și hover pe fiecare card
+- fonturile implicite (Inter, Roboto, Arial, system-ui) folosite doar fiindcă sunt la îndemână
+- texte de marketing goale („Empower your brand”, „Unlock insights”), testimoniale și cifre inventate
+
+**Obligatoriu:**
+- fonturi alese pentru proiect, maxim două familii, scară tipografică clară; titlurile au personalitate prin tipografie, nu prin decor
+- un singur element memorabil pe ecran; restul liniștit
+- o singură mișcare orchestrată (de ex. când intră un comentariu live); restul doar ca răspuns la acțiuni
+- structura vizuală (borduri, numere, etichete) are sens informațional, nu decorativ
+- text în română simplă, din perspectiva utilizatorului; butonul spune exact ce face; erorile spun ce s-a întâmplat și ce faci
+- responsive pe telefon, focus vizibil la tastatură, `prefers-reduced-motion` respectat, contrast suficient
+- înainte de PR: screenshot și autocritică — ce element pare „default”? îl schimbi.
+
+**Mai târziu:** animații făcute de mână (de ex. în Blender) pentru momentele cheie din demo.
