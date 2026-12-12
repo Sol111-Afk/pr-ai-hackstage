@@ -187,7 +187,19 @@ def flag_bursts(comments, cta=""):
             g = sorted(g, key=lambda c: c["ts"])
             for c in g[1:]:
                 c["flag"], c["flag_reason"] = "suspect", f"aceeasi propozitie lunga copiata de {len(users)} conturi"
-    generic = [c for c in comments if is_generic(c["text"]) and not c["flag"]]
+    # Comentariile din sală vin de pe telefoane cu token semnat și limită pe IP; când o sală întreagă
+    # scrie „wow” în același minut e o reacție, nu un val de boți. Restul regulilor rămân valabile.
+    generic = [c for c in comments if is_generic(c["text"]) and not c["flag"] and not c["username"].startswith("live_")]
+    # Excepția nu acoperă umflarea intenției: același text scurt de cumpărare de pe 5+ telefoane în 10 min.
+    live_intentie = {}
+    for c in comments:
+        if c["username"].startswith("live_") and not c["flag"] and c.get("label") == "intentie" and is_generic(c["text"]):
+            live_intentie.setdefault(norm(strip_mentions(c["text"])), []).append(c)
+    for g in live_intentie.values():
+        w = densest_window(sorted(g, key=lambda c: c["ts"]), BURST_SPAN)
+        if len({c["username"] for c in w}) >= 5:
+            for c in w:
+                c["flag"], c["flag_reason"] = "suspect", f"același text de cumpărare de pe {len(w)} telefoane în {BURST_SPAN // 60} min"
     if generic:
         base = len(generic) / len(comments)
         w = densest_window(generic, BURST_SPAN)
@@ -315,7 +327,7 @@ def match(b: Brief):
 
 MOTIVE = [("conturi create in serie", "conturi create în serie"), ("copiata", "același text lung, copiat de mai multe conturi"),
           ("intervale regulate", "texte aproape identice, la intervale regulate"), ("aproape identice", "texte aproape identice, venite în câteva minute"),
-          ("generice", "val de comentarii generice")]
+          ("generice", "val de comentarii generice"), ("telefoane", "același text de cumpărare, de pe mai multe telefoane")]
 
 
 def excluderi(comments):
