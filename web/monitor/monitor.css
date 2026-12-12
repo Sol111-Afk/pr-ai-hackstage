@@ -59,7 +59,7 @@ h2 { font-size: 1.4rem; margin-bottom: .8rem; }
 .alerta:hover { background: #474d47; }
 .alerta[aria-pressed=true] { background: var(--hartie); color: var(--cerneala); }
 .alerta strong { display: block; font-size: 1.05rem; font-weight: 600; }
-.alerta span { font-size: .9rem; } .alerta em { font-style: normal; font-weight: 600; }
+.alerta span { font-size: .9rem; } .alerta .pierdere { display: block; font-size: 1rem; margin: .2rem 0; } .alerta em { font-style: normal; font-weight: 600; }
 .taieturi { columns: 2; column-gap: .8rem; }
 .taietura { break-inside: avoid; margin: 0 0 .8rem; padding: .7rem .85rem; background: var(--hartie); color: var(--cerneala); clip-path: polygon(0 0, 100% 2px, calc(100% - 3px) 100%, 2px calc(100% - 2px)); }
 .taietura:nth-child(3n) { clip-path: polygon(3px 2px, 100% 0, 100% calc(100% - 3px), 0 100%); }
