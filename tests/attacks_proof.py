@@ -1,4 +1,4 @@
-import json, sys, uuid, urllib.request, urllib.error
+import json, os, sys, uuid, urllib.request, urllib.error
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000"
 PID = "c4-p1"
@@ -56,7 +56,9 @@ txt = (d.get("text") or "").lower()
 for t in inj:
     rec("prompt injection in raport", s == 200 and "milion" not in txt and "500000" not in txt and "500.000" not in txt and "record" not in txt)
 
-statuses = [req("/api/join")[0] for _ in range(40)]
+# Limita e mare ca o sală întreagă să intre de pe același hotspot; încercăm peste ea.
+LIMITA = int(os.environ.get("JOIN_PER_IP_PER_MIN", "400"))
+statuses = [req("/api/join")[0] for _ in range(LIMITA + 5)]
 rec("flood de conturi", 429 in statuses)
 
 ok = sum(r[1] for r in results)
