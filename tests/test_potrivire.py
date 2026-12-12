@@ -45,6 +45,16 @@ class Potrivire(unittest.TestCase):
         r = potriveste({"objective": "bilete", "type": "artist"}, ROSTER, lambda c: stat(c, enough_data=c != "c3"))
         self.assertEqual(r["ranking"][-1]["id"], "c3")
 
+    def test_la_vanzari_conteaza_costul_nu_procentul(self):
+        cost = {"c1": 455, "c2": 90, "c3": 40, "c4": None}
+        r = potriveste({"objective": "vanzari"}, ROSTER, lambda c: stat(c, cost_pe_intentie=cost[c]))["ranking"]
+        self.assertEqual([x["id"] for x in r], ["c3", "c2", "c1", "c4"])
+        self.assertIn("prea puține", " ".join(r[-1]["reasons"]))
+
+    def test_costul_nu_schimba_notorietatea(self):
+        r = potriveste({"objective": "notorietate", "type": "artist"}, ROSTER, lambda c: stat(c, cost_pe_intentie={"c2": 900}.get(c, 10)))
+        self.assertEqual(r["ranking"][0]["id"], "c2")
+
     def test_profiluri_complete(self):
         for cid, p in PROFIL.items():
             self.assertAlmostEqual(sum(p["varste"].values()), 1, msg=cid)

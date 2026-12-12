@@ -11,7 +11,7 @@ from starlette.concurrency import run_in_threadpool
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "model"))
 sys.path.insert(0, str(ROOT / "server"))
-from potrivire import potriveste
+from potrivire import PE_COST, PROFIL, potriveste
 from classify import classify
 import roi
 from common import SONNET, text_of
@@ -243,9 +243,14 @@ def creator_stats(cid):
     return stats(cs)
 
 
+def cost_sponsorizat(cid, s):
+    """Tariful împărțit la comentariile cu intenție; None când sunt prea puține."""
+    tarif = PROFIL.get(cid, {}).get("tarif")
+    return round(tarif / s["intent"]) if tarif and s and s["intent"] >= MIN_INTENT else None
+
+
 @app.get("/api/roster")
 def roster():
-    from potrivire import PROFIL
     out = []
     for c in ROSTER.values():
         tarif = PROFIL.get(c["id"], {}).get("tarif")
@@ -257,7 +262,7 @@ def roster():
         suficient = intent >= MIN_INTENT
         out.append({**{k: v for k, v in c.items() if k != "profile"}, "stats": creator_stats(c["id"]), "tarif": tarif,
                     "intent_sponsorizat": intent, "date_suficiente": suficient,
-                    "cost_pe_intentie": round(tarif / intent) if tarif and intent and suficient else None,
+                    "cost_pe_intentie": cost_sponsorizat(c["id"], s_sp),
                     "public_curat": curat,
                     "cost_pe_1000_reali": round(1000 * tarif / curat, 1) if tarif and curat else None,
                     "pozitiv": s_sp["positive_rate"] if s_sp else 0, "mobilizare": s_sp["mobilization"] if s_sp else 0})
@@ -276,7 +281,12 @@ class Brief(BaseModel):
 
 @app.post("/api/match")
 def match(b: Brief):
-    return potriveste(b.model_dump(), ROSTER.values(), creator_stats)
+    def pe_postarea_sponsorizata(cid):
+        sp = f"{cid}-p1"
+        s = stats(post_comments(sp) if sp in POSTS else [])
+        return {**s, "cost_pe_intentie": cost_sponsorizat(cid, s)}
+    # La vânzări, toate cifrele de pe card vin de pe aceeași postare sponsorizată.
+    return potriveste(b.model_dump(), ROSTER.values(), pe_postarea_sponsorizata if b.objective in PE_COST else creator_stats)
 
 
 MOTIVE = [("conturi create in serie", "conturi create în serie"), ("copiata", "același text lung, copiat de mai multe conturi"),

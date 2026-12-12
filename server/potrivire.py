@@ -24,6 +24,9 @@ OBIECTIVE = {
 }
 
 
+PE_COST = {"vanzari", "bilete"}
+
+
 def numar(n, unu, multe):
     if n == 1:
         return unu
@@ -55,6 +58,8 @@ def public_potrivit(brief, p):
 def motive(brief, c, p, s):
     lo, hi = s["intent_ci"]
     out = [f"Între {lo:.0%} și {hi:.0%} dintre comentariile rămase după filtrare arată intenție."]
+    if brief.get("objective", "vanzari") in PE_COST and "cost_pe_intentie" in s and s["cost_pe_intentie"] is None:
+        out.append("Sunt prea puține comentarii cu intenție ca să calculăm un cost.")
     if brief.get("varste"):
         cota = sum(p["varste"].get(v, 0) for v in set(brief["varste"]))
         out.append(f"{cota:.0%} din public are vârsta cerută ({', '.join(brief['varste'])}).")
@@ -75,6 +80,7 @@ def motive(brief, c, p, s):
 def potriveste(brief, roster, statistici):
     """Întoarce cine poate fi propus, în ordine, și cine a fost exclus, cu motive."""
     scor = OBIECTIVE.get(brief.get("objective"), OBIECTIVE["vanzari"])
+    pe_cost = brief.get("objective", "vanzari") in PE_COST
     ranking, exclusi = [], []
     for c in roster:
         if brief.get("type") and c["type"] != brief["type"]:
@@ -86,7 +92,10 @@ def potriveste(brief, roster, statistici):
             exclusi.append({**baza, "reasons": blocaje})
             continue
         s = statistici(c["id"])
-        ranking.append({**baza, "score": round(scor(s, c) * public_potrivit(brief, p), 4),
+        cost = s.get("cost_pe_intentie") if pe_cost else None
+        # La vânzări contează câtă intenție din publicul cerut aduce un euro, nu doar procentul.
+        valoare = 1 / cost if cost else scor(s, c)
+        ranking.append({**baza, "score": round(valoare * public_potrivit(brief, p), 6), "are_cost": bool(cost),
                         "reasons": motive(brief, c, p, s), "stats": s})
-    ranking.sort(key=lambda x: (x["stats"]["enough_data"], x["score"]), reverse=True)
+    ranking.sort(key=lambda x: (x["stats"]["enough_data"], x["are_cost"], x["score"]), reverse=True)
     return {"objective": brief.get("objective"), "ranking": ranking, "excluded": exclusi}
