@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etichetare comentarii | PR.AI</title>
+<link rel="stylesheet" href="etichetare.css">
+</head>
+<body>
+<header>
+  <h1>Ce vrea omul ăsta?</h1>
+  <label>Cine etichetează
+    <select id="cine"><option value="A">Persoana A</option><option value="B">Persoana B</option></select>
+  </label>
+</header>
+<main>
+  <p id="comentariu" aria-live="polite"></p>
+  <div id="etichete"></div>
+  <div class="unelte">
+    <button id="inapoi" type="button">Înapoi (←)</button>
+    <button id="sari" type="button">Nu e clar (0)</button>
+  </div>
+</main>
+<footer>
+  <progress id="bara" max="1" value="0"></progress>
+  <p id="stare"></p>
+  <button id="descarca" type="button">Descarcă CSV</button>
+</footer>
+<details>
+  <summary>Cum alegem când e greu</summary>
+  <ul>
+    <li><b>Contează ce vrea omul, nu cuvintele.</b> „De unde iau și eu curajul tău” e laudă, nu intenție.</li>
+    <li><b>A cumpărat deja</b> și e mulțumit sau neutru: intenție. A cumpărat și regretă: plângere.</li>
+    <li><b>Întreabă de preț, link, stoc, livrare sau bilete:</b> intenție, chiar dacă e întrebare.</li>
+    <li><b>Ironie la preț:</b> plângere.</li>
+    <li><b>Laudă și întreabă de preț:</b> intenție.</li>
+    <li><b>Nu ești sigur în 5 secunde:</b> alege „Nu e clar”. Comentariul nu intră în set.</li>
+  </ul>
+  <p>Etichetați separat, fără să vă consultați. La final vedem cât de des sunteți de acord.</p>
+</details>
+<script type="module" src="etichetare.js"></script>
+</body>
+</html>
