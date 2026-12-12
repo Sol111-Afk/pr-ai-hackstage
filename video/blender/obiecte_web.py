@@ -257,4 +257,5 @@ def main():
         tejghea()
 
 
-main()
+if __name__ == "__main__":
+    main()
