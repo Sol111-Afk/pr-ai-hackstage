@@ -520,6 +520,11 @@ def proof_comentarii(pid: str, n: int = 40):
     return [{"text": c["text"], "label": c["label"], "flag": c.get("flag"), "reason": c.get("flag_reason")} for c in cs[:n]]
 
 
+@app.get("/")
+def acasa():
+    return FileResponse(ROOT / "server" / "static" / "acasa.html")
+
+
 @app.get("/birou")
 def birou_page():
     return FileResponse(ROOT / "server" / "static" / "birou.html")
