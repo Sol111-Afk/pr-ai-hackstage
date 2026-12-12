@@ -113,6 +113,8 @@
   .flux { border-block: 1px dashed var(--linie-tare); max-height: 300px; overflow: auto; }
   .flux div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13px; }
   .flux .t { overflow-wrap: anywhere; min-width: 0; }
+  .flux .col { min-width: 0; }
+  .flux .de-ce { display: block; font-size: 11.5px; color: var(--rosu-text); margin-top: 1px; }
   .eticheta { flex: none; color: var(--text2); }
   .eticheta.intentie { color: var(--albastru); font-weight: 600; }
   .flux .suspect .t { text-decoration: line-through; text-decoration-color: var(--rosu-text); color: var(--text2); }
@@ -167,7 +169,7 @@
     <a href="/birou" aria-current="page">Recomandări</a>
     <a href="/festival">Festival</a>
     <a href="/web/monitor/">Monitorizare</a>
-    <a href="/screen?post=tt2">Test live cu publicul</a>
+    <a href="/screen?post=c4-p1">Test live cu publicul</a>
     <p class="jos">Agenție demo. Toți creatorii și comentariile sunt fictive.</p>
   </nav>
 
@@ -385,7 +387,7 @@ async function deschide(id) {
   catch { $("p-ce").textContent = ""; $("flux").replaceChildren(el("div", "eroare", "Dovada nu s-a putut încărca: serverul nu răspunde. Închide panoul și încearcă din nou.")); return; }
   if (eu !== tiparire) return;
   const s = d.stats;
-  $("p-ce").textContent = `${TIP[c.type] || c.type}, postarea sponsorizată ${pid}, ${nr.format(d.post.views)} vizualizări`;
+  $("p-ce").textContent = `${TIP[c.type] || c.type}, postare sponsorizată pentru ${d.post.product}, ${nr.format(d.post.views)} vizualizări`;
   $("k-brut").textContent = nr.format(s.raw); $("k-anulate").textContent = nr.format(s.suspect); $("k-mob").textContent = nr.format(s.mobilization);
   $("k-int").textContent = `${nr.format(s.intent)} (${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])})`;
   if (c.cost != null) {
@@ -413,8 +415,9 @@ async function flux(pid, eu, suspecte) {
   for (const c of cs) {
     if (eu !== tiparire) return;
     const tip = c.flag || c.label, d = el("div", tip);
-    d.append(el("span", "t", c.text), el("span", "eticheta " + tip, ETICHETE[tip] || tip));
-    if (c.flag === "suspect") d.title = c.reason || "";
+    const col = el("span", "col"); col.append(el("span", "t", c.text));
+    if (c.flag === "suspect" && c.reason) col.append(el("small", "de-ce", c.reason));
+    d.append(col, el("span", "eticheta " + tip, ETICHETE[tip] || tip));
     f.append(d); f.scrollTop = f.scrollHeight;
     if (!linistit()) await asteapta(45);
   }

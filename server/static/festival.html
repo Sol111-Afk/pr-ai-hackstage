@@ -113,6 +113,8 @@
   .flux { border-block: 1px dashed var(--linie-tare); max-height: 300px; overflow: auto; }
   .flux div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 13px; }
   .flux .t { overflow-wrap: anywhere; min-width: 0; }
+  .flux .col { min-width: 0; }
+  .flux .de-ce { display: block; font-size: 11.5px; color: var(--rosu-text); margin-top: 1px; }
   .eticheta { flex: none; color: var(--text2); }
   .eticheta.intentie { color: var(--albastru); font-weight: 600; }
   .flux .suspect .t { text-decoration: line-through; text-decoration-color: var(--rosu-text); color: var(--text2); }
@@ -171,7 +173,7 @@
     <a href="/birou">Recomandări</a>
     <a href="/festival" aria-current="page">Festival</a>
     <a href="/web/monitor/">Monitorizare</a>
-    <a href="/screen?post=tt2">Test live cu publicul</a>
+    <a href="/screen?post=c4-p1">Test live cu publicul</a>
     <p class="jos">Agenție demo. Toți creatorii și comentariile sunt fictive.</p>
   </nav>
 
@@ -195,7 +197,7 @@
             </div>
           </fieldset>
           <div class="ce-masuram lat" id="ce-masuram"></div>
-          <div class="nota-cod lat"><b>Biletele cu cod</b>Fiecare artist are codul lui (de exemplu VALUL-INDIE). Așa leagă sponsorul un comentariu de o vânzare. În demo, comenzile sunt simulate și fixate dinainte, nu calculate din comentarii.</div>
+          <div class="nota-cod lat"><b>Biletele cu cod</b>Fiecare artist are codul lui (de exemplu VALUL-INDIE). Comentariile arată din prima zi cine aduce fani; codurile confirmă după campanie. În demo, comenzile sunt simulate și fixate dinainte, nu calculate din comentarii. Onorariul de festival e negociat separat de tariful obișnuit al postării.</div>
         </form>
       </section>
 
@@ -211,7 +213,7 @@
           </div>
         </div>
         <table>
-          <thead><tr><th class="loc">Loc</th><th>Artist</th><th class="dr">Urmăritori</th><th class="dr col-real">Boți anulați</th><th class="dr" id="col-fani">Fani care vor bilete</th><th class="dr" id="col-metrica">Cost pe fan</th><th class="dr col-tarif">Bilete cu cod (simulat)</th></tr></thead>
+          <thead><tr><th class="loc">Loc</th><th>Artist</th><th class="dr">Urmăritori</th><th class="dr col-real">Boți anulați</th><th class="dr" id="col-fani">Fani care vor bilete</th><th class="dr" id="col-metrica">Cost pe fan</th><th class="dr col-tarif">Cost pe bilet cu cod (simulat)</th></tr></thead>
           <tbody id="randuri"><tr><td colspan="7" class="gol-tabel">Se încarcă line-up-ul…</td></tr></tbody>
         </table>
       </section>
@@ -232,6 +234,7 @@
       <div class="rand-bon"><span>Anulate (suspecte)</span><b class="num" id="k-anulate"></b></div>
       <div class="rand-bon"><span>Fani mobilizați</span><b class="num" id="k-mob"></b></div>
       <div class="rand-bon"><span>Intenție declarată</span><b class="num" id="k-int"></b></div>
+      <p class="motiv" id="k-int-tip"></p>
       <div class="calcul" id="calcul" hidden></div>
       <h3>Ce a citit AI-ul <small>Comentariile tăiate nu intră în cifre.</small></h3>
       <div class="flux" id="flux" tabindex="0" role="region" aria-label="Comentarii etichetate"></div>
@@ -300,7 +303,7 @@ function deseneaza() {
     b.type = "button"; b.setAttribute("aria-label", `Deschide dovada pentru ${a.name}`); dv.append(b, el("small", null, TIP[a.type] || a.type)); cine.append(dv);
     const metrica = el("td", "dr metrica num");
     metrica.append(O.cost(a) == null ? el("span", "lipsa", "date insuficiente") : el("span", i === 0 && !azi ? "marcat" : null, euro(O.cost(a))));
-    const cod = el("td", "dr num col-tarif", nr.format(a.cod.bilete)); cod.append(el("span", "cod", a.cod.cod));
+    const cod = el("td", "dr num col-tarif", euro(a.cost_pe_bilet_vandut)); cod.append(el("span", "cod", `${nr.format(a.cod.bilete)} bilete, ${a.cod.cod}`));
     tr.append(loc, cine, el("td", "dr num", nr.format(a.followers)), el("td", "dr num col-real", a.anulate ? nr.format(a.anulate) : "0"), el("td", "dr num", nr.format(O.nr(a))), metrica, cod);
     tr.onclick = () => deschide(a.id);
     return tr;
@@ -320,7 +323,7 @@ async function deschide(id) {
   ales = id; pidAles = pid; document.querySelectorAll("tr.rand").forEach(t => t.classList.toggle("ales", t.dataset.id === id));
   $("p-cine").textContent = a.name;
   $("p-ce").textContent = "Se citesc comentariile de sub postarea de festival…";
-  ["k-brut", "k-anulate", "k-mob", "k-int"].forEach(k => $(k).textContent = "");
+  ["k-brut", "k-anulate", "k-mob", "k-int", "k-int-tip"].forEach(k => $(k).textContent = "");
   $("r-brut").classList.remove("anulat-brut"); $("r-brut").querySelector(".stampila")?.remove(); $("scrisoare").hidden = true;
   $("flux").replaceChildren(); $("citate").replaceChildren(); $("intrebari").replaceChildren(); $("marcaj").replaceChildren();
   $("text").textContent = ""; $("nota").textContent = ""; $("calcul").hidden = true;
@@ -335,6 +338,7 @@ async function deschide(id) {
   $("p-ce").textContent = `${TIP[a.type] || a.type}, postare sponsorizată pentru ${d.post.product}, ${nr.format(d.post.views)} vizualizări`;
   $("k-brut").textContent = nr.format(s.raw); $("k-anulate").textContent = nr.format(s.suspect); $("k-mob").textContent = nr.format(s.mobilization);
   $("k-int").textContent = `${nr.format(s.intent)} (${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])})`;
+  $("k-int-tip").textContent = `din care ${nr.format(a.fani_bilete)} întreabă de bilete și ${nr.format(a.fani_produs)} de ${date.produs}`;
   const fani = O.nr(a), cost = O.cost(a);
   $("calcul").replaceChildren(
     cost == null ? `Onorariu ${euro(a.onorariu)}, dar doar ${fani} fani reali au întrebat. Sub ${date.prag} nu punem un preț.` : `Onorariu ${euro(a.onorariu)} împărțit la ${fani} fani reali care vor ${obiectiv === "bilete" ? "bilet" : "produsul"}`,
@@ -362,8 +366,9 @@ async function flux(pid, eu, suspecte) {
   for (const c of cs) {
     if (eu !== tiparire) return;
     const tip = c.flag || c.label, d = el("div", tip);
-    d.append(el("span", "t", c.text), el("span", "eticheta " + tip, ETICHETE[tip] || tip));
-    if (c.flag === "suspect") d.title = c.reason || "";
+    const col = el("span", "col"); col.append(el("span", "t", c.text));
+    if (c.flag === "suspect" && c.reason) col.append(el("small", "de-ce", c.reason));
+    d.append(col, el("span", "eticheta " + tip, ETICHETE[tip] || tip));
     f.append(d); f.scrollTop = f.scrollHeight;
     if (!linistit()) await asteapta(45);
   }
