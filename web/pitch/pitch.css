@@ -14,10 +14,13 @@ section.acum { display: grid; }
 h1, h2 { font-family: var(--titlu); font-weight: 700; line-height: 1.02; }
 h1 { font-size: calc(5 * var(--u)); }
 ul, ol { list-style: none; padding: 0; }
-.lipsa { display: inline-block; padding: .1em .45em; border: calc(.3 * var(--u)) solid var(--rosu); border-radius: 4px; color: var(--rosu); background: var(--hartie); font: 700 .8em/1.3 var(--titlu); transform: rotate(-3deg); }
 
 .intro { width: 100%; height: 100%; }
 .intro video, .intro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Prima propoziție stă singură pe ecran. */
+.fraza { color: var(--hartie); padding: 0 calc(6 * var(--u)); align-content: center; }
+.fraza h1 { font-size: calc(14 * var(--u)); font-weight: 800; line-height: .95; letter-spacing: -.03em; }
 
 .obiective { background: var(--hartie); padding: calc(5 * var(--u)) calc(6 * var(--u)); align-content: space-between; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: calc(2.1 * var(--u)); }
