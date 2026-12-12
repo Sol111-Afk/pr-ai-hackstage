@@ -59,7 +59,7 @@ python3.12 -m venv .venv
 .venv/bin/uvicorn server.app:app --port 8000
 ```
 
-Serverul are nevoie de `data/train.csv` și de `model/artifacts/`, care nu sunt în repo. Se cer echipei sau se refac, cu o cheie API, rulând pe rând `model/gen_data.py`, `model/label_data.py` și `model/train.py`.
+Serverul are nevoie de `data/train.csv` și de `model/artifacts/`, care nu sunt în repo. Se cer echipei sau se refac, cu o cheie API, rulând pe rând `model/gen_data.py`, `model/label_data.py`, `model/gen_grele.py` (cazuri grele, fără cheie API) și `model/train.py`. Pentru modelul mai mare: `EMB=intfloat/multilingual-e5-base python model/train.py`.
 
 În `.env`:
 - `ANTHROPIC_API_KEY`, pentru textele generate. Fără ea, raportul folosește un șablon.
