@@ -38,8 +38,8 @@ def gen(job, tries=3):
 
 def gen_once(job):
     c, k = job
-    msg = client.messages.create(model=HAIKU, max_tokens=8000,
-        messages=[{"role": "user", "content": PROMPT.format(descriere=descriere(c, k), n=35)}])
+    msg = client.messages.create(model=HAIKU, max_tokens=16000,
+        messages=[{"role": "user", "content": PROMPT.format(descriere=descriere(c, k), n=22)}])
     t = text_of(msg)
     try:
         d = json.loads(t[t.find("{"): t.rfind("}") + 1])
