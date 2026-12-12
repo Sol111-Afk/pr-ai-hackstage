@@ -1,10 +1,11 @@
 const $ = (id) => document.getElementById(id);
 const ETICHETE = [
-  ["intentie", "Intenție", "vrea să ia, să meargă sau a luat"],
-  ["intrebare", "Întrebare", "fără legătură cu cumpăratul"],
-  ["pozitiv", "Pozitiv", "laudă, entuziasm"],
-  ["plangere", "Plângere", "critică, ironie, problemă"],
-  ["neutru", "Neutru", "restul"],
+  ["intentie", "Intenție", "vrea să cumpere sau să meargă, ori a luat deja", "1"],
+  ["intrebare", "Întrebare", "e curios, dar nu de cumpărat", "2"],
+  ["pozitiv", "Pozitiv", "laudă sau se bucură", "3"],
+  ["plangere", "Plângere", "se plânge, critică sau face mișto", "4"],
+  ["neutru", "Neutru", "nimic din cele de sus", "5"],
+  ["neclar", "Nu e clar", "nu mă pot hotărî, îl sar", "0"],
 ];
 const NECLAR = "neclar";
 
@@ -38,12 +39,24 @@ function arata() {
   });
   const n = texte.filter((t) => facute[t]).length, neclare = texte.filter((t) => facute[t] === NECLAR).length;
   $("bara").value = n / texte.length;
-  $("stare").textContent = `${n} din ${texte.length}, dintre care ${neclare} neclare`;
-  $("sari").disabled = gata;
+  const mare = document.createElement("b");
+  mare.textContent = n;
+  $("stare").replaceChildren(mare, `din ${texte.length} etichetate${neclare ? `, ${neclare} neclare` : ""}`);
   $("inapoi").disabled = i === 0;
+}
+// Ultimul comentariu rămâne sus, ștampilat, ca să observi o tastă greșită.
+function stampileaza(text, e) {
+  const s = $("ultimul-stampila");
+  $("ultimul-text").textContent = text;
+  s.textContent = ETICHETE.find(([id]) => id === e)[1];
+  s.className = e;
+  s.hidden = false;
+  void s.offsetWidth;
+  s.classList.add("cade");
 }
 function pune(e) {
   if (i >= texte.length) return;
+  stampileaza(texte[i], e);
   facute[texte[i]] = e;
   salveaza();
   i++;
@@ -51,17 +64,14 @@ function pune(e) {
 }
 const inapoi = () => { if (i > 0) { i--; arata(); } };
 
-ETICHETE.forEach(([id, nume, ajutor], k) => {
+for (const [id, nume, ajutor, tasta] of ETICHETE) {
   const b = document.createElement("button");
-  const mic = document.createElement("small");
-  mic.textContent = ajutor;
   b.type = "button";
   b.dataset.e = id;
-  b.append(`${k + 1}. ${nume}`, mic);
+  for (const [tag, text] of [["kbd", tasta], ["b", nume], ["span", ajutor]]) b.append(Object.assign(document.createElement(tag), { textContent: text }));
   b.onclick = () => pune(id);
   $("etichete").append(b);
-});
-$("sari").onclick = () => pune(NECLAR);
+}
 $("inapoi").onclick = inapoi;
 $("cine").onchange = () => { $("cine").blur(); incarca(); };
 $("descarca").onclick = () => {
@@ -75,8 +85,8 @@ $("descarca").onclick = () => {
 };
 addEventListener("keydown", (e) => {
   if (e.target.matches("select") || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-  if (e.key >= "1" && e.key <= "5") pune(ETICHETE[e.key - 1][0]);
-  else if (e.key === "0") pune(NECLAR);
+  const ales = ETICHETE.find(([, , , tasta]) => tasta === e.key);
+  if (ales) pune(ales[0]);
   else if (e.key === "ArrowLeft") inapoi();
 });
 incarca();

@@ -1,20 +1,55 @@
-@font-face { font-family: Schibsted; src: url(../fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0100-02BA, U+1E00-1E9F; }
-@font-face { font-family: Schibsted; src: url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; unicode-range: U+0000-00FF, U+2000-206F; }
+/* Aceleași fonturi și culori ca server/static/proof.css. A doua adresă e pentru serverul simplu, din rădăcina proiectului. */
+@font-face { font-family: "Archivo Black"; font-weight: 400; src: url(/static/fonts/archivo-black-latin-ext-400-normal.woff2) format("woff2"), url(/server/static/fonts/archivo-black-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Archivo Black"; font-weight: 400; src: url(/static/fonts/archivo-black-latin-400-normal.woff2) format("woff2"), url(/server/static/fonts/archivo-black-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Plex Mono"; font-weight: 400; src: url(/static/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"), url(/server/static/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Plex Mono"; font-weight: 400; src: url(/static/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"), url(/server/static/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Plex Mono"; font-weight: 600; src: url(/static/fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format("woff2"), url(/server/static/fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA; }
+@font-face { font-family: "Plex Mono"; font-weight: 600; src: url(/static/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"), url(/server/static/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+:root { --hartie: #ECEEE9; --cerneala: #1C1B19; --rosu: #C8102E; --albastru: #1F4FA3; --tejghea: #3A3F3A;
+  --titlu: "Archivo Black", "Arial Black", sans-serif; --bon: "Plex Mono", "Courier New", monospace; }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 62rem; padding: 1.2rem; background: #cfdbe6; color: #14284b; font: 400 1rem/1.5 Schibsted, sans-serif; }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
-h1 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+body { margin: 0; min-height: 100vh; background: var(--tejghea); color: var(--cerneala); font: 400 1rem/1.5 var(--bon); }
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+p { margin: 0; }
 button, select { font: inherit; color: inherit; }
-button { border: 0; cursor: pointer; font-weight: 700; }
-:focus-visible { outline: 3px solid #2456c7; outline-offset: 3px; }
-#comentariu { display: grid; align-items: center; min-height: 15rem; margin: 1rem 0; padding: 1.5rem 2rem; background: #fff; font-size: clamp(1.6rem, 5vw, 2.8rem); line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
-#etichete { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
-#etichete button { padding: .9rem .6rem; background: #14284b; color: #fff; text-align: left; }
-#etichete button[aria-pressed=true] { background: #ffe24d; color: #14284b; }
-#etichete small { display: block; font-weight: 400; line-height: 1.3; }
-.unelte { display: flex; gap: .5rem; margin-top: .5rem; }
-.unelte button, #descarca { padding: .6rem 1rem; background: #fff; }
-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.2rem 0; }
-footer p { margin: 0; } progress { flex: 1 1 14rem; height: .8rem; accent-color: #2456c7; }
-summary { cursor: pointer; font-weight: 700; } li { margin: .3rem 0; }
-@media (max-width: 640px) { #etichete { grid-template-columns: 1fr 1fr; } #comentariu { min-height: 11rem; padding: 1rem; } }
+:focus-visible { outline: 3px solid var(--albastru); outline-offset: 2px; }
+
+#ultimul { display: flex; align-items: center; gap: 1rem; min-height: 3.2rem; padding: 0 .4rem .8rem; color: var(--hartie); }
+#ultimul-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
+#ultimul-stampila { flex: none; padding: .1em .5em; border: 3px solid currentColor; border-radius: 4px; background: var(--hartie); color: var(--albastru); font: 400 1rem/1.4 var(--titlu); transform: rotate(-4deg); }
+#ultimul-stampila[hidden] { display: none; }
+#ultimul-stampila.plangere, #ultimul-stampila.neclar { color: var(--rosu); }
+#ultimul-stampila.cade { animation: cade .18s ease-out; }
+@keyframes cade { from { transform: scale(1.6) rotate(-12deg); opacity: 0; } }
+
+.bilet { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; background: var(--hartie);
+  -webkit-mask: radial-gradient(circle .8rem at calc(100% - 15rem) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle .8rem at calc(100% - 15rem) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle .8rem at calc(100% - 15rem) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle .8rem at calc(100% - 15rem) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.corp { padding: 1.8rem 2.2rem 2rem; }
+.context { color: #555a55; }
+#comentariu { display: grid; align-content: center; min-height: 11rem; padding: 1rem 0; font-size: clamp(1.5rem, 3.6vw, 2.3rem); line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+h1 { margin: 0 0 .5rem; font: 400 1.5rem/1.2 var(--titlu); }
+#etichete button { display: grid; grid-template-columns: 2.2rem 8rem 1fr; align-items: center; gap: .9rem; width: 100%; padding: .4rem 0; border: 0; border-top: 1px solid #b5bab4; background: none; text-align: left; cursor: pointer; }
+#etichete button:last-child { border-bottom: 1px solid #b5bab4; }
+#etichete kbd { display: grid; place-items: center; height: 2.2rem; border: 2px solid var(--cerneala); font: 600 1.05rem/1 var(--bon); }
+#etichete b { font-weight: 600; font-size: 1.1rem; }
+#etichete button:hover kbd, #etichete button[aria-pressed=true] kbd { background: var(--cerneala); color: var(--hartie); }
+#etichete button:disabled { opacity: .4; cursor: default; }
+
+.cotor { display: flex; flex-direction: column; gap: 1rem; padding: 1.8rem 1.4rem; border-left: 3px dashed #8d938c; }
+#stare b { display: block; font: 400 3rem/1 var(--titlu); }
+progress { appearance: none; width: 100%; height: .7rem; border: 2px solid var(--cerneala); background: none; }
+progress::-webkit-progress-bar { background: none; } progress::-webkit-progress-value { background: var(--cerneala); } progress::-moz-progress-bar { background: var(--cerneala); }
+.cotor label { display: grid; gap: .2rem; } select { padding: .4rem; border: 2px solid var(--cerneala); border-radius: 0; background: none; }
+.cotor button { padding: .6rem; border: 2px solid var(--cerneala); background: none; font-weight: 600; cursor: pointer; }
+.cotor button:disabled { opacity: .4; cursor: default; }
+#inapoi { margin-top: auto; } #inapoi kbd { font: inherit; } #descarca { background: var(--cerneala); color: var(--hartie); }
+details { max-width: 46rem; margin-top: 1.4rem; color: var(--hartie); } summary { cursor: pointer; font-weight: 600; } li { margin: .35rem 0; }
+
+@media (max-width: 760px) {
+  .bilet { grid-template-columns: minmax(0, 1fr); -webkit-mask: none; mask: none; }
+  .corp { padding: 1.2rem; } #comentariu { min-height: 8rem; }
+  .cotor { border-left: 0; border-top: 3px dashed #8d938c; padding: 1.2rem; }
+  #etichete button { grid-template-columns: 2.2rem 1fr; } #etichete span { grid-column: 2; margin-top: -.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { #ultimul-stampila.cade { animation: none; } }
