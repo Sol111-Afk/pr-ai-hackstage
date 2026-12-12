@@ -17,6 +17,7 @@ import roi
 from common import SONNET, text_of
 import texte
 import demo_data
+from moderare import e_vulgar
 import monitor
 
 SECRET = os.environ.get("PRAI_SECRET", secrets.token_hex(32)).encode()
@@ -382,6 +383,8 @@ async def live_comment(pid: str, c: LiveComment):
     if not hmac.compare_digest(sign(c.device_id), c.token or ""):
         raise HTTPException(403, "dispozitiv necunoscut")
     text = c.text.strip()[:280]
+    if e_vulgar(text):
+        return {"ok": False, "motiv": "limbaj"}
     r = (await run_in_threadpool(classify, [text]))[0]
     COMMENTS.append({"post_id": pid, "comment_id": uuid.uuid4().hex, "username": "live_" + c.device_id[:6],
                      "text": text, "ts": time.time(), "truth": None, **r})

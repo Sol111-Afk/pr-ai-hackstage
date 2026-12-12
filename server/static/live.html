@@ -62,6 +62,7 @@ document.getElementById("b").onclick = async () => {
       body: JSON.stringify({ device_id: d.device_id, token: d.token, text: t.value }) });
     if (!res.ok) throw new Error("Comentariul nu a ajuns. Reîncarcă pagina și încearcă din nou.");
     const j = await res.json();
+    if (j.ok === false) { r.textContent = "Comentariul are limbaj nepotrivit și nu apare pe ecran. Încearcă altceva."; b.disabled = false; return; }
     r.textContent = "Pe bon: " + (NUME[j.label] || j.label) + " ";
     if (j.label === "intentie") { const s = document.createElement("span"); s.className = "stampila valid"; s.textContent = "valid"; r.append(s); }
     t.value = "";
