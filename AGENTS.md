@@ -4,7 +4,7 @@
 - Nimeni nu face push direct pe `main`. Fiecare lucrează pe branch-ul lui (`<utilizator>/...`) și deschide un PR către `main`.
 - Orice PR îl aprobă @Sol111-Afk înainte de merge.
 - Commit-uri mici, cu mesaje scurte în română care spun ce s-a schimbat.
-- În commit-uri, PR-uri, cod și fișiere nu apar nume reale, emailuri personale, numele uneltelor AI folosite sau linii de tip `Co-Authored-By` / „Generated with”.
+- În commit-uri, PR-uri, cod și fișiere nu apar nume reale, emailuri personale, numele uneltelor AI folosite sau linii de tip `Co-Authored-By` / „Generated with”. Excepție: declarația uneltelor AI din `SUBMISIE.md`, cerută de regulament.
 - Commit-urile se fac doar cu identitatea GitHub noreply.
 - Fără secrete în repo: cheile API stau în `.env`, care e în `.gitignore`.
 
