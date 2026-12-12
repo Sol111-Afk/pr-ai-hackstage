@@ -54,3 +54,28 @@ Interfața trebuie să pară făcută de un designer pentru acest proiect, nu un
 - înainte de PR: screenshot și autocritică — ce element pare „default”? îl schimbi.
 
 **Mai târziu:** animații făcute de mână (de ex. în Blender) pentru momentele cheie din demo.
+
+## Animații (Blender): să NU arate generate de AI
+Animațiile servesc un singur moment din demo, din lumea noastră: **bonul termic care se tipărește** și **ștampila care cade pe hârtie**. Nu facem „3D abstract”.
+
+**Înainte de animație:** filmăm cu telefonul referința reală (o ștampilă lovind hârtie, un bon ieșind din imprimantă) și o folosim pentru timing și materiale. Planul (cadre, durată, cameră, lumină) îl aprobă @Sol111-Afk.
+
+**Interzis (semne de 3D generat sau de începător):**
+- materialul gri implicit, cubul/sfera implicite, o singură lumină implicită (sun/point) fără motiv
+- fundal gol cu gradient, obiecte care plutesc în gol
+- suprafețe lucioase, irizate, „holografice”, crom, sticlă, neon, bloom exagerat
+- mișcare lentă și „visătoare”, slow-motion fără motiv (publicul o citește acum ca AI)
+- camera care se rotește la nesfârșit în jurul obiectului; zoom digital
+- aceeași curbă de easing pe tot, mișcare liniară, totul la fel de lin
+- particule, sclipiri, glitch, interfețe holografice
+- suprafețe perfect curate; text 3D extrudat și lucios
+
+**Obligatoriu:**
+- timing luat din referința reală: impact pe 1–2 cadre, mic recul, oprire; momente de pauză (hold)
+- materiale cu imperfecțiuni: fibra hârtiei, cerneala care se întinde puțin, rugozitate variabilă, praf fin
+- lumină motivată (o lampă de birou ca lumină principală + reflexie de la tejghea), umbre reale
+- cameră ca un obiectiv real (50–85 mm), profunzime de câmp discretă, fără orbită
+- culorile din `server/static/proof.css` (hârtie, cerneală, roșu și albastru de ștampilă, tejghea)
+- scurt (3–6 s), un singur moment memorabil, 24/25 fps
+- sunet real (bufnitura ștampilei, imprimanta), nu „whoosh” generic
+- înainte de PR: randarea pusă lângă referința filmată; ce pare „implicit” se schimbă
