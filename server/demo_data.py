@@ -1,4 +1,4 @@
-import csv, random, time
+import csv, json, random, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,6 +14,12 @@ ROSTER = [
     {"id": "c8", "name": "Festivalul Valul", "type": "eveniment", "niche": "festival", "followers": 300_000, "profile": {"intentie": .20, "pozitiv": .40, "plangere": .15, "intrebare": .15, "neutru": .10}},
 ]
 
+CAMPANII = {
+    "c1": "un parfum nou", "c2": "o bautura energizanta", "c3": "tricouri cu designul trupei",
+    "c4": "o geaca de iarna", "c5": "niste casti de gaming", "c6": "o aplicatie de livrare de mancare",
+    "c7": "proteina pudra", "c8": "abonamentele pentru festival",
+}
+
 BOT_TEXTS = ["super produs 🔥🔥", "wow ce tare!!!", "trebuie sa am asta 😍"]
 MOB_TEXT = "Echipa Mara 💜"
 
@@ -25,9 +31,15 @@ def pool():
     return by
 
 
+def pool_postari():
+    f = ROOT / "server" / "demo" / "comentarii.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def build(seed=7):
     rnd = random.Random(seed)
     p = pool()
+    pp = pool_postari()
     t0 = time.time() - 7 * 86400
     posts, comments = [], []
     for c in ROSTER:
@@ -36,12 +48,12 @@ def build(seed=7):
             posted = t0 + k * 86400
             n = rnd.randint(120, 260)
             posts.append({"post_id": pid, "creator_id": c["id"], "posted_at": posted, "cta": "scrieti Echipa Mara in comentarii" if pid == "c1-p1" else "", "views": int(c["followers"] * rnd.uniform(.2, .9)),
-                          "sponsored": k == 1, "has_ad_label": not (c["id"] == "c5" and k == 1)})
+                          "sponsored": k == 1, "product": CAMPANII.get(c["id"]) if k == 1 else None, "has_ad_label": not (c["id"] == "c5" and k == 1)})
             labels, weights = zip(*c["profile"].items())
             for i in range(n):
                 lab = rnd.choices(labels, weights)[0]
                 comments.append({"post_id": pid, "comment_id": f"{pid}-{i}", "username": f"user{rnd.randint(1000, 99999)}",
-                                 "text": rnd.choice(p[lab]), "ts": posted + rnd.expovariate(1 / 7200), "truth": lab})
+                                 "text": rnd.choice((pp.get(pid) or {}).get(lab) or p[lab]), "ts": posted + rnd.expovariate(1 / 7200), "truth": lab})
     for i in range(60):
         comments.append({"post_id": "c2-p1", "comment_id": f"bot-{i}", "username": f"ro_fan{1000 + i}",
                          "text": rnd.choice(BOT_TEXTS), "ts": posts[4]["posted_at"] + 300 + i * 2, "truth": "bot"})

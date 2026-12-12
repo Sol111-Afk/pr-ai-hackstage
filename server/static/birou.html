@@ -36,6 +36,30 @@
   .actiuni button { margin-top: 0; }
   .ad { margin: 14px 0; font-size: 17px; }
   .ad .stampila { font-size: 22px; margin-left: 8px; }
+  .intro { max-width: 1100px; margin: 0 auto 44px; }
+  .intro h1 { font: 400 46px/1.02 var(--stampila); color: var(--hartie); margin: 0 0 10px; max-width: 18ch; }
+  .intro > p { color: #cfd3cf; font-size: 18px; line-height: 1.5; margin: 0 0 22px; max-width: 62ch; }
+  .clasament { position: relative; padding: 22px 26px 26px; }
+  .clasament .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+  .clasament .cap h2 { margin: 0; }
+  .clasament button { margin: 0; width: auto; padding: 10px 18px; font-size: 16px; }
+  .linie { display: grid; grid-template-columns: 34px 1fr 150px 170px; align-items: center; gap: 14px; height: 46px; border-bottom: 1px dashed #9aa09a; font-size: 17px; background: var(--hartie); }
+  .linie .loc2 { font-family: var(--stampila); font-size: 20px; }
+  .linie .bara { height: 10px; background: #c9cdc8; position: relative; }
+  .linie .bara i { position: absolute; inset: 0 auto 0 0; background: var(--cerneala); }
+  .linie .fani { text-align: right; font-weight: 600; color: var(--albastru); }
+  .linie .urm { text-align: right; }
+  .linie.urca .loc2 { color: var(--albastru); } .linie.coboara .loc2 { color: var(--rosu); }
+  .eticheta-col { display: grid; grid-template-columns: 34px 1fr 150px 170px; gap: 14px; font-size: 13px; color: #5d625d; padding-bottom: 6px; }
+  .eticheta-col span:nth-child(3), .eticheta-col span:nth-child(4) { text-align: right; }
+  .flux { margin: 8px 0 20px; max-height: 360px; overflow: auto; border-top: 2px dashed #9aa09a; border-bottom: 2px dashed #9aa09a; }
+  .flux div { position: relative; display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; font-size: 15px; border-bottom: 1px dotted #c3c7c2; }
+  .flux .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .flux .e { white-space: nowrap; font-weight: 600; }
+  .flux .intentie .e { color: var(--albastru); }
+  .flux .suspect .t, .flux .suspect .e { text-decoration: line-through; color: #7d827d; }
+  .flux .stampila { position: absolute; right: 22%; top: -2px; font-size: 16px; }
+  @media (max-width: 760px) { .linie, .eticheta-col { grid-template-columns: 26px 1fr 90px; } .linie .bara, .eticheta-col span:nth-child(3) { display: none; } .intro h1 { font-size: 34px; } }
   [hidden] { display: none !important; }
   @media (max-width: 640px) { .rand input, .rand select { width: 55%; } .actiuni { grid-template-columns: 1fr; } }
 </style>
@@ -46,8 +70,18 @@
   <a href="/web/monitor/">Monitorizare</a>
   <a href="/screen?post=tt2">Ecranul cu QR</a>
 </nav>
+<section class="intro">
+  <h1>Urmăritorii nu cumpără. Fanii cumpără.</h1>
+  <p>Agențiile vând creatori către branduri după numărul de urmăritori. PR.AI citește comentariile reale, scoate boții și numără câți oameni chiar vor produsul. Apoi îi dovedește brandului ce a primit pe bani.</p>
+  <div class="hartie clasament">
+    <div class="cap"><h2 id="cl-titlu">Rosterul, după urmăritori</h2><button class="tipar" id="cl-buton">Ordonează după cost pe om interesat</button></div>
+    <div class="eticheta-col"><span></span><span>Creator</span><span>Urmăritori</span><span id="cl-col">Urmăritori</span></div>
+    <div id="cl-linii"></div>
+  </div>
+</section>
+
 <section class="comanda hartie dinti">
-  <h1>Bon de comandă</h1>
+  <h1>Vine un brand</h1>
   <p class="sub">Ce vrea brandul? Caută în roster după fanii reali, nu după urmăritori.</p>
   <div class="rand"><label for="brand">Brand</label><input id="brand" value="Geci Nordice"></div>
   <div class="rand"><label for="obiectiv">Obiectiv</label>
@@ -74,6 +108,9 @@
   <div class="rand"><span>Fani mobilizați</span><span id="d-mob"></span></div>
   <div class="rand"><span>Intenție declarată</span><span id="d-int"></span></div>
   <p class="ad" id="d-ad"></p>
+  <h2>Ce a citit AI-ul</h2>
+  <p class="sub">Primele comentarii de sub postare, așa cum le-a etichetat modelul nostru. Cele tăiate sunt suspecte și nu intră în cifre.</p>
+  <div class="flux" id="d-flux"></div>
   <h2>Ce au scris oamenii care vor să cumpere</h2>
   <div id="d-citate"></div>
   <h2 style="margin-top:22px">Întrebări rămase fără răspuns</h2>
@@ -95,6 +132,8 @@ let postCurent = null;
 function cifra(c, objective) {
   const s = c.stats;
   if (objective === "notorietate" || objective === "lansare") return [pct(s.positive_rate), "din comentariile rămase după filtrare sunt pozitive"];
+  const r = costDupaId[c.id];
+  if (r && r.cost != null) return [euro(r.cost), `te costă un om care vrea să cumpere (${r.intent} comentarii cu intenție la tariful de ${euro(r.tarif)})`];
   return [`${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])}`, "din comentariile rămase după filtrare arată intenție"];
 }
 
@@ -128,6 +167,7 @@ document.getElementById("cauta").onclick = async () => {
 };
 
 async function dovada(pid) {
+  flux(pid);
   postCurent = pid;
   const d = await fetch("/api/proof/" + pid).then(r => r.json()), s = d.stats;
   document.getElementById("d-cine").textContent = d.creator.name;
@@ -163,6 +203,85 @@ document.getElementById("link").onclick = async () => {
   try { await navigator.clipboard.writeText(url); document.getElementById("d-link").textContent = "Link copiat: " + url; }
   catch { document.getElementById("d-link").textContent = url; }
 };
+
+const NUME_ET = { intentie: "vrea să cumpere", intrebare: "întrebare", pozitiv: "laudă", plangere: "plângere", neutru: "neutru", mobilizare: "fan mobilizat" };
+let rosterDate = [], peFani = false;
+const euro = x => x == null ? "fără date" : x.toLocaleString("ro-RO") + " €";
+function deseneaza(ord) {
+  const box = document.getElementById("cl-linii"), maxF = Math.max(...rosterDate.map(c => c.followers));
+  const prima = new Map([...box.children].map(e => [e.dataset.id, e.getBoundingClientRect().top]));
+  box.replaceChildren();
+  ord.forEach((c, i) => {
+    const r = el("div", "linie"); r.dataset.id = c.id;
+    const bara = el("span", "bara"); const fill = el("i"); fill.style.width = (100 * c.followers / maxF) + "%"; bara.append(fill);
+    const urm = el("span", "urm", c.followers.toLocaleString("ro-RO"));
+    const cost = el("span", "fani", euro(c.cost));
+    r.append(el("span", "loc2", String(i + 1)), el("span", null, c.name), peFani ? urm : bara, peFani ? cost : urm);
+    if (peFani) { if (i < c.locUrm) r.classList.add("urca"); else if (i > c.locUrm) r.classList.add("coboara"); }
+    box.append(r);
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [...box.children].forEach(e => {
+    const top0 = prima.get(e.dataset.id); if (top0 == null) return;
+    const dy = top0 - e.getBoundingClientRect().top; if (!dy) return;
+    e.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.2,.7,.2,1)" });
+  });
+}
+const costDupaId = {};
+fetch("/api/roster").then(r => r.json()).then(rs => {
+  rosterDate = rs.map(c => ({ id: c.id, name: c.name, followers: c.followers, cost: c.cost_pe_intentie, tarif: c.tarif, intent: c.intent_sponsorizat }));
+  rosterDate.forEach(c => costDupaId[c.id] = c);
+  const dupaUrm = [...rosterDate].sort((a, b) => b.followers - a.followers);
+  dupaUrm.forEach((c, i) => c.locUrm = i);
+  deseneaza(dupaUrm);
+  document.getElementById("cl-buton").onclick = () => {
+    peFani = !peFani;
+    document.getElementById("cl-titlu").textContent = peFani ? "Rosterul, după cât costă un om care vrea să cumpere" : "Rosterul, după urmăritori";
+    document.getElementById("cl-buton").textContent = peFani ? "Înapoi la urmăritori" : "Ordonează după cost pe om interesat";
+    document.getElementById("cl-col").textContent = peFani ? "Cost pe om interesat" : "Urmăritori";
+    deseneaza(peFani ? [...rosterDate].sort((a, b) => (a.cost ?? 1e12) - (b.cost ?? 1e12)) : dupaUrm);
+  };
+});
+let ac = null;
+function sunet(tip) {
+  try {
+    ac = ac || new AudioContext();
+    const t = ac.currentTime;
+    if (tip === "rand") {
+      const n = ac.createBufferSource(), b = ac.createBuffer(1, ac.sampleRate * .05, ac.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) * .25;
+      const f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2400; f.Q.value = 3;
+      n.buffer = b; n.connect(f).connect(ac.destination); n.start(t);
+    } else {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .18);
+      g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .25);
+    }
+  } catch {}
+}
+const asteapta = ms => new Promise(r => setTimeout(r, ms));
+async function flux(pid) {
+  const cs = await fetch(`/api/proof/${pid}/comentarii?n=40`).then(r => r.json());
+  const f = document.getElementById("d-flux"); f.replaceChildren();
+  const rapid = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const c of cs) {
+    if (postCurent !== pid) return;
+    const tip = c.flag || c.label, d = el("div", tip);
+    d.append(el("span", "t", c.text), el("span", "e", NUME_ET[tip] || tip));
+    f.append(d); f.scrollTop = f.scrollHeight;
+    if (c.flag === "suspect") {
+      const s = el("span", "stampila anulat", "anulat"); s.title = c.reason || ""; d.append(s);
+      if (!rapid) { s.animate([{ transform: "scale(1.7) rotate(-14deg)", opacity: 0 }, { transform: "rotate(-6deg)", opacity: 1 }], { duration: 200, easing: "ease-out" }); sunet("stampila"); await asteapta(260); }
+    } else if (!rapid) { sunet("rand"); await asteapta(90); }
+  }
+  const r = costDupaId[pid.split("-")[0]];
+  if (r && r.cost != null && postCurent === pid) {
+    const tot = el("div", "intentie");
+    tot.append(el("span", "t", `Tarif ${euro(r.tarif)} ÷ ${r.intent} oameni care vor să cumpere`), el("span", "e", `${euro(r.cost)} pe om`));
+    f.append(tot); f.scrollTop = f.scrollHeight;
+  }
+}
 </script>
 </body>
 </html>

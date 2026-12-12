@@ -234,7 +234,16 @@ def creator_stats(cid):
 
 @app.get("/api/roster")
 def roster():
-    return [{**{k: v for k, v in c.items() if k != "profile"}, "stats": creator_stats(c["id"])} for c in ROSTER.values()]
+    from potrivire import PROFIL
+    out = []
+    for c in ROSTER.values():
+        tarif = PROFIL.get(c["id"], {}).get("tarif")
+        sp = f'{c["id"]}-p1'
+        s_sp = stats(post_comments(sp)) if sp in POSTS else None
+        intent = s_sp["intent"] if s_sp else 0
+        out.append({**{k: v for k, v in c.items() if k != "profile"}, "stats": creator_stats(c["id"]), "tarif": tarif,
+                    "intent_sponsorizat": intent, "cost_pe_intentie": round(tarif / intent) if tarif and intent else None})
+    return out
 
 
 class Brief(BaseModel):
@@ -445,6 +454,14 @@ def monitor_rezumat(m: Moment):
         system=monitor.INSTRUCTIUNI, messages=[{"role": "user", "content": json.dumps(cifre, ensure_ascii=False)}])
     return {"text": text_of(msg), "label": "text generat cu AI", "cifre": cifre}
 
+
+
+@app.get("/api/proof/{pid}/comentarii")
+def proof_comentarii(pid: str, n: int = 40):
+    if pid not in POSTS:
+        raise HTTPException(404)
+    cs = sorted(post_comments(pid), key=lambda c: c["ts"])
+    return [{"text": c["text"], "label": c["label"], "flag": c.get("flag"), "reason": c.get("flag_reason")} for c in cs[:n]]
 
 
 @app.get("/birou")
