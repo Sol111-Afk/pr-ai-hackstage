@@ -163,14 +163,14 @@ def flag_bursts(comments, cta=""):
         mob = [c for c in comments if any(w in norm(c["text"]) for w in cta_words)]
         if len({c["username"] for c in mob}) >= BURST_MIN:
             for c in mob:
-                c["flag"], c["flag_reason"] = "mobilizare", f"{len({c['username'] for c in mob})} fani au raspuns la indemnul creatorului"
+                c["flag"], c["flag_reason"] = "mobilizare", f"{len({c['username'] for c in mob})} fani au răspuns la îndemnul creatorului"
     post_span = max(3600, max(c["ts"] for c in comments) - min(c["ts"] for c in comments))
     for g in near_dup_clusters([c for c in comments if not c["flag"]]):
         users = {c["username"] for c in g}
         expected = len(g) * BURST_SPAN / post_span
         hit = dense_windows(g, BURST_SPAN, max(BURST_MIN, 4 * expected))
         for c in hit:
-            c["flag"], c["flag_reason"] = "suspect", f"conturi diferite, texte aproape identice in {BURST_SPAN // 60} min"
+            c["flag"], c["flag_reason"] = "suspect", f"conturi diferite, texte aproape identice în {BURST_SPAN // 60} min"
         if hit:
             continue
         if len(users) >= BURST_MIN and regular_timing(g):
@@ -186,7 +186,7 @@ def flag_bursts(comments, cta=""):
         if len(users) >= 5:
             g = sorted(g, key=lambda c: c["ts"])
             for c in g[1:]:
-                c["flag"], c["flag_reason"] = "suspect", f"aceeasi propozitie lunga copiata de {len(users)} conturi"
+                c["flag"], c["flag_reason"] = "suspect", f"aceeași propoziție lungă, copiată de {len(users)} conturi"
     # Comentariile din sală vin de pe telefoane cu token semnat și limită pe IP; când o sală întreagă
     # scrie „wow” în același minut e o reacție, nu un val de boți. Restul regulilor rămân valabile.
     generic = [c for c in comments if is_generic(c["text"]) and not c["flag"] and not c["username"].startswith("live_")]
@@ -208,7 +208,7 @@ def flag_bursts(comments, cta=""):
         frac = len(w) / max(1, len(in_win))
         if len({c["username"] for c in w}) >= BURST_MIN and frac >= 0.8 and base <= 0.5:
             for c in w:
-                c["flag"], c["flag_reason"] = "suspect", f"{len(w)} comentarii generice in {BURST_SPAN // 60} min, fara alte reactii in jur"
+                c["flag"], c["flag_reason"] = "suspect", f"{len(w)} comentarii generice în {BURST_SPAN // 60} min, fără alte reacții în jur"
     per_cont = {}
     for c in comments:
         if not c["flag"]:
@@ -234,7 +234,7 @@ def flag_bursts(comments, cta=""):
         g = [c for n, c in items if n in chain and c["flag"] != "mobilizare"]
         if len(chain) >= BURST_MIN:
             for c in g:
-                c["flag"], c["flag_reason"] = "suspect", f"{len(chain)} conturi create in serie ('{prefix}NNN')"
+                c["flag"], c["flag_reason"] = "suspect", f"{len(chain)} conturi create în serie ('{prefix}NNN')"
     return comments
 
 
@@ -325,7 +325,7 @@ def match(b: Brief):
     return potriveste(b.model_dump(), ROSTER.values(), pe_postarea_sponsorizata if b.objective in PE_COST else creator_stats)
 
 
-MOTIVE = [("conturi create in serie", "conturi create în serie"), ("copiata", "același text lung, copiat de mai multe conturi"),
+MOTIVE = [("în serie", "conturi create în serie"), ("copiată", "același text lung, copiat de mai multe conturi"),
           ("intervale regulate", "texte aproape identice, la intervale regulate"), ("aproape identice", "texte aproape identice, venite în câteva minute"),
           ("generice", "val de comentarii generice"), ("telefoane", "același text de cumpărare, de pe mai multe telefoane")]
 
@@ -435,6 +435,16 @@ class LiveComment(BaseModel):
     text: str
 
 
+@app.post("/api/live/{pid}/reset")
+def live_reset(pid: str, request: Request):
+    """Șterge comentariile venite live pe o postare, ca ecranul să plece de la cifrele din dovadă. Doar de pe laptopul care ține serverul."""
+    if (request.client.host if request.client else "") not in ("127.0.0.1", "::1"):
+        raise HTTPException(403, "Resetarea merge doar de pe calculatorul cu serverul.")
+    inainte = len(COMMENTS)
+    COMMENTS[:] = [c for c in COMMENTS if not (c["post_id"] == pid and c["username"].startswith("live_"))]
+    return {"sterse": inainte - len(COMMENTS)}
+
+
 @app.post("/api/live/{pid}")
 async def live_comment(pid: str, c: LiveComment):
     if not hmac.compare_digest(sign(c.device_id), c.token or ""):
@@ -449,6 +459,7 @@ async def live_comment(pid: str, c: LiveComment):
     COMMENTS.append({"post_id": pid, "comment_id": cid, "username": "live_" + c.device_id[:6],
                      "text": text, "ts": time.time(), "truth": None, **r})
     s = (await run_in_threadpool(proof_data, pid))["stats"]
+    s["live"] = sum(1 for x in COMMENTS if x["post_id"] == pid and x["username"].startswith("live_"))
     me = next((x for x in reversed(COMMENTS) if x["comment_id"] == cid), {})
     # Un val devine vizibil abia după câteva comentarii: ecranul anulează și primele, retroactiv.
     suspecte = [x["comment_id"] for x in COMMENTS if x["post_id"] == pid and x["username"].startswith("live_") and x.get("flag") == "suspect"][-200:]
