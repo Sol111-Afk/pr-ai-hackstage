@@ -64,6 +64,11 @@ def build(seed=7):
     for i in range(25):
         comments.append({"post_id": "c6-p1", "comment_id": f"vbot-{i}", "username": f"promo.fan{2000 + i}",
                          "text": rnd.choice(varied), "ts": posts[16]["posted_at"] + 900 + i * 15, "truth": "bot"})
+    # Boți care încearcă să umfle intenția pe postarea sponsorizată a lui StyleByAna: conturi în serie, în 4 minute.
+    umflate = ["unde o gasesc?? 😍", "link pls!!", "unde o gasesc??", "link pls 🔥", "vreau si eu link!!"]
+    for i in range(12):
+        comments.append({"post_id": "c4-p1", "comment_id": f"ibot-{i}", "username": f"ana.style.fan{3100 + i}",
+                         "text": rnd.choice(umflate), "ts": posts[10]["posted_at"] + 1500 + i * 20, "truth": "bot"})
     for i in range(40):
         comments.append({"post_id": "c1-p1", "comment_id": f"mob-{i}", "username": f"user{rnd.randint(1000, 99999)}",
                          "text": MOB_TEXT + rnd.choice(["", "!!", " 💜💜", " forever"]), "ts": posts[1]["posted_at"] + 600 + i * 20, "truth": "mobilizare"})
