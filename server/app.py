@@ -433,11 +433,15 @@ async def live_comment(pid: str, c: LiveComment):
     if e_vulgar(text):
         return {"ok": False, "motiv": "limbaj"}
     r = (await run_in_threadpool(classify, [text]))[0]
-    COMMENTS.append({"post_id": pid, "comment_id": uuid.uuid4().hex, "username": "live_" + c.device_id[:6],
+    cid = uuid.uuid4().hex
+    COMMENTS.append({"post_id": pid, "comment_id": cid, "username": "live_" + c.device_id[:6],
                      "text": text, "ts": time.time(), "truth": None, **r})
     s = (await run_in_threadpool(proof_data, pid))["stats"]
-    me = next((x for x in reversed(COMMENTS) if x["post_id"] == pid and x["username"] == "live_" + c.device_id[:6]), {})
-    event = {"type": "comment", "post_id": pid, "text": text, **r, "flag": me.get("flag"), "stats": s}
+    me = next((x for x in reversed(COMMENTS) if x["comment_id"] == cid), {})
+    # Un val devine vizibil abia după câteva comentarii: ecranul anulează și primele, retroactiv.
+    suspecte = [x["comment_id"] for x in COMMENTS if x["post_id"] == pid and x["username"].startswith("live_") and x.get("flag") == "suspect"][-200:]
+    event = {"type": "comment", "post_id": pid, "comment_id": cid, "text": text, **r, "flag": me.get("flag"),
+             "motiv": me.get("flag_reason"), "suspecte": suspecte, "stats": s}
     for ws in list(screens):
         try:
             await ws.send_json(event)
@@ -482,10 +486,25 @@ def live_page(pid: str):
     return FileResponse(ROOT / "server" / "static" / "live.html")
 
 
+def ip_retea():
+    """IP-ul laptopului în rețeaua locală (hotspot sau Wi-Fi); nu trimite nimic pe rețea."""
+    import socket
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))
+            return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+
+
 @app.get("/api/qr/{pid}")
 def qr(pid: str, request: Request, host: str | None = None):
     import qrcode, qrcode.image.svg
-    base = host or str(request.base_url).rstrip("/")
+    base = (host or str(request.base_url)).rstrip("/")
+    # Dacă ecranul e deschis pe localhost, telefoanele n-ar ajunge la laptop: punem IP-ul din rețea.
+    m = re.match(r"^(https?://)(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$", base)
+    if m:
+        base = f"{m.group(1)}{ip_retea()}{m.group(3) or ''}"
     img = qrcode.make(f"{base}/live/{pid}", image_factory=qrcode.image.svg.SvgPathImage)
     return Response(img.to_string(), media_type="image/svg+xml")
 
