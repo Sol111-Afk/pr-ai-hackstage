@@ -60,6 +60,10 @@
   .flux .suspect .t, .flux .suspect .e { text-decoration: line-through; color: #7d827d; }
   .flux .stampila { position: absolute; right: 22%; top: -2px; font-size: 16px; }
   @media (max-width: 760px) { .linie, .eticheta-col { grid-template-columns: 26px 1fr 90px; } .linie .bara, .eticheta-col span:nth-child(3) { display: none; } .intro h1 { font-size: 34px; } }
+  .moduri { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+  .mod { font: 400 15px var(--stampila); padding: 8px 14px; border: 2px solid var(--cerneala); background: transparent; color: var(--cerneala); cursor: pointer; }
+  .mod.activ { background: var(--cerneala); color: var(--hartie); }
+  .linie .fani { font-variant-numeric: tabular-nums; } .linie .slab { color: #555a55; font-weight: 400; }
   [hidden] { display: none !important; }
   @media (max-width: 640px) { .rand input, .rand select { width: 55%; } .actiuni { grid-template-columns: 1fr; } }
 </style>
@@ -72,9 +76,16 @@
 </nav>
 <section class="intro">
   <h1>Urmăritorii nu cumpără. Fanii cumpără.</h1>
-  <p>Agențiile vând creatori către branduri după numărul de urmăritori. PR.AI citește comentariile reale, scoate boții și numără câți oameni chiar vor produsul. Apoi îi dovedește brandului ce a primit pe bani.</p>
+  <p>Agențiile vând creatori către branduri după numărul de urmăritori. PR.AI citește comentariile reale, scoate boții și arată pe ce e bun fiecare creator: vedetele pe notorietate, micro-creatorii pe vânzări. Agenția vinde fiecare om pe punctul lui forte și îi dovedește brandului ce a primit pe bani.</p>
   <div class="hartie clasament">
-    <div class="cap"><h2 id="cl-titlu">Rosterul, după urmăritori</h2><button class="tipar" id="cl-buton">Ordonează după cost pe om interesat</button></div>
+    <div class="cap"><h2 id="cl-titlu">Rosterul, după urmăritori</h2></div>
+    <div class="moduri" role="group" aria-label="Ordonează rosterul">
+      <button class="mod activ" data-mod="urm">Urmăritori</button>
+      <button class="mod" data-mod="notorietate">Notorietate</button>
+      <button class="mod" data-mod="vanzari">Vânzări</button>
+      <button class="mod" data-mod="lansare">Lansare</button>
+    </div>
+    <p class="sub" id="cl-explica">Așa se vinde azi: după numărul de urmăritori.</p>
     <div class="eticheta-col"><span></span><span>Creator</span><span>Urmăritori</span><span id="cl-col">Urmăritori</span></div>
     <div id="cl-linii"></div>
   </div>
@@ -131,9 +142,11 @@ let postCurent = null;
 // Cifra mare urmează obiectivul, la fel ca scorul.
 function cifra(c, objective) {
   const s = c.stats;
+  const rr = costDupaId[c.id];
+  if (objective === "notorietate" && rr && rr.cpm != null) return [rr.cpm.toLocaleString("ro-RO") + " €", "pe 1.000 de oameni reali (fără boți)"];
   if (objective === "notorietate" || objective === "lansare") return [pct(s.positive_rate), "din comentariile rămase după filtrare sunt pozitive"];
   const r = costDupaId[c.id];
-  if (r && r.cost != null) return [euro(r.cost), `te costă un om care vrea să cumpere (${r.intent} comentarii cu intenție la tariful de ${euro(r.tarif)})`];
+  if (r && r.cost != null) return [euro(r.cost), `pe comentariu cu intenție (${r.intent} comentarii la tariful de ${euro(r.tarif)})`];
   return [`${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])}`, "din comentariile rămase după filtrare arată intenție"];
 }
 
@@ -205,21 +218,35 @@ document.getElementById("link").onclick = async () => {
 };
 
 const NUME_ET = { intentie: "vrea să cumpere", intrebare: "întrebare", pozitiv: "laudă", plangere: "plângere", neutru: "neutru", mobilizare: "fan mobilizat" };
-let rosterDate = [], peFani = false;
+let rosterDate = [], mod = "urm";
 const euro = x => x == null ? "fără date" : x.toLocaleString("ro-RO") + " €";
-function deseneaza(ord) {
+const MODURI = {
+  urm: { titlu: "Rosterul, după urmăritori", col: "Urmăritori", explica: "Așa se vinde azi: după numărul de urmăritori.",
+    sort: (a, b) => b.followers - a.followers, val: c => c.followers.toLocaleString("ro-RO") },
+  notorietate: { titlu: "Pentru notorietate", col: "Cost pe 1.000 de oameni reali", explica: "Cât plătește brandul ca să ajungă la 1.000 de oameni reali, după ce scoatem boții. Aici vedetele sunt cele mai bune.",
+    sort: (a, b) => (a.cpm ?? 1e9) - (b.cpm ?? 1e9), val: c => c.cpm == null ? "fără date" : c.cpm.toLocaleString("ro-RO") + " €" },
+  vanzari: { titlu: "Pentru vânzări", col: "Cost pe comentariu cu intenție", explica: "Cât costă un comentariu de tipul „de unde iau?” pe postarea sponsorizată. Sub 15 astfel de comentarii spunem „date insuficiente”.",
+    sort: (a, b) => (a.cost ?? 1e12) - (b.cost ?? 1e12), val: c => c.cost == null ? "date insuficiente" : euro(c.cost) },
+  lansare: { titlu: "Pentru o lansare", col: "Fani entuziaști", explica: "Câți dintre cei care comentează sunt entuziaști, plus fanii care răspund când artistul le cere ceva.",
+    sort: (a, b) => (b.poz + b.mob / 200) - (a.poz + a.mob / 200), val: c => Math.round(c.poz * 100) + "%" + (c.mob ? ` + ${c.mob} mobilizați` : "") },
+};
+function deseneaza() {
+  const M = MODURI[mod], ord = [...rosterDate].sort(M.sort);
   const box = document.getElementById("cl-linii"), maxF = Math.max(...rosterDate.map(c => c.followers));
   const prima = new Map([...box.children].map(e => [e.dataset.id, e.getBoundingClientRect().top]));
   box.replaceChildren();
   ord.forEach((c, i) => {
     const r = el("div", "linie"); r.dataset.id = c.id;
     const bara = el("span", "bara"); const fill = el("i"); fill.style.width = (100 * c.followers / maxF) + "%"; bara.append(fill);
-    const urm = el("span", "urm", c.followers.toLocaleString("ro-RO"));
-    const cost = el("span", "fani", euro(c.cost));
-    r.append(el("span", "loc2", String(i + 1)), el("span", null, c.name), peFani ? urm : bara, peFani ? cost : urm);
-    if (peFani) { if (i < c.locUrm) r.classList.add("urca"); else if (i > c.locUrm) r.classList.add("coboara"); }
+    const v = el("span", "fani" + (M.val(c).includes("date") ? " slab" : ""), M.val(c));
+    r.append(el("span", "loc2", String(i + 1)), el("span", null, c.name), mod === "urm" ? bara : el("span", "urm", c.followers.toLocaleString("ro-RO")), mod === "urm" ? el("span", "urm", M.val(c)) : v);
+    if (mod !== "urm") { if (i < c.locUrm) r.classList.add("urca"); else if (i > c.locUrm) r.classList.add("coboara"); }
     box.append(r);
   });
+  document.getElementById("cl-titlu").textContent = M.titlu;
+  document.getElementById("cl-col").textContent = mod === "urm" ? "Urmăritori" : M.col;
+  document.getElementById("cl-explica").textContent = M.explica;
+  document.querySelectorAll(".mod").forEach(b => b.classList.toggle("activ", b.dataset.mod === mod));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   [...box.children].forEach(e => {
     const top0 = prima.get(e.dataset.id); if (top0 == null) return;
@@ -229,18 +256,12 @@ function deseneaza(ord) {
 }
 const costDupaId = {};
 fetch("/api/roster").then(r => r.json()).then(rs => {
-  rosterDate = rs.map(c => ({ id: c.id, name: c.name, followers: c.followers, cost: c.cost_pe_intentie, tarif: c.tarif, intent: c.intent_sponsorizat }));
+  rosterDate = rs.map(c => ({ id: c.id, name: c.name, followers: c.followers, cost: c.cost_pe_intentie, tarif: c.tarif, intent: c.intent_sponsorizat,
+    cpm: c.cost_pe_1000_reali, poz: c.pozitiv, mob: c.mobilizare }));
   rosterDate.forEach(c => costDupaId[c.id] = c);
-  const dupaUrm = [...rosterDate].sort((a, b) => b.followers - a.followers);
-  dupaUrm.forEach((c, i) => c.locUrm = i);
-  deseneaza(dupaUrm);
-  document.getElementById("cl-buton").onclick = () => {
-    peFani = !peFani;
-    document.getElementById("cl-titlu").textContent = peFani ? "Rosterul, după cât costă un om care vrea să cumpere" : "Rosterul, după urmăritori";
-    document.getElementById("cl-buton").textContent = peFani ? "Înapoi la urmăritori" : "Ordonează după cost pe om interesat";
-    document.getElementById("cl-col").textContent = peFani ? "Cost pe om interesat" : "Urmăritori";
-    deseneaza(peFani ? [...rosterDate].sort((a, b) => (a.cost ?? 1e12) - (b.cost ?? 1e12)) : dupaUrm);
-  };
+  [...rosterDate].sort(MODURI.urm.sort).forEach((c, i) => c.locUrm = i);
+  deseneaza();
+  document.querySelectorAll(".mod").forEach(b => b.onclick = () => { mod = b.dataset.mod; deseneaza(); });
 });
 let ac = null;
 function sunet(tip) {
@@ -278,7 +299,7 @@ async function flux(pid) {
   const r = costDupaId[pid.split("-")[0]];
   if (r && r.cost != null && postCurent === pid) {
     const tot = el("div", "intentie");
-    tot.append(el("span", "t", `Tarif ${euro(r.tarif)} ÷ ${r.intent} oameni care vor să cumpere`), el("span", "e", `${euro(r.cost)} pe om`));
+    tot.append(el("span", "t", `Tarif ${euro(r.tarif)} ÷ ${r.intent} comentarii cu intenție`), el("span", "e", `${euro(r.cost)} pe comentariu`));
     f.append(tot); f.scrollTop = f.scrollHeight;
   }
 }

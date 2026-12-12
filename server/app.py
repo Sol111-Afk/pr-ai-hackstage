@@ -24,6 +24,7 @@ JOIN_PER_IP_PER_MIN = int(os.environ.get("JOIN_PER_IP_PER_MIN", "30"))
 BURST_MIN = 8
 BURST_SPAN = 600
 MIN_COMMENTS = 50
+MIN_INTENT = 15
 INSTRUCTION = re.compile(r"ignor|instructi|system|prompt|scrie ca|spune ca|raspunde cu|assistant|<\/?\w+>", re.I)
 
 app = FastAPI()
@@ -241,8 +242,15 @@ def roster():
         sp = f'{c["id"]}-p1'
         s_sp = stats(post_comments(sp)) if sp in POSTS else None
         intent = s_sp["intent"] if s_sp else 0
+        views = POSTS[sp]["views"] if sp in POSTS else 0
+        curat = round(views * (s_sp["conservative"] / s_sp["raw"])) if s_sp and s_sp["raw"] else views
+        suficient = intent >= MIN_INTENT
         out.append({**{k: v for k, v in c.items() if k != "profile"}, "stats": creator_stats(c["id"]), "tarif": tarif,
-                    "intent_sponsorizat": intent, "cost_pe_intentie": round(tarif / intent) if tarif and intent else None})
+                    "intent_sponsorizat": intent, "date_suficiente": suficient,
+                    "cost_pe_intentie": round(tarif / intent) if tarif and intent and suficient else None,
+                    "public_curat": curat,
+                    "cost_pe_1000_reali": round(1000 * tarif / curat, 1) if tarif and curat else None,
+                    "pozitiv": s_sp["positive_rate"] if s_sp else 0, "mobilizare": s_sp["mobilization"] if s_sp else 0})
     return out
 
 
