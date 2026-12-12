@@ -1,47 +1,62 @@
 # Pitch: 5 slide-uri și 4 minute
 
-Pe slide-uri, ștampila roșie marchează ce lipsește. Dacă nu avem cifra, scoatem propoziția, nu inventăm.
 
 ## Slide-uri
 1. **Intro.** Bonul iese din imprimantă și primește ștampila ANULAT. Pornește la prima apăsare de tastă.
-2. **Fiecare om, pe punctul lui forte.** Notorietate, vânzări, lansare. Îl arătăm doar dacă nu merge aplicația sau dacă întreabă cineva.
-3. **Am întrebat trei oameni din PR.** Costurile au crescut, iar ei nu au cifre cu care să negocieze. Fraza e folosită cu acord, fără nume.
+2. **Atenția nu plătește chiria.** Ce facem înainte, în timpul și după campanie, pe PR și pe marketing.
+3. **Am vorbit cu mai mulți oameni din PR.** Costurile au crescut, iar ei nu au cifre cu care să negocieze. Fraza e folosită cu acord, fără nume.
 4. **Ce prindem și ce ne scapă.** Acuratețea pe comentarii sintetice, detectorul de boți și limita lui.
 5. **Cine plătește.** Agenții și case de discuri, pe abonament. Cerem o campanie încheiată, ca pilot.
 
-## Scenariul de 4 minute
-Patru ecrane. Monitorizarea și ROI-ul le deschidem doar dacă întreabă juriul.
+## Pitch-ul
 
-| Timp | Ce spunem | Ce se vede |
-|---|---|---|
-| 0:00 | Nimic. Apăsăm o tastă și lăsăm ștampila să cadă. | slide 1 |
-| 0:07 | „Urmăritorii nu cumpără. Fanii cumpără.” | ultimul cadru, bonul ștampilat |
-| 0:12 | „Aveți un buget și vreți vânzări. 910.000 de urmăritori sau 65.000? Mâna sus pentru primul.” | `/birou`, rosterul după urmăritori |
-| 0:30 | „Așa se vinde azi. Acum întrebăm cât costă un comentariu de la cineva care vrea să cumpere.” | apăsăm „Vânzări”, ordinea se schimbă |
-| 0:50 | „Vedeta nu e o alegere proastă. E bună la altceva.” | apăsăm „Notorietate” |
-| 1:05 | „Vine un brand. Căutăm și deschidem dovada.” | top 3, apoi bonul se tipărește |
-| 1:35 | „Ce e tăiat nu intră în cifre, și scrie de ce.” | comentariile suspecte, apoi costul |
-| 1:50 | „Acum e rândul vostru. Aveți un minut să ne păcăliți.” | `/screen`, codul QR |
-| 2:50 | „Asta a fost real, asta am anulat.” | bonul de pe ecranul mare |
-| 3:00 | „O specialistă în PR ne-a zis azi: nu avem cum să combatem fără cifre. Noi îi dăm cifra.” | slide 3 |
-| 3:15 | „Uitați și ce ne scapă.” | slide 4 |
-| 3:35 | „Plătește agenția, pe abonament. Dați-ne o campanie încheiată și comparăm raportul nostru cu al vostru.” | slide 5 |
-| 3:55 | „Urmăritorii nu cumpără. Fanii cumpără.” | slide 5 |
+PR-ul e centrul: ascultăm ce spun oamenii. Marketingul vine din el: ce auzim devine campanie.
+
+> **Atenția nu plătește chiria. Contractele o plătesc.**
+>
+> Un artist poate avea un milion de vizualizări și niciun contract. Între el și brand ar trebui să fie o agenție, dar agențiile bune costă mult și nu pot citi fiecare comentariu.
+>
+> **Noi am construit una care poate.** PR.AI: agenția de PR cu AI pentru artiști, creatori și festivaluri.
+>
+> **Înainte de campanie**, îți spune pe cine să alegi. Nu după câți îl urmăresc, ci după câți vor să cumpere.
+>
+> **În timpul ei**, ascultă. La festivalul din demo, 48 de oameni se plâng că nu au cu ce să ajungă acasă. Un om de PR vede o problemă. Un om de marketing vede o campanie. *(pauză)* **PR.AI le vede pe amândouă:** îi spune festivalului ce să anunțe, iar sponsorului, o aplicație de transport, ce reclamă îi cere publicul.
+>
+> **După**, arată ce a adus fiecare om, fără boți și cu dovadă.
+>
+> AI-ul ascultă. Omul decide. **Atenția devine contract.**
+>
+> Azi vedeți primul pas, pe date simulate. Mâine, fiecare artist din România poate avea o agenție în spate, nu doar cei care și-o permit.
+>
+> **Urmăritorii nu cumpără. Fanii cumpără. Noi îi găsim.**
+
+## Ce arătăm
+Prejurizarea are 3 minute și 2 de întrebări, la masă. Finala are 4 minute și 3 de întrebări.
+
+| Ce spunem | Ce se vede |
+|---|---|
+| „Atenția nu plătește chiria.” | pagina de start |
+| „Înainte de campanie” | `/birou`, apăsăm „Vânzări” și tăcem două secunde |
+| „În timpul ei, ascultă” | Monitorizare, alerta cu drumul spre casă |
+| „După, cu dovadă” | dovada StyleByAna, comentariile anulate cu motiv |
+| „Atenția devine contract” | festivalul, Mara Vox și cei 46 de fani mobilizați |
+
+**Doar la finală:** Ask & Buy și slide-ul „Ce prindem și ce ne scapă”.
+
+**Codul QR** stă tipărit pe masă, pentru întrebări. Nu intră în timpul de pitch.
 
 **Cine face ce:** unul vorbește, celălalt ține laptopul și urmărește timpul. Stabilim rolurile înainte de prima repetiție.
 
 **Înainte să intrăm**
-- [ ] serverul pornit, `/birou` și `/screen` deschise în două ferestre
-- [ ] un comentariu trimis de pe un telefon, pe rețeaua din sală
-- [ ] hotspot pregătit
-- [ ] volumul verificat pe boxele din sală
-- [ ] ordinea din roster verificată: exemplul de la 0:12 merge doar dacă Indie Doi iese peste Trapzilla la vânzări
+- [ ] serverul pornit; pagina de start, `/birou`, Monitorizarea și `/screen` deschise în file separate
+- [ ] `tests/inainte_de_scena.py` rulat; la final șterge comentariile de test
+- [ ] ordinea de la „Vânzări” și cifrele de mai sus verificate pe modelul final
+- [ ] hotspot pregătit și un comentariu trimis de pe un telefon
 
 **Dacă ceva nu merge**
-- Nu scanează nimeni: trimitem noi două comentarii de pe telefoanele noastre.
-- Pică internetul: sărim peste QR și rămânem pe bonul din `/birou`.
-- Pică aplicația: slide 2, apoi video-ul de rezervă.
-- Am depășit 3:00 la QR: sărim peste slide 3.
+- Pică internetul: pitch-ul merge întreg, fără codul QR.
+- Pică aplicația: slide-urile, apoi video-ul de rezervă.
+- Suntem în întârziere: sărim peste festival.
 
 ## Când vine cineva la noi
 Începem cu o întrebare, nu cu produsul. Rosterul e deschis pe „Urmăritori”.
@@ -70,7 +85,7 @@ Corect, de aceea scriem „intenție declarată”. Vânzarea se vede din coduri
 Din câte știm, ele se uită în principal la cont și la audiență. Noi ne uităm la ce scriu oamenii sub o postare, în română, separăm fanii mobilizați de boți și scriem motivul fiecărei excluderi. Nu spunem că alții nu detectează boți: o fac.
 
 **Cât de exact e?**
-90% pe 318 comentarii sintetice care nu au fost la antrenare, cu interval între 86% și 93%. Modelul local singur are 73%; diferența vine de la un model extern, întrebat doar la comentariile nesigure. Pe comentarii din campanii reale nu am măsurat încă.
+91% pe comentarii care nu au fost la antrenare, cu 94% precizie la intenția de cumpărare. Modelul local singur are 78,6%; diferența vine de la un model extern, întrebat doar la comentariile nesigure. Pe 200 de comentarii reale de pe YouTube, modelul local are 77,5%.
 
 **De unde vin datele?**
 Azi sunt sintetice și o spunem. În produs, din API-uri oficiale sau exporturi, cu acordul creatorului. Fără scraping.
@@ -85,7 +100,7 @@ Cei care copiază comentarii reale, de pe conturi cu nume normale, ne scapă. O 
 Cifra arată la ce e bun, nu dacă e bun. Agenția decide ce trimite brandului.
 
 **Ați vorbit cu cineva din piață?**
-Da, cu trei oameni din PR. Ne-au spus că primesc print screen-uri, că rapoartele iau de la 2 ore la câteva zile și că le lipsesc cifrele la negociere.
+Da, trei discuții cu oameni din PR. Ne-au spus că primesc print screen-uri, că rapoartele iau de la 2 ore la câteva zile și că le lipsesc cifrele la negociere.
 
 **V-a cerut cineva dovada că cifrele sunt reale?**
 Nu, și o spunem: niciunul din cei trei nu ne-a zis că l-a întrebat vreun client. De aceea pornim de la negociere și de la timpul pierdut cu raportul, nu de la „clienții cer dovezi”.
