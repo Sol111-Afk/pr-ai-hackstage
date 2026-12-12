@@ -76,8 +76,13 @@ fetch(`/api/proof/${pid}`).then(r => r.json()).then(d => {
   totaluri(d.stats);
 });
 
-const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/screen");
-ws.onmessage = e => {
+let ws;
+function conecteaza() {
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/screen");
+  ws.onmessage = primeste;
+  ws.onclose = () => setTimeout(conecteaza, 1500);
+}
+function primeste(e) {
   const m = JSON.parse(e.data);
   if (m.type !== "comment" || m.post_id !== pid) return;
   totaluri(m.stats);
@@ -93,6 +98,7 @@ ws.onmessage = e => {
   ol.prepend(li);
   while (ol.children.length > 11) ol.lastChild.remove();
 };
+conecteaza();
 </script>
 </body>
 </html>

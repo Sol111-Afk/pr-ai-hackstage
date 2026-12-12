@@ -282,12 +282,14 @@ function sunet(tip) {
   } catch {}
 }
 const asteapta = ms => new Promise(r => setTimeout(r, ms));
+let tiparire = 0;
 async function flux(pid) {
+  const eu = ++tiparire;
   const cs = await fetch(`/api/proof/${pid}/comentarii?n=40`).then(r => r.json());
   const f = document.getElementById("d-flux"); f.replaceChildren();
   const rapid = matchMedia("(prefers-reduced-motion: reduce)").matches;
   for (const c of cs) {
-    if (postCurent !== pid) return;
+    if (postCurent !== pid || eu !== tiparire) return;
     const tip = c.flag || c.label, d = el("div", tip);
     d.append(el("span", "t", c.text), el("span", "e", NUME_ET[tip] || tip));
     f.append(d); f.scrollTop = f.scrollHeight;

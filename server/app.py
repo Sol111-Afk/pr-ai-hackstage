@@ -21,7 +21,7 @@ from moderare import e_vulgar
 import monitor
 
 SECRET = os.environ.get("PRAI_SECRET", secrets.token_hex(32)).encode()
-JOIN_PER_IP_PER_MIN = int(os.environ.get("JOIN_PER_IP_PER_MIN", "30"))
+JOIN_PER_IP_PER_MIN = int(os.environ.get("JOIN_PER_IP_PER_MIN", "400"))
 BURST_MIN = 8
 BURST_SPAN = 600
 MIN_COMMENTS = 50
@@ -179,6 +179,15 @@ def flag_bursts(comments, cta=""):
         if len({c["username"] for c in w}) >= BURST_MIN and frac >= 0.8 and base <= 0.5:
             for c in w:
                 c["flag"], c["flag_reason"] = "suspect", f"{len(w)} comentarii generice in {BURST_SPAN // 60} min, fara alte reactii in jur"
+    per_cont = {}
+    for c in comments:
+        if not c["flag"]:
+            per_cont.setdefault(c["username"], []).append(c)
+    for u, g in per_cont.items():
+        g.sort(key=lambda c: c["ts"])
+        for c in g[1:]:
+            if c["ts"] - g[0]["ts"] <= BURST_SPAN:
+                c["flag"], c["flag_reason"] = "suspect", "același cont a scris de mai multe ori în câteva minute"
     by_prefix = {}
     for c in comments:
         m = re.match(r"^(.*?[a-z_.])(\d{3,})$", c["username"])
@@ -314,6 +323,8 @@ def roi_campanie(pid: str):
 
 @app.post("/api/proof/{pid}/share")
 def share(pid: str):
+    if pid not in POSTS:
+        raise HTTPException(404, "postare necunoscută")
     token = pid + "." + hmac.new(SECRET, pid.encode(), hashlib.sha256).hexdigest()[:24]
     return {"link": f"/p/{token}"}
 
@@ -382,6 +393,8 @@ class LiveComment(BaseModel):
 async def live_comment(pid: str, c: LiveComment):
     if not hmac.compare_digest(sign(c.device_id), c.token or ""):
         raise HTTPException(403, "dispozitiv necunoscut")
+    if pid not in POSTS:
+        raise HTTPException(404, "postare necunoscută")
     text = c.text.strip()[:280]
     if e_vulgar(text):
         return {"ok": False, "motiv": "limbaj"}
@@ -424,6 +437,8 @@ def seal(s: Seal):
 
 @app.get("/api/reveal/{digest}")
 def reveal(digest: str):
+    if digest not in seals:
+        raise HTTPException(404, "țintă necunoscută")
     s = seals[digest]
     return {**s, "verified": hashlib.sha256((s["salt"] + s["target"]).encode()).hexdigest() == digest}
 

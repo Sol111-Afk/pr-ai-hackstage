@@ -26,3 +26,11 @@ body { margin: 0; background: var(--tejghea); color: var(--cerneala); font-famil
 }
 .stampila.anulat { color: var(--rosu); }
 .stampila.valid { color: var(--albastru); }
+/* Ștampile randate în Blender (video/blender/stampile_web.py): tuș real, margini roase.
+   Textul rămâne pentru cititoarele de ecran, dar nu se vede. */
+.stampila.anulat, .stampila.valid {
+  border: 0; padding: 0; width: 4.9em; height: 1.95em; color: transparent; overflow: hidden;
+  background: center / contain no-repeat; vertical-align: middle; mix-blend-mode: multiply;
+}
+.stampila.anulat { background-image: url(img/stampila-anulat.png); }
+.stampila.valid { background-image: url(img/stampila-valid.png); }
