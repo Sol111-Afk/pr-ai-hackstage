@@ -42,3 +42,8 @@ PR.AI e unealta internă a agenției sau a label-ului (de exemplu WBT sau The Dr
 Validare pe vânzări reale (coduri promo), alerte în timpul campaniei, Deal Radar, video, comunicate de presă.
 
 **Pitch:** „Fanii reali se văd în comentarii. PR.AI îi găsește pentru agenție și o dovedește brandului.”
+
+## Status (12 dec)
+- Direcția curentă: **PR.AI Proof + potrivire internă pe brief** (descrierea de mai sus).
+- Propunerea „Dorința” a fost abandonată și scoasă din repo.
+- În discuție: un strat de **monitorizare** peste Proof, în stilul monitorizării media (menționări + alerte).

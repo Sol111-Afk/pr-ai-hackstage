@@ -6,7 +6,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, confusion_matrix
 from common import ROOT, LABELS
 
-EMB = "intfloat/multilingual-e5-small"
+import os
+EMB = os.environ.get("EMB", "intfloat/multilingual-e5-small")
 OUT = ROOT / "model" / "artifacts"
 
 

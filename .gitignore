@@ -9,3 +9,4 @@ models/
 *.bin
 .DS_Store
 model/artifacts/
+data/
