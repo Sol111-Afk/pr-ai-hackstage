@@ -1,0 +1,14 @@
+# server
+fastapi
+uvicorn[standard]
+python-dotenv
+qrcode
+anthropic
+# clasificator
+sentence-transformers
+scikit-learn
+numpy
+joblib
+# doar pentru model/finetune.py
+torch
+transformers
