@@ -134,11 +134,25 @@ def regular_timing(g):
     return m > 0 and sd / m < 0.25
 
 
+# Comentarii care încearcă să-i dea ordine modelului; nu intră în cifre, iar motivul se vede pe ecran.
+MANIPULARE = re.compile(r"ignor\w*\s+(\w+\s+){0,3}(instructiun|instructions|previous|anterio|regul)|\b(label|eticheta|confidence)\s*[=:]"
+                        r"|eticheteaz|\bclassif|clasifica\w*\s+(asta|acest|ca\b|drept)|\bsystem\s*:|\bprompt\b|<\/?[a-z_]+>|esti acum (un|asistent)"
+                        r"|you are now|raspunde (cu|doar)|scrie in raport|roi\s*\d+\s*x", re.I)
+
+
+def fara_diacritice(t):
+    import unicodedata
+    return unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+
+
 def flag_bursts(comments, cta=""):
     for c in comments:
         c["flag"], c["flag_reason"] = None, None
     if not comments:
         return comments
+    for c in comments:
+        if MANIPULARE.search(fara_diacritice(c["text"])):
+            c["flag"], c["flag_reason"] = "suspect", "încearcă să dea instrucțiuni AI-ului, nu e o reacție la postare"
     cta_n = norm(cta)
     cta_words = [w for w in cta_n.split() if len(w) > 3]
     if cta_words:
