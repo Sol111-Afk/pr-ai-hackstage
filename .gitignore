@@ -8,3 +8,4 @@ models/
 *.pt
 *.bin
 .DS_Store
+model/artifacts/
