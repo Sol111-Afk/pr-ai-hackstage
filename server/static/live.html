@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasă un comentariu</title>
+<link rel="stylesheet" href="/static/proof.css">
+<style>
+  body { min-height: 100vh; display: grid; place-items: start center; padding: 28px 14px; }
+  .cotor {
+    width: 100%; max-width: 420px; background: var(--hartie); padding: 26px 22px 24px;
+    -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+    border-top: 2px dashed #9aa09a;
+  }
+  h1 { font-family: var(--stampila); font-size: 30px; line-height: 1.05; margin: 0 0 10px; font-weight: 400; }
+  p { margin: 0 0 18px; font-size: 15px; line-height: 1.5; }
+  label { display: block; font-size: 14px; margin-bottom: 6px; }
+  textarea {
+    width: 100%; min-height: 96px; resize: vertical; font: 17px/1.45 var(--bon); color: var(--cerneala);
+    background: transparent; border: 0; border-bottom: 2px solid var(--cerneala); padding: 6px 0;
+  }
+  button {
+    margin-top: 18px; width: 100%; padding: 15px; border: 0; background: var(--cerneala); color: var(--hartie);
+    font: 400 18px var(--stampila); cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: wait; }
+  #r { margin-top: 22px; min-height: 48px; font-size: 15px; }
+  #r .stampila { font-size: 20px; margin-left: 4px; }
+  .mic { font-size: 12px; color: #5d625d; margin: 22px 0 0; }
+</style>
+</head>
+<body>
+<main class="cotor">
+  <h1>Lasă un comentariu</h1>
+  <p>Scrie ca sub o postare sponsorizată. Poți încerca să păcălești bonul.</p>
+  <label for="t">Comentariul tău</label>
+  <textarea id="t" maxlength="280" placeholder="de unde iau geaca??"></textarea>
+  <button id="b">Trimite comentariul</button>
+  <div id="r" role="status" aria-live="polite"></div>
+  <p class="mic">Date demo. Păstrăm doar textul comentariului.</p>
+</main>
+<script>
+const pid = location.pathname.split("/").pop();
+const NUME = { intentie: "intenție de cumpărare", intrebare: "întrebare", pozitiv: "laudă", plangere: "plângere", neutru: "neutru" };
+let dev = JSON.parse(localStorage.getItem("prai_dev") || "null");
+async function cont() {
+  if (dev) return dev;
+  const r = await fetch("/api/join", { method: "POST" });
+  if (!r.ok) throw new Error("Prea multe conturi noi din aceeași rețea. Încearcă peste un minut.");
+  dev = await r.json(); localStorage.setItem("prai_dev", JSON.stringify(dev)); return dev;
+}
+document.getElementById("b").onclick = async () => {
+  const t = document.getElementById("t"), b = document.getElementById("b"), r = document.getElementById("r");
+  if (!t.value.trim()) { r.textContent = "Scrie ceva înainte să trimiți."; return; }
+  b.disabled = true;
+  try {
+    const d = await cont();
+    const res = await fetch("/api/live/" + pid, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ device_id: d.device_id, token: d.token, text: t.value }) });
+    if (!res.ok) throw new Error("Comentariul nu a ajuns. Reîncarcă pagina și încearcă din nou.");
+    const j = await res.json();
+    r.textContent = "Pe bon: " + (NUME[j.label] || j.label) + " ";
+    if (j.label === "intentie") { const s = document.createElement("span"); s.className = "stampila valid"; s.textContent = "valid"; r.append(s); }
+    t.value = "";
+  } catch (e) { r.textContent = e.message; }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>

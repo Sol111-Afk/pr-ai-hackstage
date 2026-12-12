@@ -1,0 +1,28 @@
+@font-face { font-family: "Archivo Black"; src: url(fonts/archivo-black-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Archivo Black"; src: url(fonts/archivo-black-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Plex Mono"; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Plex Mono"; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Plex Mono"; font-weight: 600; src: url(fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: "Plex Mono"; font-weight: 600; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --hartie: #ECEEE9;
+  --cerneala: #1C1B19;
+  --rosu: #C8102E;
+  --albastru: #1F4FA3;
+  --tejghea: #3A3F3A;
+  --stampila: "Archivo Black", "Arial Black", sans-serif;
+  --bon: "Plex Mono", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--tejghea); color: var(--cerneala); font-family: var(--bon); }
+:focus-visible { outline: 3px solid var(--albastru); outline-offset: 3px; }
+
+.stampila {
+  font-family: var(--stampila); display: inline-block; padding: .15em .5em .1em;
+  border: 3px solid currentColor; border-radius: 4px; transform: rotate(-6deg);
+  mix-blend-mode: multiply; letter-spacing: .02em;
+}
+.stampila.anulat { color: var(--rosu); }
+.stampila.valid { color: var(--albastru); }
