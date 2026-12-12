@@ -1,18 +1,22 @@
-# Pitch: 5 slide-uri și 4 minute
-
+# Pitch: 6 slide-uri, 3 sau 4 minute
 
 ## Slide-uri
 1. **Intro.** Bonul iese din imprimantă și primește ștampila ANULAT. Pornește la prima apăsare de tastă.
-2. **Atenția nu plătește chiria.** Ce facem înainte, în timpul și după campanie, pe PR și pe marketing.
-3. **Am vorbit cu mai mulți oameni din PR.** Costurile au crescut, iar ei nu au cifre cu care să negocieze. Fraza e folosită cu acord, fără nume.
-4. **Ce prindem și ce ne scapă.** Acuratețea pe comentarii sintetice, detectorul de boți și limita lui.
-5. **Cine plătește.** Agenții și case de discuri, pe abonament. Cerem o campanie încheiată, ca pilot.
+2. **Atenția nu plătește chiria.** Doar propoziția, pe tot ecranul. De aici începem să vorbim.
+3. **Contractele o plătesc.** Ce facem înainte, în timpul și după campanie, pe PR și pe marketing.
+4. **Am vorbit cu mai mulți oameni din PR.** Costurile au crescut, iar ei nu au cifre cu care să negocieze. Fraza e folosită cu acord, fără nume.
+5. **Ce prindem și ce ne scapă.** Acuratețea pe comentarii sintetice, detectorul de boți și limita lui.
+6. **Cine plătește.** Agenții și case de discuri, pe abonament. Cerem o campanie încheiată, ca pilot.
 
 ## Pitch-ul
 
 PR-ul e centrul: ascultăm ce spun oamenii. Marketingul vine din el: ce auzim devine campanie.
 
-> **Atenția nu plătește chiria. Contractele o plătesc.**
+> **Atenția nu plătește chiria.**
+>
+> *(două secunde de tăcere, apoi apăsăm)*
+>
+> Contractele o plătesc.
 >
 > Un artist poate avea un milion de vizualizări și niciun contract. Între el și brand ar trebui să fie o agenție, dar agențiile bune costă mult și nu pot citi fiecare comentariu.
 >
@@ -35,7 +39,8 @@ Prejurizarea are 3 minute și 2 de întrebări, la masă. Finala are 4 minute ș
 
 | Ce spunem | Ce se vede |
 |---|---|
-| „Atenția nu plătește chiria.” | pagina de start |
+| „Atenția nu plătește chiria.” | slide 2, doar propoziția (`/web/pitch/#2`) |
+| „Contractele o plătesc.” | slide 3, apoi pagina de start |
 | „Înainte de campanie” | `/birou`, apăsăm „Vânzări” și tăcem două secunde |
 | „În timpul ei, ascultă” | Monitorizare, alerta cu drumul spre casă |
 | „După, cu dovadă” | dovada StyleByAna, comentariile anulate cu motiv |

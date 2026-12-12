@@ -18,6 +18,10 @@ ul, ol { list-style: none; padding: 0; }
 .intro { width: 100%; height: 100%; }
 .intro video, .intro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+/* Prima propoziție stă singură pe ecran. */
+.fraza { color: var(--hartie); padding: 0 calc(6 * var(--u)); align-content: center; }
+.fraza h1 { font-size: calc(14 * var(--u)); font-weight: 800; line-height: .95; letter-spacing: -.03em; }
+
 .obiective { background: var(--hartie); padding: calc(5 * var(--u)) calc(6 * var(--u)); align-content: space-between; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: calc(2.1 * var(--u)); }
 th, td { padding: calc(1.5 * var(--u)) calc(2 * var(--u)) calc(1.5 * var(--u)) 0; border-bottom: 2px dashed #8FA7B4; vertical-align: baseline; }
