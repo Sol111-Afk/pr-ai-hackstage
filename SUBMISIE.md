@@ -6,7 +6,7 @@
 Unealta internă a unei agenții sau a unui label care își vinde creatorii și artiștii către branduri. PR.AI citește comentariile reale de sub postări, scoate boții și arată pe ce e bun fiecare creator: vedetele pe notorietate, micro-creatorii pe vânzări. După campanie, îi dovedește brandului ce a primit pe bani.
 
 ## Linkuri
-- Repo: https://github.com/Sol111-Afk/pr-ai (acces de citire pentru juriu și organizator)
+- Repo: https://github.com/Sol111-Afk/pr-ai-hackstage (public)
 - Demo video: _de adăugat_
 - Prezentare: `web/pitch/`
 
@@ -40,7 +40,10 @@ FastAPI, Uvicorn, scikit-learn, sentence-transformers cu `intfloat/multilingual-
 ## Unelte AI folosite (declarație cerută de regulament, Art. 5.2)
 - **Claude Haiku:** generarea și etichetarea datelor sintetice; verificarea etichetelor nesigure în aplicație (sub 60% încredere la modelul local).
 - **Claude Sonnet:** textul raportului pentru brand, scris doar din cifre calculate în cod, etichetat în interfață ca „text generat cu AI”.
-- **Asistent AI de programare:** folosit la scrierea unei părți din cod, a testelor și a documentației. Codul a fost revizuit prin pull request-uri.
+- **Claude Opus 5.5 (prin Claude Code):** asistent de programare, folosit la scrierea unei părți din cod, a testelor, a documentației și la montajul video-ului. Codul a fost revizuit prin pull request-uri.
+- **GPT-6.3 Astra, GPT Sol 6.1:** design, texte și research.
+- **Gemini 4 Argon, Gemini 4 Hydrogen, Gemini 4 Neon:** design, texte și research.
+- **Chatterbox (model open-source de voce):** vocea video-ului de prezentare este vocea unui membru al echipei, clonată cu AI; e etichetată „AI VOICE” în video.
 - Conținutul generat de AI din aplicație e etichetat ca atare.
 
 ## Sunete (licențe)
