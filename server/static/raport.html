@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Raport de campanie</title>
+<link rel="stylesheet" href="/static/proof.css">
+<style>
+  body { padding: 40px 16px 80px; }
+  main { max-width: 680px; margin: 0 auto; background: var(--hartie); padding: 34px 38px 52px;
+    --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; -webkit-mask: var(--zz); mask: var(--zz); }
+  h1, h2 { font-family: var(--stampila); font-weight: 400; line-height: 1.1; margin: 0 0 8px; }
+  h1 { font-size: 40px; } h2 { font-size: 22px; }
+  p { margin: 0 0 10px; line-height: 1.5; }
+  section { border-top: 2px dashed #9aa09a; padding: 22px 0 14px; }
+  .mic { font-size: 14px; color: #555a55; }
+  .verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; margin: 0; }
+  .verdict s { font: 400 44px/1 var(--stampila); color: #7d827d; text-decoration: none; position: relative; }
+  .verdict s::after { content: ""; position: absolute; left: -6%; top: 46%; width: 112%; height: 6px; background: var(--rosu); transform: rotate(-5deg); animation: taie .35s .35s ease-out backwards; transform-origin: left; }
+  .verdict b { font: 400 96px/1 var(--stampila); color: var(--albastru); }
+  @keyframes taie { from { transform: rotate(-5deg) scaleX(0); } }
+  .rand { display: flex; justify-content: space-between; gap: 18px; padding: 8px 0; border-bottom: 1px dashed #9aa09a; line-height: 1.4; }
+  .rand span:last-child { flex: none; font-weight: 600; }
+  .rand.scos span:last-child { color: var(--rosu); }
+  .citat { margin: 8px 0; padding-left: 14px; border-left: 3px solid var(--albastru); overflow-wrap: anywhere; }
+  .rand + .mic { margin-top: 12px; }
+  .ad { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 18px; }
+  .stampila { font-size: 18px; }
+  @media (max-width: 560px) { main { padding: 24px 20px 46px; } h1 { font-size: 30px; } .verdict b { font-size: 72px; } }
+  @media (prefers-reduced-motion: reduce) { .verdict s::after { animation: none; } }
+  @media print { body { background: none; padding: 0; } main { -webkit-mask: none; mask: none; } }
+</style>
+</head>
+<body>
+<main id="raport" aria-live="polite"><p>Se încarcă raportul…</p></main>
+<script>
+const nr = new Intl.NumberFormat("ro-RO"), pct = (x, z = 0) => nr.format(+(x * 100).toFixed(z)) + "%";
+const cuDe = (n, cuvant) => `${nr.format(n)} ${n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? "de " : ""}${cuvant}`;
+const el = (tag, cls, ...copii) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...copii); return e; };
+const rand = (nume, valoare, cls = "") => el("div", "rand " + cls, el("span", null, nume), el("span", null, String(valoare)));
+const sectiune = (titlu, ...copii) => el("section", null, el("h2", null, titlu), ...copii);
+
+function verdict(d) {
+  const s = d.stats, cifre = el("p", "verdict");
+  if (d.intent_brut !== s.intent) { const t = el("s", null, nr.format(d.intent_brut)); t.setAttribute("aria-label", `${d.intent_brut} înainte de verificare`); cifre.append(t); }
+  cifre.append(el("b", null, nr.format(s.intent)));
+  return el("section", null, el("h2", null, "Comentarii care arată intenție"), cifre,
+    el("p", null, d.intent_brut !== s.intent ? "Cifra tăiată le include și pe cele excluse. Cea mare este cifra pe care o susținem." : "Nicio excludere nu a schimbat cifra."),
+    el("p", "mic", s.enough_data ? `Adică între ${pct(s.intent_ci[0])} și ${pct(s.intent_ci[1])} dintre comentariile rămase. Intenția nu înseamnă vânzare.` : "Sunt prea puține comentarii pentru o concluzie."));
+}
+function bani(r) {
+  const s = sectiune("Comenzi din campanie", rand("ROI înainte de verificare", pct(r.brut.roi, 1)),
+    ...r.excluderi.map(e => rand("Scoase: " + e.motiv, e.comenzi, "scos")),
+    rand("Cost total", nr.format(r.cost_total) + " €"),
+    rand(`Venit din ${cuDe(r.conservator.comenzi, "comenzi")}`, nr.format(r.conservator.venit) + " €"),
+    rand("ROI după verificare", pct(r.conservator.roi, 1)),
+    el("p", "mic", `Calculat cu o marjă de ${pct(r.marja)}. ${r.limite}`));
+  if (r.simulat) s.append(el("p", "mic", "Comenzile sunt simulate pentru demonstrație."));
+  return s;
+}
+function arata(d) {
+  const s = d.stats, ad = el("p", "ad", "Marcaj de publicitate pe postare", el("span", "stampila " + (d.ad_label_ok ? "valid" : "anulat"), d.ad_label_ok ? "există" : "lipsește"));
+  document.title = `Raport de campanie: ${d.creator.name}`;
+  document.getElementById("raport").replaceChildren(
+    el("h1", null, d.creator.name),
+    el("p", null, `Raport pentru postarea din ${new Date(d.post.posted_at * 1000).toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}, cu ${cuDe(d.post.views, "vizualizări")}`),
+    verdict(d),
+    sectiune("Ce am numărat", rand("Comentarii primite", nr.format(s.raw)), ...d.excluderi.map(e => rand("Scoase: " + e.motiv, nr.format(e.comentarii), "scos")),
+      ...(s.mobilization ? [rand("Fani mobilizați, numărați separat", nr.format(s.mobilization))] : []),
+      rand("Comentarii rămase", nr.format(s.conservative - s.mobilization)), ad),
+    ...(d.roi ? [bani(d.roi)] : []),
+    ...(d.intent_quotes.length ? [sectiune("Ce au scris oamenii", ...d.intent_quotes.map(q => el("p", "citat", q)))] : []),
+    ...(d.open_questions.length ? [sectiune("La ce nu le-a răspuns nimeni", ...d.open_questions.map(q => el("p", "citat", q)))] : []),
+    el("section", null, el("p", "mic", `Date demo. Cifre calculate la ${new Date(d.generated_at * 1000).toLocaleString("ro-RO", { dateStyle: "long", timeStyle: "short" })}. Etichetele sunt puse automat și pot greși.`)));
+}
+(async () => {
+  const gazda = document.getElementById("raport");
+  try {
+    const r = await fetch("/api" + location.pathname);
+    if (r.status === 403) return gazda.replaceChildren(el("h1", null, "Linkul nu este valid"), el("p", null, "Poate a fost copiat incomplet sau a expirat. Cere agenției un link nou."));
+    if (!r.ok) throw new Error(r.status);
+    arata(await r.json());
+  } catch { gazda.replaceChildren(el("h1", null, "Raportul nu s-a încărcat"), el("p", null, "Verifică internetul și reîncarcă pagina.")); }
+})();
+</script>
+</body>
+</html>

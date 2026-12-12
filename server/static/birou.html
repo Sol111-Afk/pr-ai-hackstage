@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="/static/proof.css">
 <style>
   body { padding: 40px 28px 80px; }
+  .ecrane { display: flex; flex-wrap: wrap; gap: 5px 26px; margin: -24px 4px 28px; color: var(--hartie); }
+  .ecrane a { color: inherit; text-underline-offset: 5px; } .ecrane a[aria-current] { font-weight: 600; text-decoration: none; }
   .hartie { background: var(--hartie); padding: 26px 28px 30px; box-shadow: 0 24px 50px -28px #000b; }
   .dinti { --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; -webkit-mask: var(--zz); mask: var(--zz); padding-bottom: 38px; }
   h1, h2 { font-family: var(--stampila); font-weight: 400; margin: 0 0 12px; line-height: 1.05; }
@@ -24,6 +26,7 @@
   .sub { font-size: 14px; margin: 0 0 12px; }
   ul.motive { margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.55; }
   .putine { color: var(--rosu); }
+  #scosi { margin-bottom: 44px; } .scos { padding: 10px 0 0; border-top: 1px dashed #9aa09a; } .scos .sub { margin: 2px 0 10px; }
   .dovada { max-width: 680px; margin: 0 auto; }
   .citat { font-size: 17px; line-height: 1.5; margin: 6px 0; padding-left: 14px; border-left: 3px solid var(--albastru); }
   .intrebare { border-left-color: #9aa09a; }
@@ -38,6 +41,11 @@
 </style>
 </head>
 <body>
+<nav class="ecrane" aria-label="Ecrane">
+  <a href="/birou" aria-current="page">Biroul agenției</a>
+  <a href="/web/monitor/">Monitorizare</a>
+  <a href="/screen?post=tt2">Ecranul cu QR</a>
+</nav>
 <section class="comanda hartie dinti">
   <h1>Bon de comandă</h1>
   <p class="sub">Ce vrea brandul? Caută în roster după fanii reali, nu după urmăritori.</p>
@@ -45,12 +53,18 @@
   <div class="rand"><label for="obiectiv">Obiectiv</label>
     <select id="obiectiv"><option value="vanzari">vânzări</option><option value="bilete">bilete</option><option value="notorietate">notorietate</option><option value="lansare">lansare</option></select></div>
   <div class="rand"><label for="buget">Buget (euro)</label><input id="buget" type="number" min="0" step="500" value="5000"></div>
+  <div class="rand"><label for="categorie">Categoria brandului</label>
+    <select id="categorie"><option value="">alta</option><option>modă</option><option>transport</option><option>telefonie</option><option>băuturi</option><option>alcool</option><option>fast-food</option><option>pariuri</option></select></div>
   <div class="rand"><label for="tip">Pe cine căutăm</label>
     <select id="tip"><option value="">pe toți</option><option value="creator">creatori</option><option value="artist">artiști</option><option value="eveniment">evenimente</option></select></div>
   <button class="tipar" id="cauta">Caută în roster</button>
 </section>
 
 <section class="trei" id="trei" aria-live="polite"></section>
+<section class="comanda hartie dinti" id="scosi" hidden>
+  <h2>Nu se potrivesc acum</h2>
+  <div id="scosi-lista"></div>
+</section>
 
 <section class="dovada hartie dinti" id="dovada" hidden>
   <h1 id="d-cine"></h1>
@@ -77,18 +91,25 @@ const NUME_TIP = { artist: "artist", creator: "creator", eveniment: "eveniment" 
 const pct = x => Math.round(x * 100) + "%";
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 let postCurent = null;
+// Cifra mare urmează obiectivul, la fel ca scorul.
+function cifra(c, objective) {
+  const s = c.stats;
+  if (objective === "notorietate" || objective === "lansare") return [pct(s.positive_rate), "din comentariile rămase după filtrare sunt pozitive"];
+  return [`${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])}`, "din comentariile rămase după filtrare arată intenție"];
+}
 
 document.getElementById("cauta").onclick = async () => {
-  const b = document.getElementById("cauta"); b.disabled = true;
-  const corp = { brand: brand.value, objective: obiectiv.value, type: tip.value || null, buget: buget.value ? Number(buget.value) : null };
-  const r = await fetch("/api/match", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corp) }).then(r => r.json());
-  const trei = document.getElementById("trei"); trei.replaceChildren();
+  const b = document.getElementById("cauta"), trei = document.getElementById("trei"), scosi = document.getElementById("scosi");
+  b.disabled = true; trei.replaceChildren(); scosi.hidden = true; document.getElementById("dovada").hidden = true;
+  const mesaj = text => { const m = el("div", "hartie"); m.append(el("p", "sub", text)); trei.append(m); };
+  try {
+  const corp = { brand: brand.value, objective: obiectiv.value, type: tip.value || null, categorie: categorie.value || null, buget: buget.value ? Number(buget.value) : null };
+  const r = await fetch("/api/match", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corp) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   r.ranking.slice(0, 3).forEach((c, i) => {
-    const s = c.stats, bon = el("article", "hartie dinti");
+    const bon = el("article", "hartie dinti");
     bon.append(el("p", "loc", `Locul ${i + 1}, ${NUME_TIP[c.type]}`), el("h2", null, c.name),
       el("p", "sub", `${c.followers.toLocaleString("ro-RO")} urmăritori` + (c.tarif ? `, tarif ${c.tarif.toLocaleString("ro-RO")} €` : "")),
-      el("p", "cifra", `${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])}`),
-      el("p", "sub", "din comentariile reale arată intenție de cumpărare"));
+      el("p", "cifra", cifra(c, r.objective)[0]), el("p", "sub", cifra(c, r.objective)[1]));
     const ul = el("ul", "motive");
     c.reasons.forEach(t => ul.append(el("li", /putin/i.test(t) ? "putine" : null, t)));
     bon.append(ul);
@@ -97,6 +118,12 @@ document.getElementById("cauta").onclick = async () => {
     bon.append(deschide);
     trei.append(bon);
   });
+  if (!r.ranking.length) mesaj("Nimeni din roster nu trece de condiții. Schimbă bugetul, categoria sau pe cine cauți.");
+  document.getElementById("scosi-lista").replaceChildren(...r.excluded.map(c => {
+    const d = el("div", "scos"); d.append(el("strong", null, c.name), el("p", "sub", c.reasons.join(" "))); return d;
+  }));
+  scosi.hidden = !r.excluded.length;
+  } catch { trei.replaceChildren(); mesaj("Căutarea nu a mers. Verifică dacă serverul e pornit și încearcă din nou."); }
   b.disabled = false;
 };
 
@@ -125,7 +152,7 @@ document.getElementById("scrie").onclick = async () => {
     if (!r.ok) throw new Error();
     const j = await r.json();
     t.textContent = j.text;
-    document.getElementById("d-link").textContent = "Text generat cu AI, din cifrele de mai sus. Citește-l înainte să-l trimiți.";
+    document.getElementById("d-link").textContent = (j.label === "text generat cu AI" ? "Text generat cu AI" : "Text din șablon, fiindcă AI-ul nu a răspuns") + ", din cifrele de mai sus. Citește-l înainte să-l trimiți.";
   } catch { t.textContent = "Textul nu s-a putut genera. Verifică conexiunea și încearcă din nou."; }
   b.disabled = false;
 };

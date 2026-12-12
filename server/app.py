@@ -252,15 +252,28 @@ def match(b: Brief):
     return potriveste(b.model_dump(), ROSTER.values(), creator_stats)
 
 
+MOTIVE = [("conturi create in serie", "conturi create în serie"), ("copiata", "același text lung, copiat de mai multe conturi"),
+          ("intervale regulate", "texte aproape identice, la intervale regulate"), ("aproape identice", "texte aproape identice, venite în câteva minute"),
+          ("generice", "val de comentarii generice")]
+
+
+def excluderi(comments):
+    """Câte comentarii am scos și de ce, pe înțelesul brandului."""
+    n = Counter(next((bun for cheie, bun in MOTIVE if cheie in c["flag_reason"]), "tipar suspect")
+                for c in comments if c.get("flag") == "suspect")
+    return [{"motiv": m, "comentarii": k} for m, k in n.most_common()]
+
+
 def proof_data(pid):
     p = POSTS[pid]
     cs = post_comments(pid)
     s = stats(cs)
     clean = [c for c in cs if not c.get("flag")]
-    quotes = [c["text"] for c in sorted(clean, key=lambda c: -c["confidence"]) if c["label"] == "intentie" and not INSTRUCTION.search(c["text"])][:5]
-    questions = [c["text"] for c in clean if c["label"] == "intrebare"][:5]
+    quotes = list(dict.fromkeys(c["text"] for c in sorted(clean, key=lambda c: -c["confidence"]) if c["label"] == "intentie" and not INSTRUCTION.search(c["text"])))[:5]
+    questions = list(dict.fromkeys(c["text"] for c in clean if c["label"] == "intrebare"))[:5]
     return {"post": p, "creator": {k: v for k, v in ROSTER[p["creator_id"]].items() if k != "profile"}, "stats": s,
             "intent_quotes": quotes, "open_questions": questions,
+            "intent_brut": sum(c["label"] == "intentie" for c in cs), "excluderi": excluderi(cs),
             "ad_label_ok": (not p["sponsored"]) or p["has_ad_label"]}
 
 
@@ -287,13 +300,25 @@ def share(pid: str):
     return {"link": f"/p/{token}"}
 
 
-@app.get("/p/{token}")
-def public_proof(token: str):
+def pid_din_token(token):
     pid, _, sig = token.rpartition(".")
-    if not pid or not hmac.compare_digest(hmac.new(SECRET, pid.encode(), hashlib.sha256).hexdigest()[:24], sig):
+    bun = hmac.new(SECRET, pid.encode(), hashlib.sha256).hexdigest()[:24]
+    return pid if pid in POSTS and hmac.compare_digest(bun.encode(), sig.encode()) else None
+
+
+@app.get("/p/{token}")
+def pagina_brand(token: str):
+    """Pagina pe care o deschide brandul. Datele vin din /api/p/{token}."""
+    return FileResponse(ROOT / "server" / "static" / "raport.html", status_code=200 if pid_din_token(token) else 403)
+
+
+@app.get("/api/p/{token}")
+def public_proof(token: str):
+    pid = pid_din_token(token)
+    if not pid:
         raise HTTPException(403, "link invalid")
-    d = proof_data(pid)
-    return {**d, "verified": True, "generated_at": time.time()}
+    bani = roi_campanie(pid) if pid in ROI_DEMO else None
+    return {**proof_data(pid), "roi": bani, "verified": True, "generated_at": time.time()}
 
 
 @app.post("/api/proof/{pid}/text")
