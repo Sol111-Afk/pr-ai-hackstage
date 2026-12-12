@@ -24,8 +24,8 @@ Ecrane: `/birou` (agenția), `/screen` (ecranul mare cu QR), `/live/{postare}` (
 - **Fără scraping.** În producție datele ar veni prin API-uri oficiale sau exporturi, cu acordul creatorilor.
 
 ## Cifre măsurate
-- Clasificator pe **318 comentarii etichetate de mână** (nevăzute la antrenare): **90% acuratețe** (interval 95%: 86–93%), precizie la intenție de cumpărare 92% (84–96%). Doar modelul local: 73% (67–77%). Detalii: `model/evaluate.py`, issue #1.
-- Detector de boți pe 15 scenarii scrise de echipă: 88% boți prinși, 0% fani reali marcați greșit (`tests/bot_scenarios.py`). Limită: boții care copiază comentarii reale cu nume umane nu se pot distinge din export.
+- Clasificator pe **318 comentarii scrise și etichetate de mână de echipă** (nevăzute la antrenare): **90% acuratețe** (interval 95%: 86–93%), precizie la intenție de cumpărare 92% (84–96%). Doar modelul local: 73% (67–77%). Detalii: `model/evaluate.py`, issue #1.
+- Detector de boți pe 15 scenarii scrise de echipă: **286 din 322 boți prinși (89%)**, **4 din 3.140 fani reali marcați greșit (0,13%)** (`tests/bot_scenarios.py`, rezultate în `tests/bot_scenarios_RESULTS.md`). Limită: boții care copiază comentarii reale cu nume umane nu se pot distinge din export.
 - Teste de atac: 29/29 blocate (`tests/attacks_proof.py`).
 
 ## Date folosite
@@ -35,13 +35,19 @@ Ecrane: `/birou` (agenția), `/screen` (ecranul mare cu QR), `/live/{postare}` (
 - Nicio dată personală reală.
 
 ## Biblioteci și modele
-FastAPI, Uvicorn, scikit-learn, sentence-transformers cu `intfloat/multilingual-e5-base`, NumPy, joblib, qrcode, python-dotenv, SDK-ul Anthropic. Pentru încercarea de fine-tuning (respinsă pe cifre): PyTorch, Transformers, `dumitrescustefan/bert-base-romanian-cased-v1`. Fonturi: Archivo Black, IBM Plex Mono, Schibsted Grotesk (OFL). Animație: Blender.
+FastAPI, Uvicorn, scikit-learn, sentence-transformers cu `intfloat/multilingual-e5-base`, NumPy, joblib, qrcode, python-dotenv, SDK-ul Anthropic. Pentru încercarea de fine-tuning (respinsă pe cifre): PyTorch, Transformers, `dumitrescustefan/bert-base-romanian-cased-v1`. Fonturi: Inter, Archivo Black, IBM Plex Mono, Schibsted Grotesk (OFL). Animația de intro și ștampilele: Blender, cu scripturile din `video/blender/`.
 
 ## Unelte AI folosite (declarație cerută de regulament, Art. 5.2)
 - **Claude Haiku:** generarea și etichetarea datelor sintetice; verificarea etichetelor nesigure în aplicație (sub 60% încredere la modelul local).
 - **Claude Sonnet:** textul raportului pentru brand, scris doar din cifre calculate în cod, etichetat în interfață ca „text generat cu AI”.
 - **Asistent AI de programare:** folosit la scrierea unei părți din cod, a testelor și a documentației. Codul a fost revizuit prin pull request-uri.
 - Conținutul generat de AI din aplicație e etichetat ca atare.
+
+## Sunete (licențe)
+- „Rubber seal dabbed on ink pad”, Subhashish Panigrahi, CC BY 3.0, Wikimedia Commons.
+- „Atm printer prints statement of account”, stephan, domeniu public, Wikimedia Commons.
+- „Book, Paper, Pages, assorted”, stephan, domeniu public, Wikimedia Commons.
+Detalii și linkuri: `video/blender/sunet/CREDITE.md`.
 
 ## Echipa
 Două persoane: tehnic/securitate și PR.
