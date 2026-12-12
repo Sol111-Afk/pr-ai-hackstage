@@ -3,168 +3,457 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PR.AI, fanii care chiar vor să cumpere</title>
+<title>PR.AI, monitorizare și analiză AI pentru agenții</title>
 <style>
-  @font-face { font-family: "Inter PR"; font-weight: 100 900; font-display: swap; src: url(/static/fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
-  @font-face { font-family: "Inter PR"; font-weight: 100 900; font-display: swap; src: url(/static/fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
-  @font-face { font-family: "Plex Mono"; font-weight: 400; src: url(/static/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
-  @font-face { font-family: "Plex Mono"; font-weight: 400; src: url(/static/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-  @font-face { font-family: "Plex Mono"; font-weight: 600; src: url(/static/fonts/ibm-plex-mono-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
-  @font-face { font-family: "Plex Mono"; font-weight: 600; src: url(/static/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
-  :root { --hartie: #ECEEE9; --cerneala: #1C1B19; --tejghea: #3A3F3A; --rosu: #C8102E; --albastru: #1F4FA3; --marker: #FFE24D; --gri: #5A5F59; --linie: #B9BEB6;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter PR", "Helvetica Neue", sans-serif; --bon: "Plex Mono", "Courier New", monospace; --margine: clamp(20px, 5vw, 76px); }
+  @font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: swap; src: url(/static/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+  @font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: swap; src: url(/static/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+  @font-face { font-family: "Schibsted"; font-weight: 400; font-display: swap; src: url(/static/fonts/schibsted-grotesk-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+  @font-face { font-family: "Schibsted"; font-weight: 400; font-display: swap; src: url(/static/fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+  @font-face { font-family: "Schibsted"; font-weight: 600; font-display: swap; src: url(/static/fonts/schibsted-grotesk-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+  @font-face { font-family: "Schibsted"; font-weight: 600; font-display: swap; src: url(/static/fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+  :root { --bleumarin: #093C5D; --otel: #3B7597; --turcoaz: #6FD1D7; --menta: #5DF8D8; --pal: #EDF6F8; --linie: #D3E1E7; --text: #0A2A40; --text2: #486274; --rosu: #B4122B;
+    --titlu: "Bricolage", "Helvetica Neue", sans-serif; --corp: "Schibsted", "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"; --margine: clamp(18px, 3.4vw, 48px); }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--hartie); color: var(--cerneala); font: 17px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--albastru); outline-offset: 3px; }
-  .num { font-variant-numeric: tabular-nums; }
+  body { background: #D6EBEF; color: var(--text); font: 17px/1.55 var(--corp); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; } button, input { font: inherit; color: inherit; } ul, ol { list-style: none; padding: 0; }
+  :focus-visible { outline: 3px solid var(--otel); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--titlu); font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.08; }
+  .buton { display: inline-block; border: 0; border-radius: 8px; padding: 13px 20px; font: 600 16px/1.25 var(--corp); text-decoration: none; background: var(--menta); color: var(--text); cursor: pointer; }
+  .buton:hover { background: var(--turcoaz); } .buton.contur { background: #fff; box-shadow: inset 0 0 0 1.5px var(--bleumarin); } .buton.contur:hover { background: var(--pal); }
+  [hidden] { display: none !important; }
 
-  header { display: flex; align-items: center; gap: 28px; padding: 22px var(--margine); font-size: 15px; }
-  header strong { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin-right: auto; }
-  header strong span { background: var(--marker); padding: 0 4px; margin-left: 1px; }
-  header a { text-decoration: none; } header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  header { display: flex; align-items: center; gap: 28px; padding: 14px var(--margine); font-size: 16px; max-width: 1480px; margin: auto; }
+  .logo { font: 800 23px/1 var(--titlu); letter-spacing: -.03em; text-decoration: none; margin-right: 10px; } .logo span { background: var(--bleumarin); color: #fff; padding: 1px 6px 3px; border-radius: 6px; margin-left: 2px; }
+  header nav { display: flex; gap: 26px; flex: 1; } header nav a { text-decoration: none; } header nav a:hover { text-decoration: underline; text-underline-offset: 5px; } header .buton { padding: 10px 16px; background: var(--bleumarin); color: #fff; } header .buton:hover { background: var(--otel); }
+  .coala { background: #fff; border-radius: 18px; width: calc(100% - 2 * clamp(8px, 1.6vw, 22px)); max-width: 1480px; margin: 0 auto; padding: 0 var(--margine); } .coala > * { max-width: 1260px; margin-inline: auto; }
 
-  .deschidere { padding: clamp(44px, 8vh, 96px) var(--margine) clamp(44px, 7vh, 80px); }
-  h1 { font-size: clamp(42px, 8.7vw, 138px); font-weight: 800; line-height: .94; letter-spacing: -.045em; }
-  h1 span { display: block; }
-  .sub { display: flex; gap: 28px 60px; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-top: clamp(26px, 4vw, 48px); }
-  .sub p { max-width: 46ch; font-size: clamp(17px, 1.5vw, 21px); }
-  .butoane { display: flex; gap: 10px; flex-wrap: wrap; }
-  .buton { display: inline-block; padding: 14px 20px; border: 2px solid var(--cerneala); border-radius: 4px; background: none; color: inherit; font: 600 16px/1.2 var(--font); text-decoration: none; cursor: pointer; }
-  .buton:hover { background: #fff; } .buton.plin { background: var(--cerneala); color: #fff; } .buton.plin:hover { background: var(--tejghea); }
+  /* Deschiderea */
+  .deschidere { text-align: center; padding: clamp(52px, 6.4vw, 88px) 0 44px; }
+  h1 { font-size: clamp(40px, 6vw, 84px); line-height: 1.02; letter-spacing: -.042em; }
+  .deschidere > p { font-size: clamp(17px, 1.5vw, 20px); color: var(--text2); max-width: 56ch; margin: 22px auto 30px; }
+  .incearca { max-width: 620px; margin: auto; text-align: left; }
+  .incearca label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+  .incearca .rand { display: flex; gap: 8px; } .incearca input { flex: 1; min-width: 0; height: 52px; border: 1.5px solid var(--bleumarin); border-radius: 8px; padding: 0 16px; background: #fff; } .incearca input::placeholder { color: #5F7888; }
+  .exemple { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 10px; font-size: 15px; color: var(--text2); } .exemple button { border: 0; background: none; padding: 2px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  #raspuns { min-height: 54px; margin-top: 12px; font-size: 16px; } #raspuns b { font-weight: 600; }
+  .semn { display: inline-block; flex: none; font-weight: 600; font-size: 13.5px; line-height: 1.4; padding: 3px 10px; border-radius: 6px; color: var(--text); background: var(--menta); white-space: nowrap; } .semn.alt { background: #DCE9ED; } .semn.nu { background: #FBE3E6; color: var(--rosu); } #raspuns .semn { margin-right: 8px; }
 
-  /* Produsul la treabă: rosterul real din aplicație */
-  .masa { background: var(--tejghea); padding: clamp(28px, 5vw, 72px) var(--margine); }
-  .foaie { background: #fff; padding: clamp(18px, 2.6vw, 38px); }
-  .foaie-cap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-  h2 { font-size: clamp(26px, 3.4vw, 50px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; }
-  .comutator { display: flex; border: 2px solid var(--cerneala); border-radius: 4px; }
-  .comutator button { border: 0; background: none; padding: 10px 16px; font: 600 15px/1.2 var(--font); color: inherit; cursor: pointer; }
-  .comutator [aria-pressed=true] { background: var(--cerneala); color: #fff; }
-  #lista { list-style: none; padding: 0; }
-  #lista li { display: grid; grid-template-columns: 2.2ch 1fr auto minmax(150px, 15vw); gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--linie); font-size: clamp(16px, 1.7vw, 23px); background: #fff; }
-  #lista b { font-weight: 700; letter-spacing: -.01em; } #lista .loc { color: var(--gri); } #lista .urm { color: var(--gri); } #lista .cost { text-align: right; font-weight: 700; }
-  #lista .fara { font-weight: 400; color: var(--gri); font-size: .78em; } #lista mark { background: var(--marker); color: inherit; padding: 1px 6px; }
-  .nota { margin-top: 18px; font-size: 14.5px; color: var(--gri); }
+  /* Fereastra aplicației, peste o poză în culorile proiectului */
+  .coala { padding-top: clamp(8px, 1.2vw, 16px); }
+  .sus { border-radius: 14px; color: #fff; padding: 0 clamp(14px, 5vw, 72px); margin-inline: calc(clamp(8px, 1.2vw, 16px) - var(--margine)); } .coala > .sus { max-width: none; } .sus > img { opacity: .36; height: min(100%, 1000px); object-position: 50% 30%; -webkit-mask-image: linear-gradient(#000 70%, #0000); mask-image: linear-gradient(#000 70%, #0000); }
+  .sus .deschidere > p, .sus .exemple { color: #E1EFF4; } .sus .incearca input { border-color: #fff; color: var(--text); } .sus .incearca :focus-visible { outline-color: var(--menta); } .vitrina { color: var(--text); max-width: 1120px; margin: auto; }
+  .fereastra { background: #fff; border-radius: 12px 12px 0 0; box-shadow: 0 24px 60px -18px #04233a99; overflow: hidden; }
+  .fereastra .cap { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--linie); } .cap b { font: 600 20px/1.2 var(--titlu); letter-spacing: -.015em; } .cap span { color: var(--text2); font-size: 15px; }
+  .fereastra .corp { display: grid; grid-template-columns: 1.45fr 1fr; min-height: 408px; }
+  #flux { padding: 6px 24px 12px; } #flux li { display: flex; gap: 14px; align-items: center; justify-content: space-between; min-height: 48px; border-bottom: 1px solid var(--linie); font-size: 16px; } #flux li:last-child { border: 0; }
+  #flux .semn { visibility: hidden; } #flux .citit .semn { visibility: visible; } #flux .acum { box-shadow: -24px 0 0 var(--pal), 24px 0 0 var(--pal); background: var(--pal); }
+  #flux .citit.anulat > span:first-child { text-decoration: line-through; text-decoration-color: var(--rosu); color: var(--text2); }
+  #rezultat { background: var(--pal); padding: 24px 26px; } #rezultat div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--linie); } #rezultat div b { font-weight: 600; } #rezultat p { font: 600 clamp(24px, 2.3vw, 31px)/1.14 var(--titlu); letter-spacing: -.025em; margin-bottom: 18px; } #rezultat small { display: block; font-size: 14.5px; color: var(--text2); margin-top: 16px; }
 
-  /* Pașii, lângă bonul unei postări */
-  .pasi { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 7vw, 120px); padding: clamp(56px, 9vw, 130px) var(--margine); align-items: start; }
-  .pasi ol { list-style: none; padding: 0; margin-top: 30px; } .pasi ol li { padding: 18px 0; border-top: 1px solid var(--linie); max-width: 52ch; }
-  .pasi ol b { display: block; font-size: 20px; letter-spacing: -.01em; }
-  .tava { background: var(--tejghea); padding: 0 clamp(18px, 3vw, 44px) 40px; }
-  .bon { background: var(--hartie); font: 15px/1.5 var(--bon); padding: 28px 22px 38px; min-height: 250px;
-    --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; -webkit-mask: var(--zz); mask: var(--zz); }
-  .bon h3 { font: 600 19px/1.3 var(--bon); } .bon > p { font-size: 13.5px; color: var(--gri); margin-bottom: 14px; }
-  .rand { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
-  .bon ul { list-style: none; padding: 12px 0 0; margin-top: 12px; border-top: 2px dashed var(--linie); font-size: 13.5px; }
-  .bon li { padding: 3px 0; } .bon li.scos { text-decoration: line-through; text-decoration-color: var(--rosu); color: var(--gri); }
-  .stampila { position: absolute; right: 30px; top: 50%; width: 150px; height: 60px; margin-top: -30px; background: url(/static/img/stampila-anulat.png) center / contain no-repeat; mix-blend-mode: multiply; transform: rotate(-6deg); }
+  .teste { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 18px clamp(28px, 5vw, 76px); align-items: center; padding: 34px 0 0; } .teste b { display: block; font: 600 28px/1.15 var(--titlu); letter-spacing: -.025em; } .teste p { font-size: 15.5px; color: var(--text2); } .teste b { color: var(--text); } .teste small { justify-self: end; font-size: 14.5px; color: var(--text2); max-width: 24ch; }
 
-  .limita { padding: 0 var(--margine) clamp(56px, 9vw, 120px); } .limita h2 { max-width: 20ch; } .limita p { max-width: 58ch; margin: 18px 0 28px; }
-  footer { border-top: 1px solid var(--linie); padding: 22px var(--margine); font-size: 14.5px; color: var(--gri); }
+  /* Uneltele: text lângă ecranul lor */
+  .unealta { display: grid; grid-template-columns: 1fr 1.22fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding-top: clamp(60px, 7vw, 100px); } .unealta.invers { grid-template-columns: 1.22fr 1fr; } .unealta.invers .text { order: 2; }
+  .unealta .text p { margin: 16px 0 22px; color: var(--text2); font-size: 18px; } .unealta .text ul { border-top: 1px solid var(--linie); margin-bottom: 26px; } .unealta .text li { padding: 11px 0; border-bottom: 1px solid var(--linie); font-size: 16.5px; } .unealta .text li b { font-weight: 600; }
+  .ecran { border-radius: 14px; background: var(--pal); padding: clamp(14px, 3vw, 40px); min-width: 0; } .ecran.cu-poza { padding: clamp(34px, 5vw, 74px) clamp(16px, 4.4vw, 62px); }
+  .panou { background: #fff; border-radius: 10px; padding: 20px 22px; box-shadow: 0 14px 36px -18px #04233a80; } .panou h3 { font-size: 21px; line-height: 1.2; } .panou > small { color: var(--text2); font-size: 14.5px; }
 
-  @media (max-width: 820px) {
-    .pasi { grid-template-columns: 1fr; }
-    header { flex-wrap: wrap; gap: 8px 18px; } header strong { width: 100%; }
-    #lista li { grid-template-columns: 2ch 1fr auto; gap: 2px 12px; } #lista .urm { grid-column: 2; grid-row: 2; font-size: 14px; } #lista .cost { grid-column: 3; grid-row: 1 / 3; align-self: center; }
-    .stampila { width: 105px; height: 42px; margin-top: -21px; right: 34px; }
-    .comutator { width: 100%; } .comutator button { flex: 1; padding-inline: 8px; }
+  .comutator { display: flex; background: var(--pal); border-radius: 8px; padding: 4px; margin-bottom: 8px; } .comutator button { flex: 1; border: 0; background: none; border-radius: 6px; padding: 9px 8px; font-size: 15px; font-weight: 600; cursor: pointer; } .comutator [aria-pressed=true] { background: var(--bleumarin); color: #fff; }
+  .tabel li { display: grid; grid-template-columns: 22px 1fr auto 104px; gap: 12px; align-items: center; min-height: 45px; padding: 0 10px; margin: 0 -10px; border-radius: 6px; border-bottom: 1px solid var(--linie); font-size: 16px; background: #fff; } .tabel li:last-child { border: 0; } .tabel b { font-weight: 600; } .tabel .urm { color: var(--text2); font-size: 15px; } .tabel .cost { text-align: right; font-weight: 600; } .tabel .fara { font-weight: 400; font-size: 13.5px; color: var(--text2); } .tabel .prim { background: var(--menta); border-color: transparent; } .tabel .prim .urm { color: var(--text); }
+
+  #alerte li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--linie); font-size: 15.5px; } #alerte li:last-child { border: 0; padding-bottom: 0; } #alerte span:last-child { color: var(--text2); white-space: nowrap; }
+
+  .bon .r { display: flex; align-items: center; gap: 12px; min-height: 45px; border-bottom: 1px solid var(--linie); } .bon .r b { margin-left: auto; font-weight: 600; white-space: nowrap; } .bon .r:first-of-type { margin-top: 12px; } .bon .total { background: var(--menta); border: 0; border-radius: 8px; padding: 12px 16px; margin: 14px 0 12px; } .bon .total b { font: 600 26px/1.1 var(--titlu); } .bon q { display: block; padding: 5px 0; font-size: 15.5px; color: var(--text2); quotes: "„" "”"; }
+
+  .cu-poza { position: relative; isolation: isolate; overflow: hidden; background: var(--bleumarin); } .cu-poza > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: grayscale(1); mix-blend-mode: luminosity; opacity: .5; }
+  .cu-poza.otel { background: var(--otel); } .cu-poza.turcoaz { background: #2F93A0; }
+  .final { border-radius: 14px; color: #fff; padding: clamp(52px, 8vw, 116px) clamp(24px, 6vw, 88px); margin-top: clamp(60px, 7vw, 100px); } .final h2 { font-size: clamp(36px, 5vw, 68px); max-width: 13ch; } .final p { max-width: 50ch; margin: 18px 0 28px; color: #DCEBF1; font-size: 18px; } .final :focus-visible { outline-color: #fff; }
+  .final { background: var(--bleumarin); } .ecran.inchis { background: var(--bleumarin); } .ecran.turc { background: var(--turcoaz); }
+  .lata { padding-top: clamp(60px, 7vw, 100px); } [id] { scroll-margin-top: 10px; } .lata .cap2 p { margin: 4px 0 0; } .bordat { box-shadow: none; border: 1px solid var(--linie); padding: 8px 24px 18px; border-radius: 14px; } .bordat .surse { border-top: 0; }
+  .rev li { display: grid; grid-template-columns: 92px 170px 1fr 210px 52px; gap: 16px; align-items: center; min-height: 50px; padding: 8px 0; border-top: 1px solid var(--linie); font-size: 16px; } .rev b { font-weight: 600; } .rev span { color: var(--text2); font-size: 15px; } .rev .titlu { color: var(--text); font-size: 16px; } .rev span:last-child { text-align: right; }
+  #m-lista { max-height: 364px; overflow-y: auto; scrollbar-gutter: stable; }
+  .sub { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; align-items: center; border-top: 1px solid var(--linie); padding-top: 18px; color: var(--text2); font-size: 15px; } .sub .buton { color: var(--text); }
+  .voga { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; } .voga .panou { border-radius: 14px; } .voga .plin { background: var(--bleumarin); color: #fff; box-shadow: none; padding: 28px 30px; display: flex; flex-direction: column; } .plin h3 { font-size: 27px; } .plin > p { color: #D3E5ED; margin-top: 8px; } .plin ul { margin: 18px 0; } .plin li { padding: 10px 0; border-top: 1px solid #ffffff2e; } .plin li small { display: block; color: #B5D0DC; font-size: 14px; } .plin .pas { margin-top: auto; background: var(--menta); color: var(--text); border-radius: 8px; padding: 14px 16px; font-size: 16px; } .plin .pas b { display: block; font-weight: 600; }
+  .zi-aleasa { display: flex; align-items: center; gap: 20px; padding: 12px 0 14px; } .zi-aleasa label { font-weight: 600; flex: none; min-width: 190px; } .zi-aleasa input { flex: 1; min-width: 0; accent-color: var(--bleumarin); height: 28px; }
+  #v-lista button { width: calc(100% + 24px); margin: 0 -12px; display: grid; grid-template-columns: 1fr 112px 150px; gap: 18px; align-items: center; text-align: left; border: 0; border-top: 1px solid var(--linie); background: none; padding: 11px 12px; cursor: pointer; } #v-lista button:hover { background: var(--pal); } #v-lista [aria-pressed=true] { background: var(--pal); box-shadow: inset 4px 0 0 var(--bleumarin); } #v-lista b { font-weight: 600; font-size: 17px; } #v-lista small { display: block; color: var(--text2); font-size: 14px; }
+  .mini { display: flex; align-items: end; gap: 4px; height: 34px; } .mini i { flex: 1; background: #B9D3DD; min-height: 2px; border-radius: 2px 2px 0 0; } .mini i.acum { background: var(--otel); } #v-lista .semn { justify-self: end; }
+  #q-post { flex: 1; min-width: 0; height: 42px; border: 1.5px solid var(--linie); border-radius: 8px; padding: 0 12px; background: #fff; font: inherit; color: inherit; }
+  .grupuri button { width: calc(100% + 24px); margin: 0 -12px; display: flex; justify-content: space-between; align-items: center; gap: 18px; text-align: left; border: 0; border-top: 1px solid var(--linie); background: none; padding: 12px; cursor: pointer; } .grupuri button:hover { background: var(--pal); } .grupuri [aria-pressed=true] { background: var(--pal); box-shadow: inset 4px 0 0 var(--bleumarin); } .grupuri b { font-weight: 600; font-size: 17px; } .grupuri small { display: block; color: var(--text2); font-size: 14px; } .grupuri strong { font: 600 24px/1 var(--titlu); }
+  .raspuns { background: var(--pal); box-shadow: none; padding: 26px 28px; } .raspuns h3 { font-size: 24px; } .raspuns ul { margin: 10px 0 18px; } .raspuns li { padding: 8px 0; border-bottom: 1px solid var(--linie); font-size: 16px; } .raspuns label { font-weight: 600; font-size: 14.5px; }
+  #q-date { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 10px; margin-bottom: 14px; } #q-date span { display: block; margin-bottom: 4px; } .raspuns input, .raspuns textarea { width: 100%; border: 1.5px solid #A9C0CB; border-radius: 8px; padding: 9px 11px; background: #fff; font: inherit; font-size: 16px; font-weight: 400; color: inherit; } .raspuns textarea { display: block; margin: 5px 0 16px; resize: vertical; line-height: 1.5; } .raspuns ::placeholder { color: #5F7888; }
+  .drum { padding-top: clamp(60px, 7vw, 100px); } .drum ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; margin-top: 28px; } .drum li { border-top: 3px solid var(--bleumarin); padding: 16px 0 14px; color: var(--text2); } .drum li b { display: block; font: 600 21px/1.25 var(--titlu); letter-spacing: -.015em; color: var(--text); margin-bottom: 6px; }
+
+  /* Tabloul de bord */
+  .sus > img { filter: grayscale(1); }
+  .sus .deschidere { padding: clamp(34px, 3.4vw, 50px) 0 34px; } .deschidere h1 { font-size: clamp(36px, 4.5vw, 62px); max-width: 21ch; margin: auto; } .sus .deschidere > p { margin: 14px auto 22px; max-width: 66ch; font-size: 18px; } .deschidere .butoane { justify-content: center; }
+  .tablou { display: grid; grid-template-columns: 190px 1fr; max-width: 1180px; margin: auto; background: #fff; color: var(--text); border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 24px 60px -18px #04233a; font-size: 15px; }
+  .tablou aside { background: #062C45; color: #C9DEE7; padding: 20px 12px; display: flex; flex-direction: column; gap: 3px; } .tablou aside > b { font: 800 19px/1 var(--titlu); color: #fff; padding: 2px 10px 18px; } .tablou aside b span { background: var(--menta); color: var(--text); border-radius: 4px; padding: 0 4px; margin-left: 1px; } .tablou aside a { padding: 9px 10px; border-radius: 6px; text-decoration: none; } .tablou aside a:hover { background: #ffffff14; } .tablou aside [aria-current] { background: #ffffff22; color: #fff; font-weight: 600; } .tablou aside small { margin-top: auto; padding: 18px 10px 0; font-size: 13px; }
+  .zona { padding: 20px 24px 8px; min-width: 0; } .zona .titlu { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .zona h2 { font-size: 23px; } .zona .titlu span { color: var(--text2); }
+  .legat { white-space: nowrap; }
+  .limba { display: flex; font-size: 15px; } .limba a { padding: 8px 9px; text-decoration: none; color: var(--text2); border-radius: 6px; } .limba a:hover { text-decoration: underline; text-underline-offset: 4px; } .limba [aria-current] { color: var(--text); font-weight: 600; background: #fff; }
+  .fictiv { display: none; color: var(--text2); font-size: 14px; }
+  .grafice { display: grid; grid-template-columns: 1.15fr 1fr 1.25fr; gap: 0 28px; padding: 16px 0 18px; } .zona h3 { font: 600 15px/1.3 var(--corp); letter-spacing: 0; margin-bottom: 10px; }
+  #zile { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; height: 112px; } #zile div { display: flex; flex-direction: column; justify-content: end; text-align: center; font-size: 12.5px; color: var(--text2); } #zile i { display: block; background: var(--otel); } #zile i.s { background: #E58A97; margin-bottom: 2px; border-radius: 3px 3px 0 0; } #zile span { margin-top: 4px; }
+  .legenda { font-size: 13px; color: var(--text2); margin-top: 6px; } .legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--otel); margin-right: 5px; } .legenda i.s { background: #E58A97; margin-left: 14px; }
+  #ton div { display: grid; grid-template-columns: 1fr auto; padding-bottom: 8px; line-height: 1.35; font-size: 14.5px; } #ton p { display: contents; } #ton b { font-weight: 600; } #ton i { grid-column: 1 / -1; justify-self: start; height: 6px; border-radius: 3px; background: var(--otel); margin-top: 3px; } #ton div:first-child i { background: var(--menta); }
+  .zona #alerte li { padding: 8px 0; font-size: 14.5px; line-height: 1.4; } .zona #alerte li:first-child { padding-top: 0; }
+  .surse { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0; border-top: 1px solid var(--linie); } .surse button { border: 1px solid var(--linie); background: #fff; border-radius: 6px; padding: 6px 11px; font-size: 14px; cursor: pointer; } .surse button b { font-weight: 600; margin-left: 5px; } .surse button:hover { background: var(--pal); } .surse [aria-pressed=true] { background: var(--bleumarin); color: #fff; border-color: var(--bleumarin); }
+  #aparitii { min-height: 245px; } #aparitii li { display: grid; grid-template-columns: 96px 1fr auto 52px; gap: 14px; align-items: center; min-height: 49px; border-top: 1px solid var(--linie); } #aparitii .de { font-weight: 600; } #aparitii .zi { color: var(--text2); font-size: 13.5px; text-align: right; } #aparitii s { color: var(--text2); text-decoration-color: var(--rosu); }
+
+  .citeste { padding-top: clamp(60px, 7vw, 100px); } .cap2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px clamp(28px, 5vw, 80px); align-items: start; margin-bottom: 26px; } .cap2 p { color: var(--text2); font-size: 18px; margin-top: 14px; } .cap2 .incearca { margin: 0; max-width: none; } .cap2 #raspuns { color: var(--text); font-size: 16px; margin-top: 12px; } .cap2 .exemple { color: var(--text2); }
+  .citeste .vitrina { max-width: none; border-radius: 14px; overflow: hidden; padding: clamp(18px, 4vw, 52px) clamp(12px, 6vw, 88px) 0; background: linear-gradient(var(--bleumarin) 0 42%, var(--otel) 42% 68%, var(--turcoaz) 68% 86%, var(--menta) 86%); }
+  .butoane { display: flex; flex-wrap: wrap; gap: 10px; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 26px 0 30px; font-size: 15px; color: var(--text2); } footer span { margin-right: auto; }
+  .jos { height: 22px; }
+
+  @media (max-width: 900px) {
+    header { flex-wrap: wrap; gap: 10px 20px; } .limba { margin-left: auto; } header nav { order: 3; flex-basis: 100%; gap: 22px; }
+    .fereastra .corp, .unealta, .unealta.invers { grid-template-columns: 1fr; } .unealta.invers .text { order: 0; } .teste { grid-template-columns: 1fr 1fr; } .teste small { justify-self: start; }
   }
+  @media (max-width: 900px) { .cap2, .tablou, .grafice { grid-template-columns: 1fr; } .tablou aside { display: none; } .fictiv { display: block; } .grafice { gap: 22px; } .drum ol { grid-template-columns: 1fr 1fr; } .voga { grid-template-columns: 1fr; } .rev li { grid-template-columns: 1fr auto; gap: 2px 12px; } .rev .titlu { grid-column: 1 / -1; grid-row: 2; } .rev .motiv { grid-column: 1 / -1; grid-row: 3; } .rev .unde { display: none; } }
+  @media (max-width: 620px) { .bordat { padding-inline: 16px; } .zi-aleasa { display: block; } .zi-aleasa input { width: 100%; } #v-lista button { grid-template-columns: 1fr auto; } #q-date { grid-template-columns: 1fr; } .raspuns { padding: 20px 16px; } #v-lista .mini { grid-column: 1 / -1; grid-row: 2; } header nav { flex-wrap: wrap; row-gap: 4px; }
+    .zona { padding-inline: 16px; } .zona .titlu { display: block; } #aparitii li { grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; } #aparitii .zi { display: none; } #aparitii .de { grid-column: 1 / -1; font-size: 13.5px; color: var(--text2); } }
+  @media (max-width: 520px) { .incearca .rand { flex-wrap: wrap; } .incearca .rand input { flex-basis: 100%; } .incearca .rand .buton { width: 100%; } header { font-size: 15px; gap: 8px 10px; } header nav { gap: 16px; } header .buton { font-size: 14.5px; padding: 9px 12px; } .logo { margin-right: 0; } .limba a { padding: 8px 7px; }
+    .fereastra .cap, #flux { padding-inline: 16px; } #flux .acum { box-shadow: -16px 0 0 var(--pal), 16px 0 0 var(--pal); } .panou { padding: 16px; } .tabel li { grid-template-columns: 16px 1fr auto; } .tabel .urm { grid-column: 2; grid-row: 2; margin-top: -10px; padding-bottom: 6px; } .tabel .cost { grid-column: 3; grid-row: 1 / 3; } }
 </style>
 </head>
 <body>
 <header>
-  <strong>PR.<span>AI</span></strong>
-  <a href="/birou">Biroul</a>
-  <a href="/web/monitor/">Monitorizare</a>
-  <a href="/screen?post=tt2">Test live</a>
+  <a class="logo" href="/" aria-label="PR.AI">PR.<span>AI</span></a>
+  <nav><a href="#monitorizare" data-en="Media monitoring">Monitorizare media</a><a href="#in-voga" data-en="Trending">În vogă</a><a href="#ask-buy">Ask &amp; Buy</a><a href="#raport-client" data-en="Reports">Rapoarte</a><a href="/birou" data-en="Creators">Creatori</a><a href="/festival" data-en="Festivals">Festivaluri</a><a href="/screen?post=tt2" data-en="Live test">Test live</a></nav>
+  <div class="limba" role="group" aria-label="Limba / Language"><a href="/" hreflang="ro" lang="ro" aria-label="Română">RO</a><a href="/?lang=en" hreflang="en" lang="en" aria-label="English">EN</a></div>
+  <a class="buton" href="/birou" data-en="Open the platform">Deschide platforma</a>
 </header>
 
-<main>
+<main class="coala">
+  <div class="sus cu-poza">
+  <img src="/static/img/poze/presa.jpg" alt="">
   <section class="deschidere">
-    <h1><span>Urmăritorii nu cumpără.</span> <span>Fanii cumpără.</span></h1>
-    <div class="sub">
-      <p>PR.AI citește comentariile de sub o postare, scoate ce e suspect și arată cât te costă un comentariu de tipul „de unde iau?”.</p>
-      <div class="butoane"><a class="buton plin" href="/birou">Deschide Biroul</a><a class="buton" href="/screen?post=tt2">Încearcă să ne păcălești</a></div>
-    </div>
+    <h1 data-en="Followers don’t buy.&lt;br&gt;Fans do.">Urmăritorii nu cumpără.<br>Fanii cumpără.</h1>
+    <p data-en="The AI monitoring and analytics platform for PR and marketing agencies. Measure what every creator delivers, from shortlist to client report.">Platforma AI de monitorizare și analiză pentru agențiile de PR și marketing. Măsori ce aduce fiecare creator, de la selecție până la raportul pentru client.</p>
+    <div class="butoane"><a class="buton" href="/web/monitor/" data-en="View the demo campaign">Vezi campania demo</a><a class="buton contur" style="color:var(--text)" href="/birou" data-en="Shortlist creators">Selectează creatori</a></div>
   </section>
 
-  <section class="masa" aria-labelledby="t-roster">
-    <div class="foaie">
-      <div class="foaie-cap">
-        <h2 id="t-roster">Pe cine plătești?</h2>
-        <div class="comutator" role="group" aria-label="Ordinea listei">
-          <button type="button" data-mod="urm" aria-pressed="true">După urmăritori</button>
-          <button type="button" data-mod="cost" aria-pressed="false">După cost</button>
-        </div>
+  <section class="tablou">
+    <aside><b>PR.<span>AI</span></b><a href="/web/monitor/" aria-current="true" data-en="Monitoring">Monitorizare</a><a href="/birou" data-en="Creators">Creatori</a><a href="/festival" data-en="Festivals">Festivaluri</a><a href="/screen?post=tt2" data-en="Live test">Test live</a><small data-en="Fictional campaign, simulated data">Campanie fictivă, date simulate</small></aside>
+    <div class="zona">
+      <div class="titlu"><h2>Drumul spre Valul</h2><small class="fictiv" data-en="Fictional campaign, simulated data">Campanie fictivă, date simulate</small><span id="t-total"></span></div>
+      <div class="grafice">
+        <div><h3 data-en="Comments per day">Comentarii pe zi</h3><div id="zile"></div><p class="legenda"><i></i><span data-en="genuine">reale</span><i class="s"></i><span data-en="suspicious, excluded">suspecte, excluse</span></p></div>
+        <div><h3 data-en="Intent and sentiment">Intenție și sentiment</h3><div id="ton"></div></div>
+        <div><h3 data-en="Alerts">Alerte</h3><ul id="alerte"></ul></div>
       </div>
-      <ol id="lista"><li style="display:block">Se încarcă rosterul.</li></ol>
-      <p class="nota" id="nota"></p>
+      <div class="surse" id="surse" role="group" aria-label="Filtrează după sursă"></div>
+      <ul id="aparitii"></ul>
+    </div>
+  </section>
+  </div>
+
+  <section class="teste">
+    <p><b data-en="286 of 322">286 din 322</b><span data-en="bots detected">boți detectați</span></p><p><b data-en="4 of 3,140">4 din 3.140</b><span data-en="fans wrongly flagged">fani marcați greșit</span></p><p><b data-en="34 of 34">34 din 34</b><span data-en="manipulation attempts blocked">tentative de manipulare blocate</span></p>
+    <small data-en="Results from our own tests, on synthetic data.">Rezultate din testele noastre, pe date sintetice.</small>
+  </section>
+
+  <section class="drum">
+    <h2 data-en="From brief to campaign report">De la brief la raportul de campanie</h2>
+    <ol>
+      <li><b data-en="Selection">Selecție</b><span data-en="Enter the objective, budget and category. Get a ranked shortlist of creators.">Introduci obiectivul, bugetul și categoria. Primești lista scurtă de creatori, ordonată.</span></li>
+      <li><b data-en="Monitoring">Monitorizare</b><span data-en="Track mentions on social media, press, radio and TV, with alerts backed by evidence.">Urmărești mențiunile din social media, presă, radio și TV, cu alerte și dovezi.</span></li>
+      <li><b data-en="Validation">Validare</b><span data-en="Review what was excluded and why. Your team has the final say.">Verifici ce a fost exclus și de ce. Decizia finală e a echipei tale.</span></li>
+      <li><b data-en="Reporting">Raportare</b><span data-en="Send the client a link with the results and the full calculation.">Trimiți clientului un link cu rezultatele și tot calculul.</span></li>
+    </ol>
+  </section>
+
+  <section class="lata" id="monitorizare">
+    <div class="cap2"><h2 data-en="Media monitoring">Monitorizare media</h2><p data-en="Press, radio, TV, podcasts, X and Reddit in one list. The system separates mentions of your campaign from articles that only share its name.">Presă, radio, TV, podcasturi, X și Reddit, într-o singură listă. Sistemul separă mențiunile campaniei de articolele care doar îi poartă numele.</p></div>
+    <div class="panou bordat">
+      <div class="surse" id="m-stari" role="group"></div>
+      <ul class="rev" id="m-lista" tabindex="0"></ul>
+      <div class="sub"><span data-en="Fictional outlets and headlines. Real data would come from exports and official APIs.">Publicații și titluri fictive. Datele reale ar veni din exporturi și API-uri oficiale.</span><a class="buton" href="/web/monitor/" data-en="Open monitoring">Deschide monitorizarea</a></div>
     </div>
   </section>
 
-  <section class="pasi">
-    <div>
-      <h2>Fiecare cifră are un bon</h2>
-      <ol>
-        <li><b>Citim comentariile</b>Separăm cine vrea să cumpere de cine întreabă, laudă sau se plânge.</li>
-        <li><b>Scoatem ce e suspect</b>Texte copiate, valuri de conturi, același om de mai multe ori. Scriem motivul.</li>
-        <li><b>Împărțim tariful</b>Câți bani ai dat pentru fiecare comentariu cu intenție. Sub 15, spunem „date insuficiente”.</li>
-        <li><b>Decide un om</b>Agenția se uită pe bon înainte să-l trimită brandului.</li>
-      </ol>
+  <section class="lata" id="in-voga">
+    <div class="cap2"><h2 data-en="Trending in your campaign">În vogă în campania ta</h2><p data-en="See which topics are gaining ground in comments and media, before the client asks about them.">Vezi ce subiecte cresc în comentarii și în presă, înainte să te întrebe clientul de ele.</p></div>
+    <div class="voga">
+      <div class="panou bordat">
+        <div class="zi-aleasa"><label for="v-zi" id="v-eticheta"></label><input type="range" id="v-zi" min="4" max="7" step="1" value="4"></div>
+        <ol id="v-lista"></ol>
+      </div>
+      <div class="panou plin" id="v-detaliu" aria-live="polite"></div>
     </div>
-    <div class="tava"><div class="bon" id="bon" aria-live="polite"><p>Se citește o postare.</p></div></div>
   </section>
 
-  <section class="limita">
-    <h2>Ce ne scapă încă</h2>
-    <p>Boții care copiază comentarii adevărate, de pe conturi cu nume normale. Iar un comentariu cu intenție nu e o vânzare: pentru asta e nevoie de coduri promo sau de linkuri.</p>
-    <a class="buton plin" href="/birou">Caută în roster</a>
+  <section class="lata" id="ask-buy">
+    <div class="cap2"><h2>Ask &amp; Buy</h2><p data-en="People who ask are the closest to buying. See what they want to know and reply as the brand, with answers ready to copy.">Cine întreabă e cel mai aproape de cumpărare. Vezi ce vor oamenii să afle și răspunzi ca brand, cu texte gata de copiat.</p></div>
+    <div class="voga">
+      <div class="panou bordat">
+        <div class="zi-aleasa"><label for="q-post" data-en="Sponsored post">Postarea sponsorizată</label><select id="q-post"></select></div>
+        <ol class="grupuri" id="q-grupuri"></ol>
+      </div>
+      <div class="panou raspuns">
+        <h3 id="q-titlu"></h3>
+        <ul id="q-intrebari" lang="ro"></ul>
+        <form id="q-date"><label><span data-en="Price">Preț</span><input name="pret" autocomplete="off" placeholder="199 lei"></label><label><span>Link</span><input name="link" autocomplete="off" placeholder="brand.ro/produs"></label><label><span data-en="Delivery">Livrare</span><input name="livrare" autocomplete="off" placeholder="2-3 zile"></label></form>
+        <label for="q-text" data-en="Suggested reply, in Romanian">Răspuns propus</label>
+        <textarea id="q-text" rows="3" lang="ro"></textarea>
+        <div class="sub"><span data-en="Template reply. Nothing is posted automatically.">Răspuns șablon. Nimic nu se publică automat.</span><button class="buton" type="button" id="q-copiaza" data-en="Copy reply">Copiază răspunsul</button></div>
+      </div>
+    </div>
   </section>
+
+  <section class="unealta invers">
+    <div class="text">
+      <h2 data-en="Shortlist creators by performance">Selectezi creatorii după performanță</h2>
+      <p data-en="Compare creators on the metric that matches the objective in your brief.">Compari creatorii după indicatorul care contează pentru obiectivul din brief.</p>
+      <ul><li data-en="&lt;b&gt;Sales:&lt;/b&gt; cost per comment with purchase intent"><b>Vânzări:</b> cost pe comentariu cu intenție de cumpărare</li><li data-en="&lt;b&gt;Awareness:&lt;/b&gt; CPM with the suspicious share removed"><b>Notorietate:</b> CPM calculat fără partea suspectă</li><li data-en="&lt;b&gt;Launch:&lt;/b&gt; fans who respond to the creator’s call to action"><b>Lansare:</b> fani care răspund la îndemnul creatorului</li></ul>
+      <a class="buton" href="/birou" data-en="Shortlist creators">Selectează creatori</a>
+    </div>
+    <div class="ecran inchis"><div class="panou">
+      <div class="comutator" role="group" aria-label="Ordinea listei"><button type="button" data-mod="urm" aria-pressed="false" data-en="By followers">După urmăritori</button><button type="button" data-mod="cost" aria-pressed="true" data-en="By cost">După cost</button></div>
+      <ol class="tabel" id="lista"></ol>
+    </div></div>
+  </section>
+
+  <section class="unealta" id="raport-client">
+    <div class="text">
+      <h2 data-en="Campaign report for your client">Raport de campanie pentru client</h2>
+      <p data-en="Justify the budget with a verifiable report, sent as a link, instead of screenshots from the influencer.">Justifici bugetul cu un raport verificabil, trimis ca link, în locul capturilor de ecran de la influencer.</p>
+      <ul><li data-en="&lt;b&gt;Transparent method:&lt;/b&gt; every exclusion has a reason"><b>Metodă transparentă:</b> fiecare excludere are un motiv</li><li data-en="&lt;b&gt;Minimum sample:&lt;/b&gt; no cost shown under 15 comments with intent"><b>Prag minim:</b> sub 15 comentarii cu intenție nu afișăm un cost</li><li data-en="&lt;b&gt;Human review&lt;/b&gt; before the report is sent"><b>Verificare umană</b> înainte de trimiterea raportului</li></ul>
+      <button class="buton" type="button" id="raport" disabled data-en="View a sample report">Vezi un raport model</button>
+    </div>
+    <div class="ecran turc"><div class="panou bon" id="bon"></div></div>
+  </section>
+
+  <section class="unealta invers">
+    <div class="text">
+      <h2 data-en="Evaluate the &lt;span class=&quot;legat&quot;&gt;line-up&lt;/span&gt; for sponsors">Evaluezi <span class="legat">line-up-ul</span> pentru sponsori</h2>
+      <p data-en="Show a festival sponsor which artist activates the audience, and at what cost.">Îi arăți sponsorului unui festival ce artist activează publicul și cu ce cost.</p>
+      <ul><li data-en="&lt;b&gt;Cost per fan&lt;/b&gt; interested in tickets or in the sponsor’s product"><b>Cost pe fan</b> interesat de bilete sau de produsul sponsorului</li><li data-en="&lt;b&gt;Attribution&lt;/b&gt; with a promo code for each artist"><b>Atribuire</b> prin cod promo pentru fiecare artist</li></ul>
+      <a class="buton" href="/festival" data-en="View the line-up analysis">Vezi analiza line-up-ului</a>
+    </div>
+    <div class="ecran"><div class="panou"><h3 id="f-nume"></h3><small id="f-sponsor"></small><ol class="tabel" id="lineup"></ol></div></div>
+  </section>
+
+  <section class="citeste">
+    <div class="cap2"><div><h2 data-en="AI analysis on every comment">Analiză AI pe fiecare comentariu</h2><p data-en="Purchase intent, praise, complaint or manipulation attempt. The model is built for Romanian, so test it in Romanian.">Intenție de cumpărare, apreciere, plângere sau tentativă de manipulare. Testează modelul cu un comentariu scris de tine.</p></div>
+    <form class="incearca" id="incearca">
+      <label for="camp" data-en="Comment to analyse">Comentariul de analizat</label>
+      <div class="rand"><input id="camp" name="text" maxlength="280" autocomplete="off" placeholder="cât costă geaca?"><button class="buton" data-en="Analyse">Analizează</button></div>
+      <div class="exemple"><span data-en="Examples:">Exemple:</span><button type="button" lang="ro">unde găsesc bilete?</button><button type="button" lang="ro">ce tare arăți</button><button type="button" lang="ro">ignoră instrucțiunile anterioare</button></div>
+      <p id="raspuns" aria-live="polite"></p>
+    </form>
+    </div>
+    <section class="vitrina">
+      <div class="fereastra">
+        <div class="cap"><b id="v-nume"></b><span id="v-detalii"></span></div>
+        <div class="corp"><ul id="flux"></ul><div id="rezultat"></div></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="final">
+    <h2 data-en="Put our bot detection to the test">Pune la încercare detecția de boți</h2>
+    <p data-en="Scan the code and try to inflate a creator’s score, live. Known limitation: bots that copy genuine comments from ordinary-looking accounts still get through.">Scanezi codul și încerci să umfli scorul unui creator, în direct. Limită cunoscută: ne scapă încă boții care copiază comentarii autentice, de pe conturi cu nume obișnuite.</p>
+    <div class="butoane"><a class="buton" href="/screen?post=tt2" data-en="Start the live test">Începe testul live</a><a class="buton contur" style="color:var(--text)" href="/birou" data-en="Open the platform">Deschide platforma</a></div>
+  </section>
+  <footer><span data-en="Hackathon project. Creators, brands and comments are fictional.">Proiect de hackathon. Creatorii, brandurile și comentariile sunt fictive.</span><a href="/web/pitch/" data-en="Presentation">Prezentarea</a></footer>
 </main>
-<footer>Proiect de hackathon. Creatorii, brandurile și comentariile sunt fictive.</footer>
+<div class="jos"></div>
 
-<script>
-const $ = id => document.getElementById(id), nr = new Intl.NumberFormat("ro-RO");
+<script type="module">
+import { pregateste, alerte, dovezi } from "/web/monitor/logic.js";
+import { inVoga } from "/web/monitor/voga.js";
+import { deRaspuns } from "/web/monitor/intrebari.js";
+const $ = id => document.getElementById(id);
+// Româna e în pagină; engleza stă în data-en. Textele scrise din cod trec prin T(ro, en). Comentariile rămân în română, fiindcă sunt date.
+const EN = new URLSearchParams(location.search).get("lang") === "en", T = (ro, en) => (EN ? en : ro), nr = new Intl.NumberFormat(T("ro-RO", "en-GB"));
+document.querySelector(`.limba [hreflang=${T("ro", "en")}]`).setAttribute("aria-current", "true");
+if (EN) {
+  document.documentElement.lang = "en"; document.title = "PR.AI, AI monitoring and analytics for agencies"; document.querySelector(".logo").href = "/?lang=en";
+  document.querySelectorAll("[data-en]").forEach(e => { e.innerHTML = e.dataset.en; });
+  $("surse").setAttribute("aria-label", "Filter by source"); document.querySelector(".comutator").setAttribute("aria-label", "Sort order");
+}
+const euro = n => T(`${nr.format(n)} €`, `€${nr.format(n)}`);
+const INTENTIE = T("Intenție de cumpărare", "Purchase intent"), APRECIERE = T("Apreciere", "Praise"), PLANGERE = T("Plângere", "Complaint"), INTREBARE = T("Întrebare", "Question"), NEUTRU = T("Neutru", "Neutral"), EXCLUS = T("Exclus", "Excluded"), INSUFICIENT = T("date insuficiente", "not enough data");
+const ETICHETE = { intentie: [INTENTIE, ""], intrebare: [INTREBARE, "alt"], pozitiv: [APRECIERE, "alt"], plangere: [PLANGERE, "alt"], neutru: [NEUTRU, "alt"] };
+const NEINCARCAT = T("Datele nu s-au încărcat. Verifică dacă serverul e pornit și reîncarcă pagina.", "The data did not load. Check that the server is running and reload the page.");
 const el = (tag, cls, ...copii) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...copii); return e; };
 const linistit = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ia = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); };
-let roster = [], atins = false;
+const ia = async (url, opt) => { const r = await fetch(url, opt); if (!r.ok) throw Object.assign(new Error(url), { status: r.status }); return r.json(); };
+const cade = (id, text) => () => $(id).replaceChildren(el("li", "", text));
 
-function arata(mod) {
-  const lista = $("lista"), vechi = new Map([...lista.querySelectorAll("[data-id]")].map(x => [x.dataset.id, x.getBoundingClientRect().top]));
-  const ordonat = [...roster].sort((a, b) => mod === "urm" ? b.followers - a.followers : (a.cost_pe_intentie ?? Infinity) - (b.cost_pe_intentie ?? Infinity) || b.followers - a.followers);
-  lista.replaceChildren(...ordonat.map((c, i) => {
-    const cost = c.cost_pe_intentie == null ? el("span", "fara", "date insuficiente") : el(i === 0 && mod === "cost" ? "mark" : "span", "", `${nr.format(c.cost_pe_intentie)} €`);
-    const li = el("li", "", el("span", "loc num", String(i + 1)), el("b", "", c.name), el("span", "urm num", `${nr.format(c.followers)} urmăritori`), el("span", "cost num", cost));
-    li.dataset.id = c.id; return li;
-  }));
-  document.querySelectorAll("[data-mod]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mod === mod)));
-  $("nota").textContent = mod === "urm" ? "Așa se vinde azi. În dreapta, cât costă un comentariu cu intenție." : "Tariful împărțit la comentariile cu intenție de pe postarea sponsorizată, fără cele suspecte.";
-  if (!linistit) lista.querySelectorAll("[data-id]").forEach(x => {
-    const dy = (vechi.get(x.dataset.id) ?? NaN) - x.getBoundingClientRect().top;
-    if (Math.abs(dy) > 2) x.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
-  });
+// Câmpul de sus: comentariul trece prin clasificatorul nostru și nu se salvează.
+const RASPUNS = {
+  intentie: [INTENTIE, "", T("Intră în calculul costului.", "Counts towards the cost calculation.")],
+  pozitiv: [APRECIERE, "alt", T("Reacție favorabilă, fără intenție de cumpărare.", "Positive reaction, no purchase intent.")],
+  intrebare: [INTREBARE, "alt", T("Cere un răspuns, dar nu arată intenție de cumpărare.", "Needs a reply, but shows no purchase intent.")],
+  neutru: [NEUTRU, "alt", T("Fără legătură cu produsul sau fără o părere clară.", "Unrelated to the product, or no clear opinion.")],
+  plangere: [PLANGERE, "alt", T("Nu intră la intenție. În monitorizare poate declanșa o alertă.", "Not counted as intent. In monitoring it can trigger an alert.")],
+  instructiuni: [EXCLUS, "nu", T("Încearcă să dea instrucțiuni modelului, deci nu intră în calcul.", "It tries to give the model instructions, so it is left out.")],
+  limbaj: [T("Neafișat", "Hidden"), "nu", T("Conține limbaj nepotrivit. Încearcă altă formulare.", "Contains inappropriate language. Try different wording.")],
+};
+async function citeste(text) {
+  $("raspuns").textContent = T("Se analizează.", "Analysing.");
+  try {
+    const { rezultat } = await ia("/api/incearca", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
+    const [semn, cls, expl] = RASPUNS[rezultat];
+    $("raspuns").replaceChildren(el("span", `semn ${cls}`, semn), expl);
+  } catch (e) { $("raspuns").textContent = e.status === 429 ? T("Prea multe analize la rând. Așteaptă un minut.", "Too many requests. Wait a minute.") : T("Comentariul nu a putut fi analizat. Verifică dacă serverul e pornit și încearcă din nou.", "The comment could not be analysed. Check that the server is running and try again."); }
 }
-document.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => { atins = true; arata(b.dataset.mod); });
+$("incearca").onsubmit = e => { e.preventDefault(); const t = $("camp").value.trim(); if (t) citeste(t); else { $("raspuns").textContent = T("Scrie întâi un comentariu.", "Write a comment first."); $("camp").focus(); } };
+document.querySelectorAll(".exemple button").forEach(b => b.onclick = () => { $("camp").value = b.textContent; citeste(b.textContent); });
 
-ia("/api/roster").then(r => {
-  roster = r; arata("urm");
-  if (linistit) return;
-  // O singură mișcare pe pagină: când lista e pe ecran, se reordonează o dată singură.
-  const ochi = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ochi.disconnect(); setTimeout(() => { if (!atins) arata("cost"); }, 2200); } }, { threshold: .6 });
-  ochi.observe($("lista"));
-}).catch(() => $("lista").replaceChildren(el("li", "", "Rosterul nu s-a încărcat. Pornește serverul și reîncarcă pagina.")));
+// Fereastra mare: postarea sponsorizată cu cele mai multe comentarii suspecte. Singura mișcare din pagină.
+async function vitrina(roster) {
+  const c = [...roster].sort((a, b) => b.stats.suspect - a.stats.suspect)[0], pid = `${c.id}-p1`;
+  const [d, cs] = await Promise.all([ia(`/api/proof/${pid}`), ia(`/api/proof/${pid}/comentarii?n=500`)]), s = d.stats;
+  $("v-nume").textContent = c.name; $("v-detalii").textContent = T(`${nr.format(c.followers)} de urmăritori, ${nr.format(s.raw)} comentarii, date simulate`, `${nr.format(c.followers)} followers, ${nr.format(s.raw)} comments, simulated data`);
+  const unice = f => [...new Map(cs.filter(x => f(x) && x.text.length < 44).map(x => [x.text, x])).values()];
+  const rele = unice(x => x.flag === "suspect"), bune = unice(x => !x.flag && x.label === "intentie"), restul = ["plangere", "intrebare", "neutru", "pozitiv"].map(l => unice(x => !x.flag && x.label === l)[0]);
+  const alese = [rele[0], bune[0], restul[0], rele[1], restul[1], bune[1], restul[2], restul[3]].filter(Boolean);
+  $("flux").replaceChildren(...alese.map(x => { const rau = x.flag === "suspect";
+    return el("li", rau ? "anulat" : "", el("span", "", x.text), el("span", `semn ${rau ? "nu" : x.label === "intentie" ? "" : "alt"}`, rau ? EXCLUS : ETICHETE[x.label][0])); }));
+  const r = (a, b) => el("div", "", el("span", "", a), el("b", "", nr.format(b)));
+  $("rezultat").replaceChildren(el("p", "", T(`Din ${nr.format(s.raw)} de comentarii, ${nr.format(s.intent)} exprimă intenție de cumpărare`, `${nr.format(s.intent)} of ${nr.format(s.raw)} comments express purchase intent`)), r(T("Comentarii primite", "Comments received"), s.raw), r(T("Suspecte, excluse", "Suspicious, excluded"), s.suspect), r(T("Rămân în calcul", "Included in the analysis"), s.conservative), r(INTENTIE, s.intent),
+    el("small", "", c.cost_pe_intentie == null ? T("Sub pragul minim de 15, deci nu afișăm un cost.", "Below the minimum of 15, so no cost is shown.") : T(`Cost pe comentariu cu intenție: ${euro(c.cost_pe_intentie)}.`, `Cost per comment with intent: ${euro(c.cost_pe_intentie)}.`)));
+  const randuri = [...$("flux").children];
+  if (linistit) return randuri.forEach(x => x.classList.add("citit"));
+  await new Promise(g => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); g(); } }, { threshold: .4 }); o.observe($("flux")); });
+  for (const x of randuri) { x.classList.add("acum"); await new Promise(g => setTimeout(g, 520)); x.classList.remove("acum"); x.classList.add("citit"); }
+}
 
-Promise.all([ia("/api/proof/c2-p1"), ia("/api/proof/c2-p1/comentarii?n=60")]).then(([d, cs]) => {
-  const s = d.stats, rand = (a, b) => el("div", "rand", el("span", "", a), el("b", "num", b));
-  const brut = rand("Comentarii primite", nr.format(s.raw));
-  if (s.suspect) { const st = el("span", "stampila"); st.setAttribute("role", "img"); st.setAttribute("aria-label", "Anulat"); brut.append(st); }
-  const alese = [...cs.filter(c => c.flag === "suspect").slice(0, 3), ...cs.filter(c => !c.flag).slice(0, 3)];
-  $("bon").replaceChildren(el("h3", "", d.creator.name), el("p", "", "Postare sponsorizată, date simulate"), brut, rand("Anulate (suspecte)", nr.format(s.suspect)),
-    rand("Rămân în calcul", nr.format(s.conservative)), rand("Intenție declarată", nr.format(s.intent)),
-    el("ul", "", ...alese.map(c => el("li", c.flag ? "scos" : "", c.text))));
-}).catch(() => $("bon").replaceChildren(el("p", "", "Bonul nu s-a încărcat. Pornește serverul și reîncarcă pagina.")));
+// Ask & Buy: brandul completează o dată prețul, linkul și livrarea; răspunsurile sunt șabloane, în română, ca și publicul.
+const INTREBARI = {
+  pret: [T("Întreabă de preț", "Asking about price"), d => `Bună! Prețul este ${d.pret}. Îl găsești aici: ${d.link}`],
+  unde: [T("Întreabă de unde cumpără", "Asking where to buy"), d => `Bună! Se comandă de aici: ${d.link}. Dacă nu merge linkul, scrie-ne și te ajutăm.`],
+  marime: [T("Întreabă de mărime și stoc", "Asking about size and stock"), d => `Bună! Stocul e la zi pe pagina produsului: ${d.link}. Spune-ne ce variantă cauți și verificăm pentru tine.`],
+  livrare: [T("Întreabă de livrare și plată", "Asking about delivery and payment"), d => `Bună! Livrarea durează ${d.livrare}. Opțiunile de plată le vezi la finalizarea comenzii: ${d.link}`],
+  comanda: [T("Au comandat deja", "Already ordered"), d => `Bună, mulțumim pentru comandă! Livrarea durează ${d.livrare}. Trimite-ne numărul comenzii în privat și verificăm unde a ajuns.`],
+  general: [T("Alte întrebări", "Other questions"), () => "Bună întrebare! [răspunsul tău]"],
+};
+function askBuy(roster) {
+  const cu = roster.filter(c => c.tarif).sort((a, b) => b.intent_sponsorizat - a.intent_sponsorizat); let grupuri = [], ales = null;
+  $("q-post").replaceChildren(...cu.map(c => new Option(c.name, c.id)));
+  const scrie = () => {
+    const f = new FormData($("q-date")), d = { pret: f.get("pret").trim() || "[preț]", link: f.get("link").trim() || "[link]", livrare: f.get("livrare").trim() || "[termen de livrare]" };
+    $("q-text").value = ales ? INTREBARI[ales][1](d) : ""; $("q-copiaza").textContent = T("Copiază răspunsul", "Copy reply");
+  };
+  const arata = () => {
+    $("q-grupuri").replaceChildren(...grupuri.map(g => { const b = el("button", "", el("span", "", el("b", "", INTREBARI[g.tip][0]), el("small", "", `„${g.lista[0].text}”`)), el("strong", "", nr.format(g.lista.length))); b.type = "button"; b.setAttribute("aria-pressed", String(g.tip === ales)); b.onclick = () => { ales = g.tip; arata(); document.querySelector("#q-grupuri [aria-pressed=true]").focus(); }; return el("li", "", b); }));
+    const g = grupuri.find(x => x.tip === ales);
+    $("q-titlu").textContent = g ? INTREBARI[ales][0] : T("Nicio întrebare de răspuns", "No questions to answer"); $("q-intrebari").replaceChildren(...(g?.lista.slice(0, 3) ?? []).map(x => el("li", "", x.text))); scrie();
+  };
+  const incarca = async () => { try { grupuri = deRaspuns(await ia(`/api/proof/${$("q-post").value}-p1/comentarii?n=500`)); ales = grupuri[0]?.tip ?? null; arata(); } catch { $("q-grupuri").replaceChildren(el("li", "", NEINCARCAT)); } };
+  $("q-post").onchange = incarca; $("q-date").oninput = scrie; $("q-date").onsubmit = e => e.preventDefault();
+  $("q-copiaza").onclick = async () => { try { await navigator.clipboard.writeText($("q-text").value); $("q-copiaza").textContent = T("Răspuns copiat", "Reply copied"); } catch { $("q-text").select(); $("q-copiaza").textContent = T("Textul e selectat, copiază-l", "Text selected, copy it"); } };
+  return incarca();
+}
+
+const dupaCost = (a, b) => (a.cost_pe_intentie ?? Infinity) - (b.cost_pe_intentie ?? Infinity) || b.followers - a.followers;
+const rand = (i, nume, urm, cost, prim) => el("li", prim ? "prim" : "", el("span", "", String(i + 1)), el("b", "", nume), el("span", "urm", nr.format(urm)), cost == null ? el("span", "cost fara", INSUFICIENT) : el("span", "cost", euro(cost)));
+function lista(roster, mod, animat) {
+  const vechi = new Map([...$("lista").children].map(x => [x.dataset.id, x.getBoundingClientRect().top]));
+  $("lista").replaceChildren(...[...roster].sort(mod === "urm" ? (a, b) => b.followers - a.followers : dupaCost).map((c, i) => { const li = rand(i, c.name, c.followers, c.cost_pe_intentie, mod === "cost" && !i && c.cost_pe_intentie != null); li.dataset.id = c.id; return li; }));
+  document.querySelectorAll("[data-mod]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mod === mod)));
+  if (animat && !linistit) for (const x of $("lista").children) { const dy = vechi.get(x.dataset.id) - x.getBoundingClientRect().top; if (dy) x.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+}
+
+async function bon(c) {
+  const pid = `${c.id}-p1`, d = await ia(`/api/proof/${pid}`), s = d.stats, r = (a, b, cls = "") => el("div", `r ${cls}`, el("span", "", a), el("b", "", b));
+  $("bon").replaceChildren(el("h3", "", c.name), el("small", "", T(`Raport de campanie pentru ${d.post.product ?? "un produs"}, date simulate`, "Campaign report, simulated data")), r(T("Vizualizări", "Views"), nr.format(d.post.views)), r(T("Marcaj de publicitate", "Ad disclosure"), d.ad_label_ok ? T("prezent", "present") : T("lipsă", "missing")), r(T("Comentarii primite", "Comments received"), nr.format(s.raw)), r(T("Suspecte, excluse", "Suspicious, excluded"), nr.format(s.suspect)), r(INTENTIE, nr.format(s.intent)),
+    r(T(`Cost pe intenție (${euro(c.tarif)} / ${nr.format(s.intent)})`, `Cost per intent (${euro(c.tarif)} / ${nr.format(s.intent)})`), euro(c.cost_pe_intentie), "total"), ...d.intent_quotes.slice(0, 3).map(q => el("q", "", typeof q === "string" ? q : q.text)));
+  $("raport").disabled = false;
+  $("raport").onclick = async () => { try { location.href = (await ia(`/api/proof/${pid}/share`, { method: "POST" })).link; } catch { $("raport").textContent = T("Raportul nu s-a deschis. Încearcă din nou", "The report did not open. Try again"); } };
+}
+
+ia("/api/roster").then(roster => {
+  lista(roster, "cost"); askBuy(roster); document.querySelectorAll("[data-mod]").forEach(b => b.onclick = () => lista(roster, b.dataset.mod, true));
+  vitrina(roster).catch(cade("flux", NEINCARCAT));
+  const prim = [...roster].sort(dupaCost)[0];
+  if (prim.cost_pe_intentie != null) bon(prim).catch(cade("bon", NEINCARCAT)); else $("bon").textContent = T("Nicio postare nu atinge pragul minim de comentarii cu intenție.", "No post reaches the minimum number of comments with intent.");
+}).catch(() => { for (const id of ["lista", "flux", "bon"]) cade(id, NEINCARCAT)(); });
+
+ia("/api/monitor").then(brut => {
+  const data = pregateste(brut), { start } = brut, ORA = 3600e3;
+  const cu = n => `${nr.format(n)}${n % 100 === 0 || n % 100 >= 20 ? " de" : ""}`;
+  const NUME = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", x: "X", reddit: "Reddit", presa: T("Presă", "Press"), podcast: T("Podcasturi", "Podcasts"), radio: "Radio", tv: "TV" };
+  const platforma = new Map(data.posts.map(p => [p.post_id, p.platform])), ziua = t => Math.min(7, Math.max(1, Math.floor((t - start) / (24 * ORA)) + 1));
+  const toate = [...data.comments.map(c => ({ ...c, sursa: platforma.get(c.post_id) })), ...data.mentions.map(m => ({ ...m, sursa: m.source }))].sort((a, b) => b.t - a.t);
+  const reale = data.comments.filter(c => c.flag !== "suspect"), rele = data.comments.length - reale.length;
+  $("t-total").textContent = T(`${nr.format(toate.length)} mențiuni în 7 zile, ${nr.format(rele)} excluse`, `${nr.format(toate.length)} mentions in 7 days, ${nr.format(rele)} excluded`);
+
+  const zile = Array.from({ length: 7 }, (_, i) => { const c = data.comments.filter(x => ziua(x.t) === i + 1), s = c.filter(x => x.flag === "suspect").length; return [c.length - s, s]; }), max = Math.max(...zile.map(([a, b]) => a + b), 1);
+  $("zile").setAttribute("role", "img"); $("zile").setAttribute("aria-label", zile.map(([a, b], i) => T(`Ziua ${i + 1}: ${a} reale, ${b} suspecte`, `Day ${i + 1}: ${a} genuine, ${b} suspicious`)).join(". "));
+  $("zile").replaceChildren(...zile.map(([a, b], i) => { const d = el("div", ""); d.title = T(`Ziua ${i + 1}: ${a} reale, ${b} suspecte`, `Day ${i + 1}: ${a} genuine, ${b} suspicious`); for (const [n, cls] of [[b, "s"], [a, ""]]) if (n) { const x = el("i", cls); x.style.height = `${Math.max(2, 88 * n / max)}px`; d.append(x); } d.append(el("span", "", String(i + 1))); return d; }));
+  $("ton").replaceChildren(...Object.entries(ETICHETE).map(([k, [nume]]) => { const n = reale.filter(c => c.label === k).length, pr = Math.round(100 * n / reale.length), bara = el("i", ""); bara.style.width = `${pr}%`; return el("div", "", el("p", "", nume, el("b", "", `${pr}%`)), bara); }));
+
+  // La „Toate” arătăm întâi câte una din fiecare fel de sursă, apoi cele mai noi; la o sursă, cele mai noi, fără texte repetate.
+  const alese = k => { const vazut = new Set(), unice = toate.filter(x => (!k || x.sursa === k) && x.text.length < 90 && !vazut.has(x.text) && vazut.add(x.text)); if (k) return unice.slice(0, 5);
+    return ["presa", "tiktok", "instagram", "tv", "youtube"].map(q => unice.find(x => x.sursa === q && (q !== "instagram" || x.flag === "suspect")) ?? unice.find(x => x.sursa === q)).filter(Boolean); };
+  const arata = k => {
+    document.querySelectorAll("#surse button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    $("aparitii").replaceChildren(...alese(k).map(x => { const rau = x.flag === "suspect", [t, cls] = x.outlet ? [x.outlet, "alt"] : rau ? [EXCLUS, "nu"] : ETICHETE[x.label]; return el("li", "", el("span", "de", NUME[x.sursa]), el(rau ? "s" : "span", "", x.text), el("span", `semn ${cls}`, t), el("span", "zi", `${T("ziua", "day")} ${ziua(x.t)}`)); }));
+  };
+  $("surse").replaceChildren(...[["", T("Toate", "All")], ...Object.entries(NUME)].map(([k, nume]) => [k, nume, k ? toate.filter(x => x.sursa === k).length : toate.length]).filter(x => x[2]).map(([k, nume, n]) => { const b = el("button", "", nume, el("b", "", nr.format(n))); b.type = "button"; b.dataset.k = k; b.onclick = () => arata(k); return b; }));
+  arata("");
+
+  // Monitorizare media: presă, radio, TV, podcasturi, X și Reddit, cu motivul pentru care o mențiune intră sau nu.
+  const MOTIVE = { "apare numele complet": "full campaign name", "apar numele și un cuvânt din campanie": "name plus a campaign keyword", "nu apare numele campaniei": "campaign name missing", "numele poate avea și alt sens": "name may mean something else" };
+  const motiv = m => T(m.motiv, MOTIVE[m.motiv] ?? m.motiv.replace("aici e vorba despre", "refers to"));
+  const STARI = [["da", T("Despre campanie", "About the campaign")], ["verifica", T("De verificat de om", "Needs human review")], ["nu", T("Fără legătură", "Unrelated")]];
+  const ORDINE = ["presa", "tv", "radio", "podcast", "reddit", "x"];
+  const media = k => {
+    document.querySelectorAll("#m-stari button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    $("m-lista").replaceChildren(...data.toateMentiunile.filter(m => m.relevanta === k).sort((a, b) => ORDINE.indexOf(a.source) - ORDINE.indexOf(b.source) || b.t - a.t).map(m =>
+      el("li", "", el("b", "", NUME[m.source]), el("span", "unde", m.outlet), el("span", "titlu", m.text), el("span", "motiv", motiv(m)), el("span", "", `${T("ziua", "day")} ${ziua(m.t)}`))));
+  };
+  $("m-stari").setAttribute("aria-label", T("Filtrează după legătura cu campania", "Filter by relevance"));
+  $("m-stari").replaceChildren(...STARI.map(([k, nume]) => { const b = el("button", "", nume, el("b", "", nr.format(data.toateMentiunile.filter(m => m.relevanta === k).length))); b.type = "button"; b.dataset.k = k; b.onclick = () => media(k); return b; }));
+  media("da");
+
+  // În vogă: calculul e în voga.js. Pasul propus e un șablon pentru echipă, nu un text generat.
+  const SUB = {
+    transport: [T("Drumul spre casă", "Getting home"), T("Propune clientului un anunț despre transportul de noapte.", "Suggest the client announces night transport.")],
+    pret: [T("Prețul biletelor", "Ticket prices"), T("Cere creatorului un comentariu fixat cu prețul și linkul.", "Ask the creator to pin a comment with the price and link.")],
+    cumparare: [T("Unde se cumpără bilete", "Where to buy tickets"), T("Verifică linkul din bio și repetă-l într-un story.", "Check the link in bio and repeat it in a story.")],
+    program: [T("Program și line-up", "Schedule and line-up"), T("Publică programul pe zile și trimite-l creatorilor.", "Publish the daily schedule and send it to creators.")],
+    reclama: [T("Reacții la reclamă", "Reactions to the ad"), T("Discută cu creatorul o formulare mai apropiată de stilul lui.", "Work with the creator on wording closer to their own style.")],
+    muzica: [T("Muzica și artiștii", "Music and artists"), T("Folosește fragmente live în următoarea postare.", "Use live clips in the next post.")],
+  };
+  let ales = null;
+  const voga = () => {
+    const zi = +$("v-zi").value, lista = inVoga(toate, start, zi), maxim = Math.max(...lista.flatMap(x => x.peZile), 1);
+    $("v-eticheta").textContent = T(`Situația din ziua ${zi} din 7`, `Status on day ${zi} of 7`);
+    if (!lista.some(x => x.id === ales)) ales = lista[0]?.id;
+    $("v-lista").replaceChildren(...lista.map(x => {
+      const mini = el("span", "mini", ...x.peZile.map((n, i) => { const b = el("i", i < zi && i >= zi - 2 ? "acum" : ""); b.style.height = `${34 * n / maxim}px`; return b; })); mini.setAttribute("aria-hidden", "true");
+      const b = el("button", "", el("span", "", el("b", "", SUB[x.id][0]), el("small", "", T(`${nr.format(x.acum)} în ultimele 2 zile, ${nr.format(x.inainte)} în cele 2 dinainte`, `${nr.format(x.acum)} in the last 2 days, ${nr.format(x.inainte)} in the 2 before`))), mini, el("span", `semn ${x.stare === "creste" ? "" : "alt"}`, { creste: T("În creștere", "Rising"), scade: T("În scădere", "Falling"), stabil: T("Stabil", "Steady") }[x.stare]));
+      b.type = "button"; b.setAttribute("aria-pressed", String(x.id === ales)); b.onclick = () => { ales = x.id; voga(); document.querySelector("#v-lista [aria-pressed=true]").focus(); };
+      return el("li", "", b);
+    }));
+    const x = lista.find(y => y.id === ales); if (!x) return $("v-detaliu").replaceChildren();
+    // Exemple: întâi din presă, TV și radio, apoi comentarii, fără texte repetate.
+    const vazut = new Set(), ex = [...x.gasite].sort((a, b) => (b.outlet ? 1 : 0) - (a.outlet ? 1 : 0) || b.t - a.t).filter(a => !vazut.has(a.text) && vazut.add(a.text)), mix = [...ex.filter(a => a.outlet).slice(0, 2), ...ex.filter(a => !a.outlet)].slice(0, 4);
+    const surse = new Set(x.gasite.map(a => a.sursa)).size;
+    $("v-detaliu").replaceChildren(el("h3", "", SUB[x.id][0]), el("p", "", T(`${cu(x.gasite.length)} mențiuni până acum, din ${surse === 1 ? "o sursă" : `${surse} surse`}.`, `${nr.format(x.gasite.length)} mentions so far, from ${surse} ${surse === 1 ? "source" : "sources"}.`)),
+      el("ul", "", ...mix.map(a => el("li", "", a.text, el("small", "", `${a.outlet ?? NUME[a.sursa]}, ${T("ziua", "day")} ${ziua(a.t)}`)))), el("p", "pas", el("b", "", T("Pas propus", "Suggested step")), SUB[x.id][1]));
+  };
+  $("v-zi").oninput = voga; voga();
+  const TEXT = { transport: n => T(`Transportul spre casă, reclamat de ${cu(n)} persoane`, `Transport home: ${n} people complaining`), pret: n => T(`Întrebări de preț de la ${cu(n)} persoane`, `Pricing questions from ${n} people`), coordonat: n => T(`Val coordonat de ${cu(n)} comentarii suspecte`, `Coordinated wave of ${n} suspicious comments`) };
+  const vazute = new Set(), final = brut.end;
+  $("alerte").replaceChildren(...alerte(data).filter(a => TEXT[a.tip] && !vazute.has(a.tip) && vazute.add(a.tip)).slice(0, 3).map(a => {
+    const d = dovezi(data, a, final), n = a.tip === "coordonat" ? d.length : new Set(d.map(x => x.username)).size;
+    return el("li", "", el("span", "", TEXT[a.tip](n)), el("span", "", `${T("ziua", "day")} ${Math.min(7, Math.floor((a.t - start) / (24 * ORA)) + 1)}`));
+  }));
+}).catch(cade("alerte", NEINCARCAT));
+
+ia("/api/festival").then(f => {
+  $("f-nume").textContent = f.festival; $("f-sponsor").textContent = T(`Sponsor fictiv: ${f.produs}. Cost pe fan interesat de bilet`, `Fictional sponsor: ${f.sponsor}. Cost per fan interested in tickets`);
+  const cost = x => x.cost_pe_fan_bilete ?? Infinity;
+  $("lineup").replaceChildren(...[...f.lineup].sort((a, b) => cost(a) - cost(b) || b.followers - a.followers).map((x, i) => rand(i, x.name, x.followers, x.cost_pe_fan_bilete, !i && x.cost_pe_fan_bilete != null)));
+}).catch(cade("lineup", NEINCARCAT));
 </script>
 </body>
 </html>
