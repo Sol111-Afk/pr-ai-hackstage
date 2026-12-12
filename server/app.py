@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "model"))
 sys.path.insert(0, str(ROOT / "server"))
 from potrivire import potriveste
 from classify import classify
+import roi
 from common import SONNET, text_of
 import texte
 import demo_data
@@ -268,6 +269,16 @@ def proof(pid: str):
     if pid not in POSTS:
         raise HTTPException(404)
     return proof_data(pid)
+
+
+ROI_DEMO = {"c3-p1": roi.demo(POSTS["c3-p1"]["posted_at"])}
+
+
+@app.get("/api/roi/{pid}")
+def roi_campanie(pid: str):
+    if pid not in ROI_DEMO:
+        raise HTTPException(404, "Nu avem comenzi pentru postarea asta. Trebuie un cod promo sau un link UTM.")
+    return {**roi.calculeaza(*ROI_DEMO[pid]), "post_id": pid, "simulat": True}
 
 
 @app.post("/api/proof/{pid}/share")
