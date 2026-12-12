@@ -17,6 +17,7 @@ import roi
 from common import SONNET, text_of
 import texte
 import demo_data
+import festival
 from moderare import e_vulgar
 import monitor
 
@@ -34,6 +35,9 @@ app.mount("/static", StaticFiles(directory=ROOT / "server" / "static"), name="st
 
 ROSTER = {c["id"]: c for c in demo_data.ROSTER}
 POSTS, COMMENTS = demo_data.build()
+_fp, _fc = festival.build(time.time() - 3 * 86400)
+POSTS += _fp
+COMMENTS += _fc
 CAMPANIE = monitor.incarca()
 POSTS += CAMPANIE["posts"]
 COMMENTS += CAMPANIE["comments"]
@@ -258,7 +262,7 @@ def creator_stats(cid):
     cs = []
     for pid, p in POSTS.items():
         # Campania monitorizată nu schimbă potrivirea pe brief, făcută înainte de ea.
-        if p["creator_id"] == cid and not p.get("campaign"):
+        if p["creator_id"] == cid and not p.get("campaign") and not p.get("festival"):
             cs += post_comments(pid)
     return stats(cs)
 
@@ -518,6 +522,35 @@ def proof_comentarii(pid: str, n: int = 40):
         raise HTTPException(404)
     cs = sorted(post_comments(pid), key=lambda c: c["ts"])
     return [{"text": c["text"], "label": c["label"], "flag": c.get("flag"), "reason": c.get("flag_reason")} for c in cs[:n]]
+
+
+@app.get("/api/festival")
+def festival_api():
+    """Pentru sponsorul festivalului: ce artist din line-up aduce fani reali care vor bilete sau produsul."""
+    F = festival.FESTIVAL
+    out = []
+    for cid in festival.LINEUP:
+        pid = festival.pid(cid)
+        cs = post_comments(pid)
+        curate = [c for c in cs if c.get("flag") != "suspect"]
+        intentii = [c for c in curate if c["label"] == "intentie"]
+        tipuri = Counter(festival.tipul_intentiei(c["text"]) for c in intentii)
+        onorariu = F["onorariu"][cid]
+        cod = festival.comenzi_simulate(cid)
+        pe = lambda n: round(onorariu / n) if n >= MIN_INTENT else None
+        out.append({"id": cid, "name": ROSTER[cid]["name"], "type": ROSTER[cid]["type"], "followers": ROSTER[cid]["followers"],
+                    "post_id": pid, "views": POSTS[pid]["views"], "onorariu": onorariu,
+                    "comentarii": len(cs), "anulate": len(cs) - len(curate),
+                    "mobilizati": sum(c.get("flag") == "mobilizare" for c in cs),
+                    "fani_bilete": tipuri["bilete"], "fani_produs": tipuri["produs"],
+                    "cost_pe_fan_bilete": pe(tipuri["bilete"]), "cost_pe_fan_produs": pe(tipuri["produs"]),
+                    "cod": cod, "cost_pe_bilet_vandut": round(onorariu / cod["bilete"]) if cod["bilete"] else None})
+    return {"festival": F["nume"], "sponsor": F["sponsor"], "produs": F["produs"], "prag": MIN_INTENT, "lineup": out}
+
+
+@app.get("/festival")
+def festival_page():
+    return FileResponse(ROOT / "server" / "static" / "festival.html")
 
 
 @app.get("/")
