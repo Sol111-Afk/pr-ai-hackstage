@@ -183,11 +183,17 @@ def flag_bursts(comments, cta=""):
     for c in comments:
         if not c["flag"]:
             per_cont.setdefault(c["username"], []).append(c)
+    # Un fan real poate răspunde de două ori într-o discuție. Suspect e contul care repetă același text
+    # sau scrie de cel puțin 3 ori în câteva minute; primul comentariu rămâne, restul nu mai intră în cifre.
     for u, g in per_cont.items():
         g.sort(key=lambda c: c["ts"])
-        for c in g[1:]:
-            if c["ts"] - g[0]["ts"] <= BURST_SPAN:
+        vazute = set()
+        for i, c in enumerate(g):
+            k = norm(strip_mentions(c["text"]))
+            in_fereastra = [x for x in g if abs(x["ts"] - c["ts"]) <= BURST_SPAN]
+            if i and (k in vazute or len(in_fereastra) >= 3):
                 c["flag"], c["flag_reason"] = "suspect", "același cont a scris de mai multe ori în câteva minute"
+            vazute.add(k)
     by_prefix = {}
     for c in comments:
         m = re.match(r"^(.*?[a-z_.])(\d{3,})$", c["username"])
