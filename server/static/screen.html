@@ -72,7 +72,7 @@ function totaluri(s) {
 
 fetch(`/api/proof/${pid}`).then(r => r.json()).then(d => {
   document.getElementById("cine").textContent = d.creator.name;
-  document.getElementById("ce").textContent = `Postare sponsorizată ${pid}, ${d.creator.followers.toLocaleString("ro-RO")} urmăritori`;
+  document.getElementById("ce").textContent = (d.post.product ? `Postare sponsorizată pentru ${d.post.product}, ` : "Postare sponsorizată, ") + `${d.creator.followers.toLocaleString("ro-RO")} urmăritori`;
   totaluri(d.stats);
 });
 
@@ -94,10 +94,22 @@ function primeste(e) {
   const txt = document.createElement("span"); txt.className = "txt"; txt.textContent = m.text;
   const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = NUME[tip] || tip;
   li.append(txt, lab);
-  if (m.flag === "suspect") { const s = document.createElement("span"); s.className = "stampila anulat"; s.textContent = "anulat"; li.append(s); }
+  li.dataset.id = m.comment_id || "";
+  if (m.flag === "suspect") anuleaza(li, m.motiv);
   ol.prepend(li);
+  // Comentariile dintr-un val prins abia acum se anulează și pe ecran, nu doar în cifre.
+  for (const id of m.suspecte || []) {
+    const vechi = ol.querySelector(`li[data-id="${CSS.escape(id)}"]`);
+    if (vechi && !vechi.classList.contains("suspect")) anuleaza(vechi, "face parte dintr-un val prins acum");
+  }
   while (ol.children.length > 11) ol.lastChild.remove();
 };
+function anuleaza(li, motiv) {
+  li.className = li.className.replace(/\b(intentie|intrebare|pozitiv|plangere|neutru|mobilizare)\b/, "").trim() + " suspect";
+  li.querySelector(".lab").textContent = "anulat";
+  if (motiv) li.title = motiv;
+  if (!li.querySelector(".stampila")) { const s = document.createElement("span"); s.className = "stampila anulat"; s.textContent = "anulat"; li.append(s); }
+}
 conecteaza();
 </script>
 </body>

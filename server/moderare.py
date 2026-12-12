@@ -5,6 +5,7 @@ RADACINI = [
     "pula", "pule", "pizd", "muie", "muist", "futu", "fute", "futai", "fut ", "cacat", "cur ", "curu", "coaie", "coaiel",
     "sugi", "suge pula", "bulangiu", "poponar", "labagiu", "laba", "tarfa", "curva", "curve", "zdreant", "handicapat",
     "retardat", "mortii", "dumnezeii", "jegos", "jeg ", "nesimtit", "tigan", "jidan",
+    " idiot", " cretin", " imbecil", " bou ", " boule ", " dobitoc", " tampit", " prostule", " prostanac", " ratatule",
     "fuck", "shit", "bitch", "cunt", "dick", "pussy", "whore", "slut", "nigg", "fagg", "retard", "asshole",
 ]
 LEET = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s", "!": "i"})
