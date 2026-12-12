@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseCSV, pregateste, gasesteCoordonate, intentie, alerte, platformaLa, dovezi, areTema, cuDecizii } from "./logic.js";
+import { parseCSV, pregateste, gasesteCoordonate, intentie, alerte, platformaLa, dovezi, areTema, cuDecizii, consecinta } from "./logic.js";
 
 const citeste = (n) => parseCSV(readFileSync(new URL(`campanie/${n}.csv`, import.meta.url), "utf8"));
 const reguli = JSON.parse(readFileSync(new URL("campanie/reguli.json", import.meta.url), "utf8"));
@@ -70,4 +70,12 @@ test("decizia omului bate regula în ambele sensuri", () => {
   const d = cuDecizii(data, new Map([[scos.mention_id, true], [pastrat.mention_id, false]]));
   assert.ok(d.mentions.includes(scos) && d.lasate.includes(pastrat));
   assert.equal(cuDecizii(d, new Map()).mentions.length, data.mentions.length);
+});
+
+test("consecința fiecărei alerte iese din date, la momentul ei", () => {
+  for (const a of alerte(data)) for (const v of Object.values(consecinta(data, a, a.t))) assert.ok(Number.isFinite(v) && v >= 0, a.id);
+  const val = alerte(data).find((a) => a.tip === "coordonat"), k = consecinta(data, val, final);
+  const i = data.comments.filter((x) => x.post_id === val.post_id && x.label === "intentie").length;
+  assert.equal(k.brut, i);
+  assert.equal(k.brut - k.curat, 60);
 });

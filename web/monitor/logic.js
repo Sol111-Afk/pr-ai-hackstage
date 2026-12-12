@@ -163,3 +163,21 @@ export function dovezi(data, alerta, t) {
   if (TEME[alerta.tip]) return c.filter((x) => areTema(x.text, alerta.tip));
   return alerta.tip === "crestere" ? c.filter((x) => x.t >= alerta.t - 6 * ORA) : [];
 }
+
+// Ce pierde brandul dacă nu face nimic. Doar numărători din date; textul se scrie în monitor.js.
+export function consecinta(data, alerta, t) {
+  const d = dovezi(data, alerta, t), c = data.comments.filter((x) => x.post_id === alerta.post_id && x.t <= t);
+  const ore = (x) => Math.floor((t - x) / ORA);
+  if (alerta.tip === "pret") return { ore: ore(d[0].t) };
+  if (alerta.tip === "transport") return { comentarii: d.length, total: c.length };
+  if (alerta.tip === "raspandire") return { ore: Math.floor((d.at(-1).t - d[0].t) / ORA), publicatii: new Set(d.map((m) => m.outlet)).size };
+  if (alerta.tip === "coordonat") {
+    const suspecte = new Set(d.map((x) => x.comment_id)), intentii = c.filter((x) => x.label === "intentie");
+    return { brut: intentii.length, curat: intentii.filter((x) => !suspecte.has(x.comment_id)).length };
+  }
+  if (alerta.tip === "marcaj") {
+    const p = data.posts.find((x) => x.post_id === alerta.post_id);
+    return { valoare: ultima(data.metrics, p.post_id, t)?.[metrica(p.platform)] ?? 0 };
+  }
+  return { pret: new Set(c.filter((x) => areTema(x.text, "pret")).map((x) => x.username)).size };
+}

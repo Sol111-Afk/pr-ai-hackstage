@@ -1,4 +1,4 @@
-import { parseCSV, pregateste, platformaLa, intentie, alerte, dovezi, areTema, cuDecizii } from "./logic.js";
+import { parseCSV, pregateste, platformaLa, intentie, alerte, dovezi, areTema, cuDecizii, consecinta } from "./logic.js";
 
 const $ = (id) => document.getElementById(id);
 const ORA = 3600e3, H = 168, DURATA = 30000;
@@ -15,18 +15,30 @@ const EVIDENTIAZA = {
 
 // Titlul, motivul și pasul următor. Textele propuse sunt șabloane și nu se trimit nicăieri.
 const ALERTE = {
-  pret: (n, c) => [`${n} oameni întreabă de preț`, `Sub clipul publicat de ${c}. Niciun răspuns până acum.`,
+  pret: (n, c) => [`${cu(n, "un om", "oameni")} întreabă de preț`, `Sub clipul publicat de ${c}.`,
     "Răspuns fixat în comentarii", "Biletele și prețurile sunt la linkul din bio. Întrebați aici dacă nu găsiți ceva, răspundem azi."],
-  transport: (n, c) => [`${n} oameni se plâng de drumul spre casă`, `Sub clipul publicat de ${c}. NOD poate rezolva exact asta.`,
+  transport: (n, c) => [`${cu(n, "un om", "oameni")} se plâng de drumul spre casă`, `Sub clipul publicat de ${c}. NOD poate rezolva exact asta.`,
     "Reclama pe care au cerut-o", (n) => `${n} dintre voi ne-ați scris despre drumul spre casă. Dacă NOD pune un autobuz după ultimul artist, voi alegeți playlistul?`],
   raspandire: (n, _, a, d) => ["Drumul spre casă a ieșit din comentarii", `${n} mențiuni în ${[...new Set(d.map((m) => SURSE[m.source]))].join(", ")}.`,
     "Pas recomandat", "Anunțați azi dacă puneți autobuz de noapte. Subiectul e deja public, iar un răspuns clar vine mai bine de la voi."],
-  coordonat: (n) => [`${n} comentarii suspecte, de pe conturi diferite`, "Texte aproape identice, venite în val. Le-am scos din cifra conservatoare.",
+  coordonat: (n) => [`${cu(n, "un comentariu suspect", "comentarii suspecte")}, de pe conturi diferite`, "Texte aproape identice, venite în val. Le-am scos din cifra conservatoare.",
     "Verificare umană", "Uitați-vă peste comentarii înainte de raport. Un om decide dacă rămân scoase."],
   marcaj: (_, c) => ["O postare nu are marcaj de publicitate", `Publicată de ${c} pe Instagram.`,
     `Mesaj pentru ${c}`, "Te rugăm să adaugi un marcaj vizibil la începutul descrierii, de exemplu #PUBLICITATE."],
   crestere: (_, c, a) => [`Clipul crește de ${a.raport.toFixed(1).replace(".", ",")} ori mai repede`, `Publicat de ${c}. Comparăm ultimele 6 ore cu cele 6 dinainte.`,
     "Idee pentru azi", "Publicați continuarea cât timp clipul crește și răspundeți acolo la întrebările despre bilete."],
+};
+
+const cu = (n, unu, multe) => (n === 1 ? unu : `${nr.format(n)}${n >= 20 && (n % 100 === 0 || n % 100 >= 20) ? " de" : ""} ${multe}`);
+const deOre = (n) => (n < 1 ? "mai puțin de o oră" : cu(n, "o oră", "ore"));
+// Consecința fiecărei alerte, din cifrele calculate în logic.js.
+const PIERDERE = {
+  pret: (k) => `Prima întrebare a venit acum ${deOre(k.ore)}. Cine nu află prețul poate renunța.`,
+  transport: (k) => `${nr.format(k.comentarii)} din ${cu(k.total, "un comentariu", "comentarii")} de sub clip sunt despre drum, nu despre campanie.`,
+  raspandire: (k) => `În ${deOre(k.ore)} a ajuns la ${cu(k.publicatii, "o publicație sau un cont", "publicații și conturi")}. Nu mai ține doar de comentarii.`,
+  coordonat: (k) => (k.brut === k.curat ? "Cifra de intenție rămâne aceeași și fără ele." : `Cu ele, raportul ar fi arătat ${cu(k.brut, "un comentariu", "comentarii")} cu intenție în loc de ${nr.format(k.curat)}.`),
+  marcaj: (k) => (k.valoare ? `Are deja reach de ${nr.format(k.valoare)} fără ca oamenii să vadă că e reclamă.` : "Se poate corecta acum, înainte să ajungă la mulți oameni."),
+  crestere: (k) => (k.pret ? `Sub el, ${cu(k.pret, "un om a întrebat", "oameni au întrebat")} deja de preț.` : "Dacă așteptați, creșterea poate trece."),
 };
 
 let data, toate, start, dinApi = false, t = 0, ales = null, manual = false, cadru = null, ultimaCheie = "";
@@ -184,13 +196,14 @@ function evidentiaza(text, tip) {
 
 function arataAlerte(vizibile) {
   const numarate = vizibile.map((a) => [a, dovezi(data, a, acum())]);
-  const cheie = JSON.stringify([ales, [...aprobate], numarate.map(([a, d]) => [a.id, d.length])]);
+  const cheie = JSON.stringify([ales, [...aprobate], numarate.map(([a, d]) => [a.id, d.length, consecinta(data, a, acum())])]);
   if (cheie === ultimaCheie) return;
   ultimaCheie = cheie;
   const focus = document.activeElement?.dataset?.id;
   $("alerte").replaceChildren(...(numarate.length ? numarate.toReversed().map(([a, d]) => {
     const [titlu, motiv] = texte(a, d);
     const b = el("button", { type: "button", className: "alerta", onclick: () => alege(a.id) }, el("strong", { textContent: titlu }),
+      el("span", { className: "pierdere", textContent: PIERDERE[a.tip](consecinta(data, a, acum())) }),
       el("span", {}, motiv, " ", el("em", { textContent: aprobate.has(a.id) ? `${gataText(a)}.` : "" })));
     b.dataset.id = a.id;
     b.setAttribute("aria-pressed", a.id === ales);
