@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biroul agenției</title>
+<link rel="stylesheet" href="/static/proof.css">
+<style>
+  body { padding: 40px 28px 80px; }
+  .hartie { background: var(--hartie); padding: 26px 28px 30px; box-shadow: 0 24px 50px -28px #000b; }
+  .dinti { --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; -webkit-mask: var(--zz); mask: var(--zz); padding-bottom: 38px; }
+  h1, h2 { font-family: var(--stampila); font-weight: 400; margin: 0 0 12px; line-height: 1.05; }
+  h1 { font-size: 34px; } h2 { font-size: 24px; }
+  .comanda { max-width: 560px; margin: 0 auto 40px; }
+  .rand { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px dashed #9aa09a; font-size: 17px; }
+  .rand label { flex: none; }
+  .rand input, .rand select { font: 17px var(--bon); color: var(--cerneala); background: transparent; border: 0; border-bottom: 2px solid var(--cerneala); padding: 2px 0; min-width: 0; width: 60%; text-align: right; }
+  button.tipar { margin-top: 18px; width: 100%; padding: 14px; border: 0; background: var(--cerneala); color: var(--hartie); font: 400 18px var(--stampila); cursor: pointer; }
+  button.tipar:disabled { opacity: .55; cursor: wait; }
+  .trei { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; max-width: 1100px; margin: 0 auto 44px; align-items: start; }
+  .trei .hartie:nth-child(1) { transform: rotate(-1.2deg); } .trei .hartie:nth-child(3) { transform: rotate(1deg); }
+  .loc { font-size: 15px; margin: 0 0 4px; }
+  .cifra { font: 400 40px/1 var(--stampila); margin: 14px 0 2px; color: var(--albastru); }
+  .sub { font-size: 14px; margin: 0 0 12px; }
+  ul.motive { margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.55; }
+  .putine { color: var(--rosu); }
+  .dovada { max-width: 680px; margin: 0 auto; }
+  .citat { font-size: 17px; line-height: 1.5; margin: 6px 0; padding-left: 14px; border-left: 3px solid var(--albastru); }
+  .intrebare { border-left-color: #9aa09a; }
+  #text { white-space: pre-wrap; font-size: 16px; line-height: 1.55; }
+  .eticheta-ai { font-size: 13px; color: #5d625d; }
+  .actiuni { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .actiuni button { margin-top: 0; }
+  .ad { margin: 14px 0; font-size: 17px; }
+  .ad .stampila { font-size: 22px; margin-left: 8px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .rand input, .rand select { width: 55%; } .actiuni { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<section class="comanda hartie dinti">
+  <h1>Bon de comandă</h1>
+  <p class="sub">Ce vrea brandul? Caută în roster după fanii reali, nu după urmăritori.</p>
+  <div class="rand"><label for="brand">Brand</label><input id="brand" value="Geci Nordice"></div>
+  <div class="rand"><label for="obiectiv">Obiectiv</label>
+    <select id="obiectiv"><option value="vanzari">vânzări</option><option value="bilete">bilete</option><option value="notorietate">notorietate</option><option value="lansare">lansare</option></select></div>
+  <div class="rand"><label for="buget">Buget (euro)</label><input id="buget" type="number" min="0" step="500" value="5000"></div>
+  <div class="rand"><label for="tip">Pe cine căutăm</label>
+    <select id="tip"><option value="">pe toți</option><option value="creator">creatori</option><option value="artist">artiști</option><option value="eveniment">evenimente</option></select></div>
+  <button class="tipar" id="cauta">Caută în roster</button>
+</section>
+
+<section class="trei" id="trei" aria-live="polite"></section>
+
+<section class="dovada hartie dinti" id="dovada" hidden>
+  <h1 id="d-cine"></h1>
+  <p class="sub" id="d-ce"></p>
+  <div class="rand"><span>Comentarii primite</span><span id="d-brut"></span></div>
+  <div class="rand"><span>Anulate (suspecte)</span><span id="d-anulate"></span></div>
+  <div class="rand"><span>Fani mobilizați</span><span id="d-mob"></span></div>
+  <div class="rand"><span>Intenție declarată</span><span id="d-int"></span></div>
+  <p class="ad" id="d-ad"></p>
+  <h2>Ce au scris oamenii care vor să cumpere</h2>
+  <div id="d-citate"></div>
+  <h2 style="margin-top:22px">Întrebări rămase fără răspuns</h2>
+  <div id="d-intrebari"></div>
+  <div class="actiuni" style="margin-top:24px">
+    <button class="tipar" id="scrie">Scrie textul pentru brand</button>
+    <button class="tipar" id="link">Copiază linkul pentru brand</button>
+  </div>
+  <p class="eticheta-ai" id="d-link"></p>
+  <div id="text"></div>
+</section>
+
+<script>
+const NUME_TIP = { artist: "artist", creator: "creator", eveniment: "eveniment" };
+const pct = x => Math.round(x * 100) + "%";
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+let postCurent = null;
+
+document.getElementById("cauta").onclick = async () => {
+  const b = document.getElementById("cauta"); b.disabled = true;
+  const corp = { brand: brand.value, objective: obiectiv.value, type: tip.value || null, buget: buget.value ? Number(buget.value) : null };
+  const r = await fetch("/api/match", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corp) }).then(r => r.json());
+  const trei = document.getElementById("trei"); trei.replaceChildren();
+  r.ranking.slice(0, 3).forEach((c, i) => {
+    const s = c.stats, bon = el("article", "hartie dinti");
+    bon.append(el("p", "loc", `Locul ${i + 1}, ${NUME_TIP[c.type]}`), el("h2", null, c.name),
+      el("p", "sub", `${c.followers.toLocaleString("ro-RO")} urmăritori` + (c.tarif ? `, tarif ${c.tarif.toLocaleString("ro-RO")} €` : "")),
+      el("p", "cifra", `${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])}`),
+      el("p", "sub", "din comentariile reale arată intenție de cumpărare"));
+    const ul = el("ul", "motive");
+    c.reasons.forEach(t => ul.append(el("li", /putin/i.test(t) ? "putine" : null, t)));
+    bon.append(ul);
+    const deschide = el("button", "tipar", "Deschide dovada");
+    deschide.onclick = () => dovada(c.id + "-p1");
+    bon.append(deschide);
+    trei.append(bon);
+  });
+  b.disabled = false;
+};
+
+async function dovada(pid) {
+  postCurent = pid;
+  const d = await fetch("/api/proof/" + pid).then(r => r.json()), s = d.stats;
+  document.getElementById("d-cine").textContent = d.creator.name;
+  document.getElementById("d-ce").textContent = `Postarea sponsorizată ${pid}, ${d.post.views.toLocaleString("ro-RO")} vizualizări`;
+  document.getElementById("d-brut").textContent = s.raw;
+  document.getElementById("d-anulate").textContent = s.suspect;
+  document.getElementById("d-mob").textContent = s.mobilization;
+  document.getElementById("d-int").textContent = `${s.intent} (${pct(s.intent_ci[0])}–${pct(s.intent_ci[1])})`;
+  const ad = document.getElementById("d-ad"); ad.replaceChildren("Marcaj de publicitate pe postare");
+  ad.append(el("span", "stampila " + (d.ad_label_ok ? "valid" : "anulat"), d.ad_label_ok ? "există" : "lipsește"));
+  const cit = document.getElementById("d-citate"); cit.replaceChildren(...(d.intent_quotes.length ? d.intent_quotes.map(q => el("p", "citat", q)) : [el("p", "sub", "Niciun comentariu cu intenție.")]));
+  const intr = document.getElementById("d-intrebari"); intr.replaceChildren(...(d.open_questions.length ? d.open_questions.map(q => el("p", "citat intrebare", q)) : [el("p", "sub", "Nicio întrebare deschisă.")]));
+  document.getElementById("text").textContent = ""; document.getElementById("d-link").textContent = "";
+  const sec = document.getElementById("dovada"); sec.hidden = false; sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+document.getElementById("scrie").onclick = async () => {
+  const b = document.getElementById("scrie"), t = document.getElementById("text");
+  b.disabled = true; t.textContent = "Se scrie textul…";
+  try {
+    const r = await fetch(`/api/proof/${postCurent}/text`, { method: "POST" });
+    if (!r.ok) throw new Error();
+    const j = await r.json();
+    t.textContent = j.text;
+    document.getElementById("d-link").textContent = "Text generat cu AI, din cifrele de mai sus. Citește-l înainte să-l trimiți.";
+  } catch { t.textContent = "Textul nu s-a putut genera. Verifică conexiunea și încearcă din nou."; }
+  b.disabled = false;
+};
+
+document.getElementById("link").onclick = async () => {
+  const j = await fetch(`/api/proof/${postCurent}/share`, { method: "POST" }).then(r => r.json());
+  const url = location.origin + j.link;
+  try { await navigator.clipboard.writeText(url); document.getElementById("d-link").textContent = "Link copiat: " + url; }
+  catch { document.getElementById("d-link").textContent = url; }
+};
+</script>
+</body>
+</html>

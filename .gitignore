@@ -10,3 +10,4 @@ models/
 .DS_Store
 model/artifacts/
 data/
+model/artifacts_ft/

@@ -421,4 +421,10 @@ def monitor_rezumat(m: Moment):
     return {"text": text_of(msg), "label": "text generat cu AI", "cifre": cifre}
 
 
+
+@app.get("/birou")
+def birou_page():
+    return FileResponse(ROOT / "server" / "static" / "birou.html")
+
+
 app.mount("/web", StaticFiles(directory=ROOT / "web", html=True), name="web")
