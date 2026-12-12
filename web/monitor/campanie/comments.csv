@@ -1,0 +1,475 @@
+post_id,comment_id,username,text,timestamp,likes,label
+yt1,c0001,fan_2a879,te iubim mara 🔥,2026-06-01T09:00:30,3,pozitiv
+yt1,c0002,fan_2fad5,ce camera folosesti stie cineva?,2026-06-01T09:11:48,13,intrebare
+yt1,c0003,fan_839b0,cine e aici in iunie,2026-06-01T09:33:31,1,neutru
+yt1,c0004,fan_0bc3b,salut din iasi,2026-06-01T13:03:25,3,neutru
+yt1,c0005,fan_348cd,cat costa 3 zile de student,2026-06-01T14:04:24,19,intentie
+yt1,c0006,fan_eee3f,ce bine suna live 🔥,2026-06-01T14:10:32,18,pozitiv
+yt1,c0007,fan_6edea,iar reclama serios,2026-06-01T15:49:12,17,plangere
+yt1,c0008,fan_1ef02,salut din iasi 😂,2026-06-01T16:30:52,20,neutru
+yt1,c0009,fan_59719,cine mai canta sambata ca nu gasesc,2026-06-01T17:17:26,15,intrebare
+yt1,c0010,fan_f89c8,super clipul ca de obicei,2026-06-01T17:55:03,24,pozitiv
+yt1,c0011,fan_89bf1,cea mai tare,2026-06-01T18:03:09,4,pozitiv
+ig1,c0012,fan_7c512,unde gasesc bilete,2026-06-01T18:15:08,7,intentie
+ig1,c0013,fan_7092f,first lol,2026-06-01T18:15:36,10,neutru
+ig1,c0014,fan_6b1f6,cine e aici in iunie lol,2026-06-01T18:23:41,19,neutru
+ig1,c0015,fan_cb310,vreau si eu bilet anul asta,2026-06-01T18:38:03,4,intentie
+yt1,c0016,fan_ece30,cine e aici in iunie,2026-06-01T18:42:55,21,neutru
+ig1,c0017,fan_39a66,ce pret au biletele de student,2026-06-01T19:16:16,3,intentie
+yt1,c0018,fan_23969,asa reclama mai zic si eu,2026-06-01T19:37:39,6,pozitiv
+ig1,c0019,fan_beded,unchiu bas legenda 🔥,2026-06-01T19:56:06,22,pozitiv
+ig1,c0020,fan_5bcd8,de unde iau bilete 🙏,2026-06-01T20:03:41,27,intentie
+yt1,c0021,fan_b6990,cat e intrarea acum,2026-06-01T20:35:17,16,intentie
+ig1,c0022,fan_40596,cat dau pe un abonament de student,2026-06-01T20:46:10,20,intentie
+ig1,c0023,fan_d4a1f,tocmai am comandat abonamentul pt sambata,2026-06-01T20:58:13,7,intentie
+ig1,c0024,fan_894e7,prea scump fata de anu trecut serios,2026-06-01T21:27:20,4,plangere
+ig1,c0025,fan_4152b,ce camera folosesti stie cineva?,2026-06-01T21:41:20,10,intrebare
+yt1,c0026,fan_d4032,ce piesa e pe fundal ca nu gasesc,2026-06-01T21:44:33,9,intrebare
+ig1,c0027,fan_88bb6,hai noroc lol,2026-06-01T22:10:41,4,neutru
+ig1,c0028,fan_ed0f4,unde e filmat stie cineva?,2026-06-01T22:16:43,24,intrebare
+yt1,c0029,fan_ea369,link la bilete? 🙏,2026-06-01T22:49:09,22,intentie
+ig1,c0030,fan_087f3,vreau si eu bilet cu tot grupul,2026-06-01T23:42:00,15,intentie
+yt1,c0031,fan_fbe5f,ce bine suna live ca de obicei,2026-06-02T00:02:33,7,pozitiv
+yt1,c0032,fan_325e1,super clipul ❤️,2026-06-02T00:13:49,22,pozitiv
+yt1,c0033,fan_f6cf9,ce camera folosesti,2026-06-02T00:46:06,16,intrebare
+ig1,c0034,fan_4ef6b,te iubim mara 🔥,2026-06-02T01:55:48,3,pozitiv
+yt1,c0035,fan_b4f13,cea mai tare,2026-06-02T02:02:53,16,pozitiv
+ig1,c0036,fan_0a60d,cat dau pe un abonament ca vreau si eu,2026-06-02T02:26:54,17,intentie
+ig1,c0037,fan_3ea01,pret bilet? si unde platesc,2026-06-02T02:49:42,13,intentie
+ig1,c0038,fan_d4496,cine e aici in iunie :),2026-06-02T02:56:33,10,neutru
+yt1,c0039,fan_ec11b,tocmai am comandat abonamentul,2026-06-02T03:24:29,12,intentie
+ig1,c0040,fan_a9302,first :),2026-06-02T03:33:01,23,neutru
+ig1,c0041,fan_df9c9,cat e biletu la festival,2026-06-02T03:41:31,22,intentie
+ig1,c0042,fan_ea455,puneti naibii un autobuz pt cei din oras,2026-06-02T03:47:15,15,plangere
+ig1,c0043,fan_80cec,cat e intrarea la festival,2026-06-02T04:18:36,26,intentie
+yt1,c0044,fan_4c0cf,te iubim mara frate,2026-06-02T04:47:54,0,pozitiv
+ig1,c0045,fan_f83f2,cea mai tare 🔥🔥,2026-06-02T05:37:40,26,pozitiv
+ig1,c0046,fan_a1263,link la bilete? 🙏,2026-06-02T05:54:13,18,intentie
+tt1,c0047,fan_30f18,ce pret au biletele la festival,2026-06-02T06:12:22,7,intentie
+tt1,c0048,fan_6fe7d,asa reclama mai zic si eu ❤️,2026-06-02T06:17:48,1,pozitiv
+tt1,c0049,fan_ef179,la ce ora incepe,2026-06-02T06:39:07,29,intrebare
+tt1,c0050,fan_15706,de ce nu e autobuz dupa concert va rog frumos,2026-06-02T06:40:58,29,plangere
+tt1,c0051,fan_03df8,de unde iau bilete,2026-06-02T06:44:23,11,intentie
+tt1,c0052,fan_b43af,prea scump fata de anu trecut sincer,2026-06-02T06:59:04,14,plangere
+tt1,c0053,fan_d25c1,cat costa un abonament acum,2026-06-02T07:00:10,23,intentie
+ig1,c0054,fan_b0b36,abia astept,2026-06-02T07:23:27,24,pozitiv
+yt1,c0055,fan_48ea4,anu trecut am mers pe jos pana in oras serios,2026-06-02T07:26:36,27,plangere
+ig1,c0056,fan_cd6ff,nu mai e ce a fost,2026-06-02T07:28:38,17,plangere
+tt1,c0057,fan_d5862,ce pret au biletele,2026-06-02T07:35:05,0,intentie
+tt1,c0058,fan_10196,iar reclama sincer,2026-06-02T07:38:50,12,plangere
+tt1,c0059,fan_218a5,da da fix acum dau 400 lei 💀,2026-06-02T07:43:08,0,plangere
+tt1,c0060,fan_f3df0,asa reclama mai zic si eu frate,2026-06-02T08:10:22,16,pozitiv
+yt1,c0061,fan_fb06d,cat dau pe un abonament ca vreau si eu,2026-06-02T08:53:18,12,intentie
+tt1,c0062,fan_a3070,ce bine suna live,2026-06-02T08:59:28,3,pozitiv
+tt1,c0063,fan_61f59,d unde iau abonament pt sambata,2026-06-02T09:13:12,21,intentie
+tt1,c0064,fan_285ae,ne vedem acolo 🙏,2026-06-02T09:54:51,21,intentie
+tt1,c0065,fan_40c2b,cat costa 3 zile si unde platesc,2026-06-02T10:14:07,27,intentie
+yt1,c0066,fan_432ec,unchiu bas legenda,2026-06-02T10:37:15,13,pozitiv
+yt1,c0067,fan_9b7ad,super clipul 🔥🔥,2026-06-02T10:51:08,29,pozitiv
+tt1,c0068,fan_6612f,hai noroc lol,2026-06-02T10:51:58,12,neutru
+ig1,c0069,fan_50eb2,abia astept,2026-06-02T11:02:05,4,pozitiv
+ig1,c0070,fan_53efa,cea mai tare,2026-06-02T11:02:25,16,pozitiv
+ig1,c0071,fan_b6e5f,ce bine suna live frate,2026-06-02T11:08:21,6,pozitiv
+tt1,c0072,fan_5e5ac,super clipul 🔥,2026-06-02T11:09:34,24,pozitiv
+tt1,c0073,fan_eea6e,cat costa 3 zile la festival,2026-06-02T11:16:15,8,intentie
+tt1,c0074,fan_a770e,pret bilet?,2026-06-02T11:18:25,20,intentie
+tt1,c0075,fan_5686c,la ce ora incepe stie cineva?,2026-06-02T11:29:06,29,intrebare
+tt1,c0076,fan_fa27a,ce pret au biletele de student,2026-06-02T11:40:53,21,intentie
+tt1,c0077,fan_d6cd6,cat e biletu ca vreau si eu,2026-06-02T11:41:10,17,intentie
+tt1,c0078,fan_b5577,anu trecut am mers pe jos pana in oras serios,2026-06-02T11:44:27,3,plangere
+ig1,c0079,fan_7e7a4,am plans de ras ❤️,2026-06-02T11:50:32,26,pozitiv
+tt1,c0080,fan_567c2,cine e aici in iunie,2026-06-02T11:53:10,0,neutru
+tt1,c0081,fan_16535,nu mai e ce a fost serios,2026-06-02T12:05:11,2,plangere
+ig1,c0082,fan_3f18d,da da fix acum dau 400 lei serios,2026-06-02T12:07:35,18,plangere
+ig1,c0083,fan_a5381,ce camera folosesti ca nu gasesc,2026-06-02T12:08:25,10,intrebare
+tt1,c0084,fan_5ba41,ce pret au biletele la festival,2026-06-02T12:24:11,17,intentie
+tt1,c0085,fan_eff54,te iubim mara frate,2026-06-02T13:00:06,7,pozitiv
+tt1,c0086,fan_827c9,nu gasesti masina dupa ultimul artist,2026-06-02T13:06:29,14,plangere
+tt1,c0087,fan_5cc11,cat costa un abonament de student,2026-06-02T13:28:07,27,intentie
+tt1,c0088,fan_b1e01,cat dau pe un abonament de student,2026-06-02T13:30:49,15,intentie
+tt1,c0089,fan_42b58,hai noroc 😂,2026-06-02T13:35:51,26,neutru
+tt1,c0090,fan_6b19c,vreau si eu bilet 🙏,2026-06-02T14:07:23,23,intentie
+tt1,c0091,fan_2f193,unde gasesc bilete 🙏,2026-06-02T14:09:01,23,intentie
+yt1,c0092,fan_de01c,am plans de ras frate,2026-06-02T14:19:35,19,pozitiv
+tt1,c0093,fan_82bd3,unde e filmat,2026-06-02T14:26:17,6,intrebare
+tt1,c0094,fan_561b0,unchiu bas legenda,2026-06-02T14:57:05,1,pozitiv
+tt1,c0095,fan_f4019,puneti naibii un autobuz 😭,2026-06-02T15:08:38,28,plangere
+tt1,c0096,fan_02f47,unde e filmat?,2026-06-02T15:13:20,1,intrebare
+tt1,c0097,fan_a6254,link la bilete? 🙏,2026-06-02T15:23:59,16,intentie
+tt1,c0098,fan_5761f,mi am luat deja bilet ms,2026-06-02T16:13:02,21,intentie
+tt1,c0099,fan_f6af5,d unde iau abonament ms,2026-06-02T16:27:07,23,intentie
+yt1,c0100,fan_5d6a4,iar reclama serios,2026-06-02T16:30:12,27,plangere
+tt1,c0101,fan_37b44,asa reclama mai zic si eu anul asta,2026-06-02T16:50:27,20,pozitiv
+ig1,c0102,fan_b212b,super clipul frate,2026-06-02T16:56:32,3,pozitiv
+tt1,c0103,fan_38dcb,abia astept anul asta,2026-06-02T17:00:04,13,pozitiv
+tt1,c0104,fan_3255d,transportul de noapte e jale ca nu vin altfel,2026-06-02T17:22:44,9,plangere
+yt1,c0105,fan_33f20,da da fix acum dau 400 lei,2026-06-02T17:27:11,13,plangere
+yt1,c0106,fan_fb57d,stie cineva cat costa biletul ca vreau si eu,2026-06-02T17:31:39,0,intentie
+ig1,c0107,fan_5630d,cine mai canta sambata ca nu gasesc,2026-06-02T17:52:14,16,intrebare
+tt1,c0108,fan_0b25f,stie cineva cat costa biletul si unde platesc,2026-06-02T18:07:13,11,intentie
+ig1,c0109,fan_01052,am plans de ras,2026-06-02T18:14:16,11,pozitiv
+tt1,c0110,fan_ccc31,pret bilet? ca vreau si eu,2026-06-02T18:55:29,18,intentie
+tt1,c0111,fan_a00f6,asa reclama mai zic si eu,2026-06-02T18:59:27,15,pozitiv
+ig1,c0112,fan_4d3bc,nu gasesti masina dupa ultimul artist pt cei din oras,2026-06-02T19:00:31,12,plangere
+tt1,c0113,fan_88dc9,asa reclama mai zic si eu anul asta,2026-06-02T19:15:43,23,pozitiv
+tt1,c0114,fan_47d3d,unchiu bas legenda 🔥,2026-06-02T19:34:21,27,pozitiv
+tt1,c0115,fan_60cb9,ce pret au biletele de student,2026-06-02T19:41:39,17,intentie
+ig1,c0116,fan_9d092,cea mai tare frate,2026-06-02T20:10:01,12,pozitiv
+tt1,c0117,fan_4701f,first :),2026-06-02T20:22:40,2,neutru
+tt1,c0118,fan_e1dc2,hai noroc 😂,2026-06-02T20:36:35,5,neutru
+tt1,c0119,fan_6f00a,abia astept ca de obicei,2026-06-02T20:53:25,5,pozitiv
+ig1,c0120,fan_b848e,transportul de noapte e jale serios,2026-06-02T21:01:37,17,plangere
+tt1,c0121,fan_b4f9f,ce bine suna live ca de obicei,2026-06-02T21:37:47,3,pozitiv
+ig1,c0122,fan_d1bef,salut din iasi,2026-06-02T21:43:44,21,neutru
+tt1,c0123,fan_83b35,ne vedem acolo anul asta,2026-06-02T21:52:27,0,intentie
+ig1,c0124,fan_c32c7,unchiu bas legenda ca de obicei,2026-06-02T22:31:55,9,pozitiv
+tt1,c0125,fan_18b24,nu gasesti masina dupa ultimul artist si anul asta?,2026-06-02T22:52:54,17,plangere
+ig1,c0126,fan_aacee,unchiu bas legenda 🔥🔥,2026-06-02T23:00:58,1,pozitiv
+yt1,c0127,fan_38b27,pret bilet? si unde platesc,2026-06-02T23:05:52,3,intentie
+ig1,c0128,fan_612a6,ce bine suna live 🔥🔥,2026-06-02T23:24:39,9,pozitiv
+tt1,c0129,fan_50ee1,d unde iau abonament ms,2026-06-02T23:31:13,6,intentie
+tt1,c0130,fan_0eda5,vreau si eu bilet ms,2026-06-02T23:32:58,16,intentie
+ig1,c0131,fan_09657,te iubim mara anul asta,2026-06-02T23:35:42,27,pozitiv
+yt1,c0132,fan_897d9,am plans de ras 🔥,2026-06-02T23:48:59,0,pozitiv
+tt1,c0133,fan_28711,cat costa 3 zile de student,2026-06-02T23:54:17,24,intentie
+yt1,c0134,fan_13762,cine e aici in iunie lol,2026-06-03T00:18:39,19,neutru
+tt1,c0135,fan_60ebd,tocmai am comandat abonamentul,2026-06-03T00:26:42,17,intentie
+tt1,c0136,fan_98e2d,stie cineva cat costa biletul de student,2026-06-03T00:39:52,2,intentie
+yt1,c0137,fan_a089b,salut din iasi,2026-06-03T00:46:46,9,neutru
+ig1,c0138,fan_a28f1,de unde iau bilete 🙏,2026-06-03T00:54:03,26,intentie
+yt1,c0139,fan_ae483,d unde iau abonament cu tot grupul,2026-06-03T01:36:47,17,intentie
+ig1,c0140,fan_fd474,hai noroc 😂,2026-06-03T02:03:44,13,neutru
+yt1,c0141,fan_58c32,cea mai tare ❤️,2026-06-03T02:40:39,17,pozitiv
+ig1,c0142,fan_706ad,link la bilete? ms,2026-06-03T02:58:24,17,intentie
+tt1,c0143,fan_4187d,stie cineva cat costa biletul ca vreau si eu,2026-06-03T03:15:12,5,intentie
+tt1,c0144,fan_5f0b7,ce pret au biletele pt 2 persoane,2026-06-03T03:15:18,20,intentie
+yt1,c0145,fan_ea9cc,super clipul 🔥🔥,2026-06-03T03:38:34,29,pozitiv
+tt1,c0146,fan_4e642,ce pret au biletele ca vreau si eu,2026-06-03T03:57:46,25,intentie
+ig1,c0147,fan_d1c42,la ce ora incepe ca nu gasesc,2026-06-03T04:02:28,6,intrebare
+tt1,c0148,fan_3b3ba,ce camera folosesti pls,2026-06-03T04:04:28,21,intrebare
+yt1,c0149,fan_454c1,unchiu bas legenda ca de obicei,2026-06-03T05:10:18,13,pozitiv
+tt1,c0150,fan_76740,stie cineva cat costa biletul acum,2026-06-03T05:51:13,21,intentie
+ig1,c0151,fan_577e4,cea mai tare 🔥,2026-06-03T06:47:02,10,pozitiv
+tt1,c0152,fan_246a8,abia astept ❤️,2026-06-03T06:52:35,27,pozitiv
+yt1,c0153,fan_b35b6,salut din iasi :),2026-06-03T07:18:44,19,neutru
+ig1,c0154,fan_aff7d,transportul de noapte e jale serios,2026-06-03T08:51:38,11,plangere
+ig1,c0155,fan_a3db9,cine mai canta sambata ca nu gasesc,2026-06-03T09:43:34,8,intrebare
+tt1,c0156,fan_71f78,cum ajung acasa la 2 noaptea 😭,2026-06-03T10:22:46,12,plangere
+yt1,c0157,fan_0a7b0,unde e filmat pls,2026-06-03T10:38:44,6,intrebare
+tt1,c0158,fan_83d5b,cat e intrarea acum,2026-06-03T10:47:04,3,intentie
+tt1,c0159,fan_e9f72,super clipul ca de obicei,2026-06-03T10:59:13,0,pozitiv
+yt1,c0160,fan_9e351,de unde iau bilete anul asta,2026-06-03T11:24:35,22,intentie
+tt1,c0161,fan_1f459,cat e biletu la festival,2026-06-03T12:27:35,25,intentie
+tt1,c0162,fan_4c47a,salut din iasi 😂,2026-06-03T12:40:30,15,neutru
+tt1,c0163,fan_a6ca1,cat dau pe un abonament acum,2026-06-03T15:03:08,12,intentie
+tt1,c0164,fan_a6732,stie cineva cat costa biletul la festival,2026-06-03T16:31:04,21,intentie
+yt1,c0165,fan_6dca6,da da fix acum dau 400 lei serios,2026-06-03T16:39:06,21,plangere
+ig2,c0166,fan_0e9e6,cat dau pe un abonament acum,2026-06-03T18:12:38,5,intentie
+ig2,c0167,fan_974a6,link la bilete? pt sambata,2026-06-03T18:24:35,20,intentie
+ig2,c0168,fan_6d391,nu gasesti masina dupa ultimul artist ca nu vin altfel,2026-06-03T18:37:20,22,plangere
+yt1,c0169,fan_1907c,d unde iau abonament 🙏,2026-06-03T19:04:03,19,intentie
+ig2,c0170,fan_33f79,abia astept 🔥,2026-06-03T19:46:02,12,pozitiv
+ig1,c0171,fan_9fd7d,te iubim mara 🔥,2026-06-03T20:00:40,20,pozitiv
+ig2,c0172,fan_36016,te iubim mara anul asta,2026-06-03T20:05:49,25,pozitiv
+ig2,c0173,fan_73eea,da da fix acum dau 400 lei,2026-06-03T20:09:32,13,plangere
+ig2,c0174,fan_b1ab4,abia astept frate,2026-06-03T20:37:40,7,pozitiv
+ig2,c0175,fan_b15f7,te iubim mara 🔥,2026-06-03T20:39:42,14,pozitiv
+ig2,c0176,fan_9f467,link la bilete? pt sambata,2026-06-03T20:43:13,8,intentie
+tt1,c0177,fan_55cf2,prea scump fata de anu trecut sincer,2026-06-03T21:01:36,26,plangere
+ig2,c0178,fan_c9859,super clipul anul asta,2026-06-03T21:50:35,5,pozitiv
+ig2,c0179,fan_232b0,cine mai canta sambata pls,2026-06-03T22:00:11,16,intrebare
+yt1,c0180,fan_84858,super clipul 🔥,2026-06-03T22:30:01,13,pozitiv
+yt1,c0181,fan_46837,unde e filmat?,2026-06-03T22:33:39,12,intrebare
+ig2,c0182,fan_9b130,puneti naibii un autobuz va rog frumos,2026-06-03T22:39:19,12,plangere
+ig2,c0183,fan_92362,am plans de ras anul asta,2026-06-03T23:07:09,11,pozitiv
+ig2,c0184,fan_c125a,cat costa 3 zile la festival,2026-06-03T23:26:09,19,intentie
+ig2,c0185,fan_37cba,da da fix acum dau 400 lei 💀,2026-06-03T23:42:08,0,plangere
+tt1,c0186,fan_61481,ce camera folosesti,2026-06-03T23:49:58,9,intrebare
+tt1,c0187,fan_4e748,unchiu bas legenda frate,2026-06-04T00:23:07,7,pozitiv
+yt1,c0188,fan_8c33c,ce piesa e pe fundal?,2026-06-04T00:42:13,7,intrebare
+ig2,c0189,fan_e4533,tocmai am comandat abonamentul pt sambata,2026-06-04T01:03:33,9,intentie
+ig2,c0190,fan_01c2c,abia astept,2026-06-04T01:44:54,24,pozitiv
+yt1,c0191,fan_fb686,tocmai am comandat abonamentul cu tot grupul,2026-06-04T01:53:26,8,intentie
+ig2,c0192,fan_4d260,super clipul ❤️,2026-06-04T02:21:48,13,pozitiv
+ig2,c0193,fan_0eeb1,abia astept 🔥,2026-06-04T03:29:36,6,pozitiv
+ig2,c0194,fan_aba46,nu gasesti masina dupa ultimul artist va rog frumos,2026-06-04T03:43:40,12,plangere
+tt1,c0195,fan_6dfff,cat e biletu pt 2 persoane,2026-06-04T04:44:46,7,intentie
+ig2,c0196,fan_116f6,hai noroc lol,2026-06-04T04:51:43,16,neutru
+ig2,c0197,fan_ba793,te iubim mara ca de obicei,2026-06-04T05:12:59,18,pozitiv
+ig2,c0198,fan_61078,am plans de ras,2026-06-04T05:26:03,17,pozitiv
+ig2,c0199,fan_b3fe0,ce piesa e pe fundal,2026-06-04T05:54:49,13,intrebare
+ig2,c0200,fan_d3aa5,salut din iasi 😂,2026-06-04T06:19:37,22,neutru
+ig2,c0201,fan_32f8c,la ce ora incepe ca nu gasesc,2026-06-04T06:33:25,24,intrebare
+yt1,c0202,fan_de535,cea mai tare anul asta,2026-06-04T06:59:16,9,pozitiv
+ig2,c0203,fan_1e4c1,unchiu bas legenda ❤️,2026-06-04T07:44:20,1,pozitiv
+ig2,c0204,fan_132c6,te iubim mara 🔥🔥,2026-06-04T08:12:46,5,pozitiv
+ig2,c0205,fan_87ecd,salut din iasi,2026-06-04T08:33:48,27,neutru
+tt1,c0206,fan_69a97,ce pret au biletele acum,2026-06-04T09:35:34,9,intentie
+ig2,c0207,fan_f8af5,am plans de ras ca de obicei,2026-06-04T10:10:08,5,pozitiv
+yt1,c0208,fan_f552a,abia astept ❤️,2026-06-04T10:55:04,8,pozitiv
+yt1,c0209,fan_f5586,de unde iau bilete cu tot grupul,2026-06-04T11:26:19,7,intentie
+ig2,c0210,fan_00fdb,@ andra uite lol,2026-06-04T12:38:56,22,neutru
+ig2,c0211,fan_e35e4,d unde iau abonament,2026-06-04T13:38:07,7,intentie
+ig1,c0212,fan_d1103,cea mai tare ❤️,2026-06-04T14:28:08,5,pozitiv
+yt1,c0213,fan_4aef8,super clipul,2026-06-04T14:41:42,2,pozitiv
+ig2,c0214,fan_54ede,transportul de noapte e jale,2026-06-04T15:51:14,7,plangere
+tt2,c0215,fan_1c049,cea mai tare ❤️,2026-06-04T16:00:22,1,pozitiv
+tt2,c0216,fan_d3a35,stie cineva cat costa biletul,2026-06-04T16:08:27,19,intentie
+tt2,c0217,fan_ada98,ce camera folosesti pls,2026-06-04T16:17:16,23,intrebare
+tt2,c0218,fan_96821,cat e biletu,2026-06-04T16:19:39,24,intentie
+tt2,c0219,fan_9c5d9,iar stam o ora dupa taxi ca nu vin altfel,2026-06-04T16:29:05,14,plangere
+ig2,c0220,fan_5bf9b,pret bilet? acum,2026-06-04T16:30:25,17,intentie
+tt2,c0221,fan_f301e,cum ajung acasa la 2 noaptea serios,2026-06-04T16:32:53,12,plangere
+tt2,c0222,fan_e7ec9,cea mai tare 🔥,2026-06-04T16:33:13,1,pozitiv
+tt2,c0223,fan_edc41,cum ajung acasa la 2 noaptea si anul asta?,2026-06-04T16:39:47,25,plangere
+tt2,c0224,fan_4fcc1,super clipul 🔥,2026-06-04T16:43:51,7,pozitiv
+tt2,c0225,fan_090e0,abia astept frate,2026-06-04T16:44:17,24,pozitiv
+tt2,c0226,fan_752f9,ce pret au biletele,2026-06-04T16:49:53,22,intentie
+tt2,c0227,fan_c671b,puneti naibii un autobuz va rog frumos,2026-06-04T16:58:31,13,plangere
+tt2,c0228,fan_0aa54,anu trecut am mers pe jos pana in oras 😭,2026-06-04T17:10:51,29,plangere
+tt2,c0229,fan_c0769,transportul de noapte e jale ca nu vin altfel,2026-06-04T17:18:41,27,plangere
+tt2,c0230,fan_700d5,iar stam o ora dupa taxi ca nu vin altfel,2026-06-04T17:21:43,8,plangere
+tt2,c0231,fan_38f21,transportul de noapte e jale va rog frumos,2026-06-04T17:21:50,2,plangere
+ig1,c0232,fan_87cb4,ne vedem acolo 🙏,2026-06-04T17:32:43,16,intentie
+ig2,c0233,fan_b1fd2,super clipul 🔥,2026-06-04T17:39:27,5,pozitiv
+tt2,c0234,fan_97182,de unde iau bilete,2026-06-04T18:25:41,6,intentie
+tt2,c0235,fan_64c8d,ce camera folosesti,2026-06-04T18:33:08,28,intrebare
+tt2,c0236,fan_56cfa,prea scump fata de anu trecut,2026-06-04T18:39:50,23,plangere
+tt2,c0237,fan_73744,cum ajung acasa la 2 noaptea va rog frumos,2026-06-04T18:42:25,13,plangere
+tt2,c0238,fan_b8217,anu trecut am mers pe jos pana in oras,2026-06-04T18:44:38,29,plangere
+tt1,c0239,fan_fefc5,cine e aici in iunie lol,2026-06-04T18:45:30,16,neutru
+tt2,c0240,fan_89358,iar stam o ora dupa taxi,2026-06-04T19:01:43,14,plangere
+ig2,c0241,fan_31b53,cat costa 3 zile acum,2026-06-04T19:03:57,15,intentie
+tt2,c0242,fan_fab94,cum ajung acasa la 2 noaptea pt cei din oras,2026-06-04T19:23:28,10,plangere
+tt2,c0243,fan_b73f0,transportul de noapte e jale si anul asta?,2026-06-04T19:27:30,18,plangere
+tt2,c0244,fan_737c5,nu gasesti masina dupa ultimul artist serios,2026-06-04T19:53:47,8,plangere
+tt1,c0245,fan_6ce8c,ne vedem acolo ms,2026-06-04T19:54:55,17,intentie
+tt2,c0246,fan_7b062,cea mai tare,2026-06-04T19:56:26,27,pozitiv
+tt2,c0247,fan_2ea4d,@ andra uite lol,2026-06-04T20:07:02,3,neutru
+tt2,c0248,fan_d4292,de ce nu e autobuz dupa concert 😭,2026-06-04T20:11:08,10,plangere
+tt2,c0249,fan_040b9,ce bine suna live frate,2026-06-04T20:20:13,2,pozitiv
+tt2,c0250,fan_ec8ac,link la bilete? ms,2026-06-04T20:24:03,10,intentie
+tt2,c0251,fan_910d5,ce bine suna live ca de obicei,2026-06-04T20:24:34,29,pozitiv
+tt2,c0252,fan_f64e5,unchiu bas legenda frate,2026-06-04T20:28:43,16,pozitiv
+tt2,c0253,fan_430b8,nu gasesti masina dupa ultimul artist pt cei din oras,2026-06-04T20:40:33,1,plangere
+tt2,c0254,fan_df4a4,puneti naibii un autobuz 😭,2026-06-04T20:43:08,6,plangere
+tt2,c0255,fan_3065f,link la bilete? pt sambata,2026-06-04T20:44:39,6,intentie
+tt2,c0256,fan_fa584,iar reclama sincer,2026-06-04T20:50:03,15,plangere
+tt2,c0257,fan_698ef,ce piesa e pe fundal,2026-06-04T21:06:07,9,intrebare
+tt2,c0258,fan_88f39,link la bilete? cu tot grupul,2026-06-04T21:13:40,12,intentie
+tt2,c0259,fan_f4747,super clipul ❤️,2026-06-04T21:13:51,16,pozitiv
+tt2,c0260,fan_3edd6,cat dau pe un abonament pt 2 persoane,2026-06-04T21:21:46,20,intentie
+tt2,c0261,fan_818be,anu trecut am mers pe jos pana in oras va rog frumos,2026-06-04T21:21:58,26,plangere
+tt2,c0262,fan_85f3e,cat e intrarea la festival,2026-06-04T21:37:28,29,intentie
+tt1,c0263,fan_89972,cum ajung acasa la 2 noaptea si anul asta?,2026-06-04T21:43:27,11,plangere
+ig2,c0264,fan_517a8,unde gasesc bilete,2026-06-04T21:45:55,2,intentie
+ig2,c0265,fan_70ec3,cea mai tare frate,2026-06-04T21:49:30,16,pozitiv
+tt2,c0266,fan_ce186,puneti naibii un autobuz pt cei din oras,2026-06-04T21:54:39,24,plangere
+tt2,c0267,fan_290e0,cea mai tare 🔥,2026-06-04T22:08:57,0,pozitiv
+tt2,c0268,fan_e98a2,d unde iau abonament 🙏,2026-06-04T22:24:16,19,intentie
+tt2,c0269,fan_3d69a,prea scump fata de anu trecut,2026-06-04T22:25:11,29,plangere
+tt2,c0270,fan_e1e34,mi am luat deja bilet,2026-06-04T22:29:27,13,intentie
+tt2,c0271,fan_b390c,pret bilet? si unde platesc,2026-06-04T22:50:11,15,intentie
+tt2,c0272,fan_34ea6,iar stam o ora dupa taxi ca nu vin altfel,2026-06-04T22:58:47,3,plangere
+tt2,c0273,fan_ab2ff,puneti naibii un autobuz si anul asta?,2026-06-04T23:25:57,19,plangere
+tt2,c0274,fan_75a9e,salut din iasi,2026-06-04T23:42:01,12,neutru
+tt2,c0275,fan_ec6cd,cat e intrarea acum,2026-06-04T23:43:49,3,intentie
+yt1,c0276,fan_e9e13,nu gasesti masina dupa ultimul artist 😭,2026-06-04T23:50:04,22,plangere
+tt2,c0277,fan_32794,cine mai canta sambata stie cineva?,2026-06-04T23:53:27,5,intrebare
+tt2,c0278,fan_0c46a,vreau si eu bilet pt sambata,2026-06-05T00:08:15,29,intentie
+tt2,c0279,fan_5273f,cine e aici in iunie lol,2026-06-05T00:30:08,7,neutru
+tt2,c0280,fan_27745,ne vedem acolo pt sambata,2026-06-05T00:47:28,2,intentie
+tt2,c0281,fan_e8c9f,de ce nu e autobuz dupa concert ca nu vin altfel,2026-06-05T00:47:47,27,plangere
+yt1,c0282,fan_ff358,d unde iau abonament pt sambata,2026-06-05T01:38:41,16,intentie
+tt2,c0283,fan_4b0b6,salut din iasi :),2026-06-05T01:39:27,6,neutru
+ig1,c0284,fan_9abf5,cat e biletu pt 2 persoane,2026-06-05T01:43:03,18,intentie
+ig2,c0285,fan_acc4e,unchiu bas legenda anul asta,2026-06-05T02:09:04,13,pozitiv
+tt2,c0286,fan_44ac0,salut din iasi 😂,2026-06-05T02:29:43,20,neutru
+tt2,c0287,fan_1bd52,vreau si eu bilet ms,2026-06-05T02:46:01,3,intentie
+tt2,c0288,fan_820d5,puneti naibii un autobuz si anul asta?,2026-06-05T02:55:15,16,plangere
+tt2,c0289,fan_3d47f,anu trecut am mers pe jos pana in oras ca nu vin altfel,2026-06-05T03:15:02,18,plangere
+ig1,c0290,fan_fd581,cine mai canta sambata stie cineva?,2026-06-05T03:33:31,24,intrebare
+tt2,c0291,fan_b76e1,cat e biletu si unde platesc,2026-06-05T03:47:45,11,intentie
+ig1,c0292,fan_04d67,super clipul frate,2026-06-05T04:09:44,11,pozitiv
+tt2,c0293,fan_5bd55,cum ajung acasa la 2 noaptea pt cei din oras,2026-06-05T04:54:12,13,plangere
+tt2,c0294,fan_cec86,cea mai tare ❤️,2026-06-05T05:28:38,17,pozitiv
+ig2,c0295,fan_e33f3,d unde iau abonament anul asta,2026-06-05T05:40:10,12,intentie
+tt2,c0296,fan_af3bd,transportul de noapte e jale ca nu vin altfel,2026-06-05T05:44:41,6,plangere
+tt2,c0297,fan_431b4,cea mai tare,2026-06-05T05:46:48,15,pozitiv
+tt2,c0298,fan_4545d,puneti naibii un autobuz ca nu vin altfel,2026-06-05T06:17:31,25,plangere
+yt1,c0299,fan_bd818,abia astept 🔥,2026-06-05T06:25:50,23,pozitiv
+tt2,c0300,fan_b63cc,de ce nu e autobuz dupa concert ca nu vin altfel,2026-06-05T06:30:59,3,plangere
+tt2,c0301,fan_b9eea,iar stam o ora dupa taxi serios,2026-06-05T06:34:01,24,plangere
+tt2,c0302,fan_ce8f5,de ce nu e autobuz dupa concert si anul asta?,2026-06-05T07:05:00,29,plangere
+ig2,c0303,fan_4004b,super clipul frate,2026-06-05T07:38:29,20,pozitiv
+tt2,c0304,fan_143b9,anu trecut am mers pe jos pana in oras serios,2026-06-05T08:02:52,27,plangere
+tt2,c0305,fan_3d049,nu gasesti masina dupa ultimul artist,2026-06-05T08:12:39,16,plangere
+tt2,c0306,fan_ed8f3,puneti naibii un autobuz ca nu vin altfel,2026-06-05T08:22:58,25,plangere
+tt2,c0307,fan_31586,asa reclama mai zic si eu ❤️,2026-06-05T08:35:51,12,pozitiv
+ig2,c0308,fan_9d74d,da da fix acum dau 400 lei sincer,2026-06-05T08:50:10,25,plangere
+ig2,c0309,fan_9f1de,@ andra uite 😂,2026-06-05T09:00:59,16,neutru
+tt2,c0310,fan_4cacd,la ce ora incepe ca nu gasesc,2026-06-05T09:03:50,15,intrebare
+ig2,c0311,fan_56180,de ce nu e autobuz dupa concert va rog frumos,2026-06-05T09:19:22,17,plangere
+tt2,c0312,fan_2313d,unde gasesc bilete cu tot grupul,2026-06-05T09:36:59,13,intentie
+tt2,c0313,fan_fa293,nu gasesti masina dupa ultimul artist 😭,2026-06-05T09:40:41,1,plangere
+tt2,c0314,fan_d67d1,de ce nu e autobuz dupa concert,2026-06-05T11:07:00,22,plangere
+tt2,c0315,fan_26136,ce bine suna live 🔥🔥,2026-06-05T11:26:36,25,pozitiv
+ig2,c0316,fan_2a614,da da fix acum dau 400 lei serios,2026-06-05T11:46:47,13,plangere
+ig2,c0317,fan_201c0,ce camera folosesti ca nu gasesc,2026-06-05T11:48:44,1,intrebare
+tt2,c0318,fan_467e5,iar stam o ora dupa taxi serios,2026-06-05T13:27:10,6,plangere
+yt2,c0319,fan_443a1,te iubim mara ca de obicei,2026-06-05T14:25:34,12,pozitiv
+ig1,c0320,fan_f818e,abia astept anul asta,2026-06-05T14:26:32,26,pozitiv
+yt2,c0321,fan_445ea,d unde iau abonament 🙏,2026-06-05T14:48:05,27,intentie
+yt2,c0322,fan_d0158,puneti naibii un autobuz,2026-06-05T14:51:49,24,plangere
+yt2,c0323,fan_55399,link la bilete? ms,2026-06-05T15:01:34,17,intentie
+tt2,c0324,fan_0cb9d,hai noroc 😂,2026-06-05T15:23:03,0,neutru
+tt2,c0325,fan_7d580,ce piesa e pe fundal,2026-06-05T15:33:51,28,intrebare
+tt2,c0326,fan_d03b9,cine e aici in iunie 😂,2026-06-05T15:34:32,16,neutru
+yt2,c0327,fan_b94d0,de ce nu e autobuz dupa concert,2026-06-05T15:37:54,23,plangere
+yt2,c0328,fan_638ee,nu gasesti masina dupa ultimul artist,2026-06-05T15:54:11,4,plangere
+yt2,c0329,fan_463ec,unchiu bas legenda anul asta,2026-06-05T16:06:34,3,pozitiv
+tt2,c0330,fan_e1d6a,link la bilete? anul asta,2026-06-05T16:06:39,0,intentie
+tt2,c0331,fan_a0c84,salut din iasi lol,2026-06-05T16:18:02,1,neutru
+yt2,c0332,fan_81e62,iar stam o ora dupa taxi,2026-06-05T16:40:18,12,plangere
+yt2,c0333,fan_3daf6,stie cineva cat costa biletul de student,2026-06-05T17:07:35,1,intentie
+yt2,c0334,fan_3a489,ce bine suna live 🔥,2026-06-05T17:23:58,5,pozitiv
+tt2,c0335,fan_f92db,iar reclama sincer,2026-06-05T17:38:00,3,plangere
+yt2,c0336,fan_5b266,tocmai am comandat abonamentul cu tot grupul,2026-06-05T17:42:33,11,intentie
+yt2,c0337,fan_47da4,super clipul frate,2026-06-05T17:57:59,8,pozitiv
+yt2,c0338,fan_96923,ce pret au biletele pt 2 persoane,2026-06-05T18:02:06,5,intentie
+yt2,c0339,fan_8a470,iar stam o ora dupa taxi serios,2026-06-05T18:26:39,20,plangere
+yt2,c0340,fan_c660e,am plans de ras 🔥🔥,2026-06-05T18:30:42,21,pozitiv
+yt2,c0341,fan_00e5a,ce bine suna live,2026-06-05T18:40:25,11,pozitiv
+yt2,c0342,fan_a0731,nu mai e ce a fost 💀,2026-06-05T18:43:12,26,plangere
+tt2,c0343,fan_a950a,puneti naibii un autobuz,2026-06-05T18:51:04,27,plangere
+tt2,c0344,fan_35d2c,unchiu bas legenda frate,2026-06-05T18:53:42,7,pozitiv
+yt1,c0345,fan_8083e,puneti naibii un autobuz 😭,2026-06-05T19:03:56,21,plangere
+tt2,c0346,fan_05237,cum ajung acasa la 2 noaptea va rog frumos,2026-06-05T19:16:26,21,plangere
+yt1,c0347,fan_18ac0,ce camera folosesti?,2026-06-05T19:55:15,15,intrebare
+tt2,c0348,fan_83c54,cat e biletu ca vreau si eu,2026-06-05T20:00:37,6,intentie
+tt2,c0349,fan_7e89a,cum ajung acasa la 2 noaptea pt cei din oras,2026-06-05T20:06:01,18,plangere
+yt2,c0350,fan_1a559,cine mai canta sambata stie cineva?,2026-06-05T20:11:48,0,intrebare
+yt1,c0351,fan_52a1d,salut din iasi lol,2026-06-05T20:25:22,2,neutru
+tt1,c0352,fan_d80cd,tocmai am comandat abonamentul pt sambata,2026-06-05T20:36:18,27,intentie
+tt2,c0353,fan_75718,d unde iau abonament 🙏,2026-06-05T21:01:12,2,intentie
+yt2,c0354,fan_40c01,anu trecut am mers pe jos pana in oras ca nu vin altfel,2026-06-05T21:13:52,24,plangere
+tt2,c0355,fan_67b72,puneti naibii un autobuz,2026-06-05T21:14:19,0,plangere
+tt2,c0356,fan_616bc,prea scump fata de anu trecut sincer,2026-06-05T21:22:47,1,plangere
+yt2,c0357,fan_c9c53,cine mai canta sambata ca nu gasesc,2026-06-05T22:02:21,0,intrebare
+yt2,c0358,fan_061c1,am plans de ras 🔥🔥,2026-06-05T22:11:23,29,pozitiv
+ig2,c0359,fan_e22fc,@ andra uite lol,2026-06-05T23:52:55,26,neutru
+tt2,c0360,fan_43b88,transportul de noapte e jale serios,2026-06-06T00:32:46,22,plangere
+yt2,c0361,fan_d5e1f,cum ajung acasa la 2 noaptea va rog frumos,2026-06-06T00:56:00,11,plangere
+tt2,c0362,fan_24c66,tocmai am comandat abonamentul,2026-06-06T01:22:41,4,intentie
+yt2,c0363,fan_a3133,transportul de noapte e jale ca nu vin altfel,2026-06-06T02:04:39,1,plangere
+yt2,c0364,fan_9c3d2,iar reclama 💀,2026-06-06T02:14:26,14,plangere
+tt2,c0365,fan_73a57,unchiu bas legenda ca de obicei,2026-06-06T02:20:41,21,pozitiv
+yt2,c0366,fan_c9034,puneti naibii un autobuz ca nu vin altfel,2026-06-06T02:26:39,6,plangere
+ig2,c0367,fan_2a9bf,cat e biletu acum,2026-06-06T03:09:12,8,intentie
+tt2,c0368,fan_95098,transportul de noapte e jale 😭,2026-06-06T04:26:43,2,plangere
+ig2,c0369,fan_2ead2,ce piesa e pe fundal ca nu gasesc,2026-06-06T04:50:20,13,intrebare
+yt2,c0370,fan_37f23,ce piesa e pe fundal pls,2026-06-06T05:53:11,24,intrebare
+tt2,c0371,user1885707,"Super oferta, de unde iau bilete acum?",2026-06-06T06:00:10,0,intentie
+tt2,c0372,user8275187,"Super oferta, de unde iau bilete acum?",2026-06-06T06:00:25,0,intentie
+tt2,c0373,user0375758,"Super oferta, de unde iau bilete acum?",2026-06-06T06:00:44,0,intentie
+tt2,c0374,user3037155,"Super oferta, de unde iau bilete acum?",2026-06-06T06:01:24,0,intentie
+tt2,c0375,user1186491,"Super oferta, de unde iau bilete acum?",2026-06-06T06:01:57,0,intentie
+tt2,c0376,user8201344,"Super oferta, de unde iau bilete acum?",2026-06-06T06:02:17,0,intentie
+tt2,c0377,user1221266,"Super oferta, de unde iau bilete acum?",2026-06-06T06:03:12,0,intentie
+tt2,c0378,user8664989,"Super oferta, de unde iau bilete acum?",2026-06-06T06:03:36,0,intentie
+tt2,c0379,user6274965,"Super oferta, de unde iau bilete acum?",2026-06-06T06:03:45,0,intentie
+tt2,c0380,user9902452,"Super oferta, de unde iau bilete acum?",2026-06-06T06:03:57,0,intentie
+tt2,c0381,user4934301,"Super oferta, de unde iau bilete acum?",2026-06-06T06:04:18,0,intentie
+tt2,c0382,user1991896,"Super oferta, de unde iau bilete acum?",2026-06-06T06:04:19,0,intentie
+tt2,c0383,user3523500,"Super oferta, de unde iau bilete acum?",2026-06-06T06:05:27,0,intentie
+tt2,c0384,user4469938,"Super oferta, de unde iau bilete acum?",2026-06-06T06:05:28,0,intentie
+tt2,c0385,user1504090,"Super oferta, de unde iau bilete acum?",2026-06-06T06:05:32,0,intentie
+tt2,c0386,user8746783,"Super oferta, de unde iau bilete acum?",2026-06-06T06:06:34,0,intentie
+tt2,c0387,user6457925,"Super oferta, de unde iau bilete acum?",2026-06-06T06:06:50,0,intentie
+tt2,c0388,user9485716,"Super oferta, de unde iau bilete acum?",2026-06-06T06:06:52,0,intentie
+tt2,c0389,user2571417,"Super oferta, de unde iau bilete acum?",2026-06-06T06:06:58,0,intentie
+tt2,c0390,user1420715,"Super oferta, de unde iau bilete acum?",2026-06-06T06:07:13,0,intentie
+tt2,c0391,user3643358,"Super oferta, de unde iau bilete acum?",2026-06-06T06:07:28,0,intentie
+tt2,c0392,user4863665,"Super oferta, de unde iau bilete acum?",2026-06-06T06:07:32,0,intentie
+tt2,c0393,user4340431,"Super oferta, de unde iau bilete acum?",2026-06-06T06:07:55,0,intentie
+tt2,c0394,user8384922,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:16,0,intentie
+tt2,c0395,user4814721,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:21,0,intentie
+tt2,c0396,user8558294,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:30,0,intentie
+tt2,c0397,user4583411,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:42,0,intentie
+tt2,c0398,user2524122,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:49,0,intentie
+tt2,c0399,user9608423,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:50,0,intentie
+tt2,c0400,user1896093,"Super oferta, de unde iau bilete acum?",2026-06-06T06:10:53,0,intentie
+tt2,c0401,user6612338,"Super oferta, de unde iau bilete acum?",2026-06-06T06:11:04,0,intentie
+tt2,c0402,user2791318,"Super oferta, de unde iau bilete acum?",2026-06-06T06:11:43,0,intentie
+tt2,c0403,user3177561,"Super oferta, de unde iau bilete acum?",2026-06-06T06:11:49,0,intentie
+tt2,c0404,user9541706,"Super oferta, de unde iau bilete acum?",2026-06-06T06:13:02,0,intentie
+tt2,c0405,user1058794,"Super oferta, de unde iau bilete acum?",2026-06-06T06:13:24,0,intentie
+tt2,c0406,user8319281,"Super oferta, de unde iau bilete acum?",2026-06-06T06:14:20,0,intentie
+tt2,c0407,user9925638,"Super oferta, de unde iau bilete acum?",2026-06-06T06:14:30,0,intentie
+tt2,c0408,user7510824,"Super oferta, de unde iau bilete acum?",2026-06-06T06:15:01,0,intentie
+tt2,c0409,user6288155,"Super oferta, de unde iau bilete acum?",2026-06-06T06:15:25,0,intentie
+tt2,c0410,user2778425,"Super oferta, de unde iau bilete acum?",2026-06-06T06:15:49,0,intentie
+tt2,c0411,user1467638,"Super oferta, de unde iau bilete acum?",2026-06-06T06:15:50,0,intentie
+tt2,c0412,user2131420,"Super oferta, de unde iau bilete acum?",2026-06-06T06:16:05,0,intentie
+tt2,c0413,user8179325,"Super oferta, de unde iau bilete acum?",2026-06-06T06:17:34,0,intentie
+tt2,c0414,user7249500,"Super oferta, de unde iau bilete acum?",2026-06-06T06:17:46,0,intentie
+tt2,c0415,user0580011,"Super oferta, de unde iau bilete acum?",2026-06-06T06:17:50,0,intentie
+tt2,c0416,user6364344,"Super oferta, de unde iau bilete acum?",2026-06-06T06:18:30,0,intentie
+tt2,c0417,user7835024,"Super oferta, de unde iau bilete acum?",2026-06-06T06:19:33,0,intentie
+tt2,c0418,user8546820,"Super oferta, de unde iau bilete acum?",2026-06-06T06:20:28,0,intentie
+tt2,c0419,user6247025,"Super oferta, de unde iau bilete acum?",2026-06-06T06:21:01,0,intentie
+tt2,c0420,user6053425,"Super oferta, de unde iau bilete acum?",2026-06-06T06:21:08,0,intentie
+tt2,c0421,user2803908,"Super oferta, de unde iau bilete acum?",2026-06-06T06:21:34,0,intentie
+tt2,c0422,user3621259,"Super oferta, de unde iau bilete acum?",2026-06-06T06:21:38,0,intentie
+tt2,c0423,user5887625,"Super oferta, de unde iau bilete acum?",2026-06-06T06:21:43,0,intentie
+tt2,c0424,user0461284,"Super oferta, de unde iau bilete acum?",2026-06-06T06:22:31,0,intentie
+tt2,c0425,fan_8d56b,anu trecut am mers pe jos pana in oras si anul asta?,2026-06-06T06:22:39,29,plangere
+tt2,c0426,user7961572,"Super oferta, de unde iau bilete acum?",2026-06-06T06:22:45,0,intentie
+tt2,c0427,user6463912,"Super oferta, de unde iau bilete acum?",2026-06-06T06:24:07,0,intentie
+tt2,c0428,user7119257,"Super oferta, de unde iau bilete acum?",2026-06-06T06:24:10,0,intentie
+tt2,c0429,user3163123,"Super oferta, de unde iau bilete acum?",2026-06-06T06:24:14,0,intentie
+tt2,c0430,user2429012,"Super oferta, de unde iau bilete acum?",2026-06-06T06:24:54,0,intentie
+tt2,c0431,user3125565,"Super oferta, de unde iau bilete acum?",2026-06-06T06:24:55,0,intentie
+ig2,c0432,fan_e0a79,unde gasesc bilete 🙏,2026-06-06T07:15:54,26,intentie
+yt2,c0433,fan_ef24c,cat e biletu si unde platesc,2026-06-06T07:41:36,28,intentie
+yt2,c0434,fan_47ca1,unde gasesc bilete pt sambata,2026-06-06T07:54:56,22,intentie
+yt2,c0435,fan_b0e16,tocmai am comandat abonamentul,2026-06-06T08:02:58,14,intentie
+yt2,c0436,fan_189e1,cine mai canta sambata ca nu gasesc,2026-06-06T10:18:06,8,intrebare
+yt2,c0437,fan_7f1e7,hai noroc :),2026-06-06T10:27:35,2,neutru
+yt2,c0438,fan_37e89,link la bilete?,2026-06-06T11:17:23,6,intentie
+yt2,c0439,fan_c37e5,salut din iasi,2026-06-06T11:33:22,13,neutru
+tt2,c0440,fan_94914,nu gasesti masina dupa ultimul artist,2026-06-06T13:28:58,20,plangere
+yt2,c0441,fan_cece1,asa reclama mai zic si eu,2026-06-06T14:02:07,8,pozitiv
+yt2,c0442,fan_7f6fc,hai noroc :),2026-06-06T15:59:29,5,neutru
+yt1,c0443,fan_c7589,abia astept,2026-06-06T16:35:47,26,pozitiv
+yt2,c0444,fan_bac9f,cat e biletu pt 2 persoane,2026-06-06T17:33:00,1,intentie
+yt2,c0445,fan_74e0a,unde e filmat pls,2026-06-06T18:34:23,14,intrebare
+yt2,c0446,fan_1b08d,anu trecut am mers pe jos pana in oras serios,2026-06-06T19:09:27,28,plangere
+tt2,c0447,fan_dc75a,stie cineva cat costa biletul de student,2026-06-06T20:02:03,10,intentie
+yt2,c0448,fan_1dc23,cine e aici in iunie 😂,2026-06-06T21:08:07,1,neutru
+tt2,c0449,fan_7a40f,nu gasesti masina dupa ultimul artist pt cei din oras,2026-06-06T21:42:48,23,plangere
+yt2,c0450,fan_21b1f,te iubim mara 🔥🔥,2026-06-06T22:05:23,25,pozitiv
+ig2,c0451,fan_ce86a,iar stam o ora dupa taxi pt cei din oras,2026-06-06T22:59:21,22,plangere
+tt2,c0452,fan_1932d,puneti naibii un autobuz ca nu vin altfel,2026-06-06T23:47:41,27,plangere
+tt2,c0453,fan_67749,de ce nu e autobuz dupa concert si anul asta?,2026-06-07T02:18:44,26,plangere
+tt2,c0454,fan_eb9a2,nu gasesti masina dupa ultimul artist,2026-06-07T03:58:14,3,plangere
+yt2,c0455,fan_115a1,hai noroc :),2026-06-07T05:21:06,13,neutru
+yt2,c0456,fan_6c297,unchiu bas legenda,2026-06-07T05:34:22,18,pozitiv
+yt2,c0457,fan_7776a,mi am luat deja bilet 🙏,2026-06-07T07:13:14,20,intentie
+yt2,c0458,fan_ef1eb,abia astept 🔥,2026-06-07T08:32:25,19,pozitiv
+yt2,c0459,fan_2410b,ce bine suna live ca de obicei,2026-06-07T09:10:29,25,pozitiv
+yt2,c0460,fan_00f39,am plans de ras ❤️,2026-06-07T10:19:11,3,pozitiv
+yt2,c0461,fan_41443,nu mai e ce a fost sincer,2026-06-07T12:17:48,21,plangere
+yt2,c0462,fan_3d7bd,stie cineva cat costa biletul,2026-06-07T16:17:55,9,intentie
+yt2,c0463,fan_f8127,de ce nu e autobuz dupa concert si anul asta?,2026-06-07T17:08:40,22,plangere
+yt2,c0464,fan_dfc9a,mi am luat deja bilet 🙏,2026-06-07T18:41:27,15,intentie
+yt2,c0465,fan_fafef,unchiu bas legenda 🔥🔥,2026-06-07T20:47:33,23,pozitiv
+yt2,c0466,fan_ed968,super clipul frate,2026-06-07T21:08:50,1,pozitiv
+yt1,c0467,fan_f5317,transportul de noapte e jale 😭,2026-06-07T23:54:00,13,plangere
+yt1,c0468,fan_d4db8,cine mai canta sambata ca nu gasesc,2026-06-07T23:54:00,5,intrebare
+tt2,c0469,fan_d65ca,ce camera folosesti,2026-06-07T23:54:00,16,intrebare
+yt2,c0470,fan_f2f6f,de ce nu e autobuz dupa concert si anul asta?,2026-06-07T23:54:00,3,plangere
+yt2,c0471,fan_c149b,te iubim mara frate,2026-06-07T23:54:00,25,pozitiv
+yt2,c0472,fan_55584,ce camera folosesti pls,2026-06-07T23:54:00,27,intrebare
+yt2,c0473,fan_cd746,cine mai canta sambata stie cineva?,2026-06-07T23:54:00,9,intrebare
+yt2,c0474,fan_f46f1,salut din iasi :),2026-06-07T23:54:00,16,neutru

@@ -1,0 +1,7 @@
+post_id,creator_id,platform,posted_at,views,likes,comments,shares,sponsored,has_ad_label
+yt1,mara,youtube,2026-06-01T09:00:00,62798,3265,60,376,true,true
+ig1,ilinca,instagram,2026-06-01T18:00:00,37958,1973,57,227,true,true
+tt1,bas,tiktok,2026-06-02T06:00:00,211956,11021,82,1271,true,true
+ig2,mara,instagram,2026-06-03T18:00:00,28823,1498,51,172,true,false
+tt2,ilinca,tiktok,2026-06-04T16:00:00,147511,7670,167,885,true,true
+yt2,bas,youtube,2026-06-05T14:00:00,37342,1941,57,224,true,true
