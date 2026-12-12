@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "model"))
 sys.path.insert(0, str(ROOT / "server"))
+from potrivire import potriveste
 from classify import classify
 from common import SONNET, text_of
 import texte
@@ -239,34 +240,15 @@ class Brief(BaseModel):
     brand: str = ""
     objective: str = "vanzari"
     type: str | None = None
-
-
-OBJECTIVES = {
-    "vanzari": lambda s, c: s["intent_ci"][0],
-    "bilete": lambda s, c: s["intent_ci"][0],
-    "notorietate": lambda s, c: 0.5 * min(c["followers"] / 1_000_000, 1) + 0.5 * s["positive_rate"],
-    "lansare": lambda s, c: 0.6 * s["positive_rate"] + 0.4 * min(s["mobilization"] / 50, 1),
-}
+    categorie: str | None = None
+    buget: int | None = None
+    varste: list[str] = []
+    orase: list[str] = []
 
 
 @app.post("/api/match")
 def match(b: Brief):
-    score = OBJECTIVES.get(b.objective, OBJECTIVES["vanzari"])
-    out = []
-    for c in ROSTER.values():
-        if b.type and c["type"] != b.type:
-            continue
-        s = creator_stats(c["id"])
-        reasons = [f"intentie declarata {s['intent_ci'][0]:.0%}–{s['intent_ci'][1]:.0%} din comentariile reale",
-                   f"{s['suspect']} comentarii suspecte scoase din calcul"]
-        if s["mobilization"]:
-            reasons.append(f"fani mobilizati: {s['mobilization']} (conteaza la atasament, nu la cumparare)")
-        if not s["enough_data"]:
-            reasons.append("prea putine comentarii pentru o concluzie")
-        out.append({"id": c["id"], "name": c["name"], "type": c["type"], "followers": c["followers"],
-                    "score": round(score(s, c), 3), "reasons": reasons, "stats": s})
-    out.sort(key=lambda x: (x["stats"]["enough_data"], x["score"]), reverse=True)
-    return {"objective": b.objective, "ranking": out}
+    return potriveste(b.model_dump(), ROSTER.values(), creator_stats)
 
 
 def proof_data(pid):
